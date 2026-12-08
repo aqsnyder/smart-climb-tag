@@ -1,0 +1,63 @@
+---
+title: Roadmap
+nav_order: 12
+---
+
+# Roadmap
+{: .no_toc }
+
+Each task has a done‑when line so a coding session can pick it up and know when to stop. Phases overlap; 1A, 1B and 1C can run in parallel.
+
+1. TOC
+{:toc}
+
+## Phase 0: validate with the gym (no code, ~1 week)
+
+- [ ] Talk to 2–3 setters with the [open questions](open-questions.html) Q‑1 to Q‑10. **Done when** answers are logged in [Decisions](decisions.html).
+- [ ] Print the [screen mockups](tag-ui.html) at 1:1, tape them next to a problem, check legibility from the mat (Q‑11).
+- [ ] Print 5 base + dummy tag shells, let setters mount and pull them.
+
+## Phase 1A: firmware on a dev kit
+
+Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDisplay 1.54" 200×200 e‑paper breakout + 3 buttons on a breadboard.
+
+- [ ] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf52840dk/nrf52840` succeeds in CI.
+- [ ] E‑paper driver + renderer for screens 1–6. **Done when** all six screens render and partial refresh is < 0.6 s.
+- [ ] Button state machine per [BLE protocol](ble-protocol.html#tag-state-machine), with cooldown. **Done when** unit tests (ztest, native_sim) cover the state machine.
+- [ ] Advertising payload per spec. **Done when** nRF Connect mobile decodes the fields as expected.
+- [ ] GATT service with HMAC‑signed writes. **Done when** a Python `bleak` test script can claim, assign, read votes, retire, and a bad signature is rejected.
+- [ ] NVS persistence + MCUboot/SMP DFU. **Done when** votes survive a reset and a signed image updates over BLE.
+- [ ] Power measurement with PPK2. **Done when** the [power budget](power.html#power-budget-estimate) table has measured numbers.
+
+## Phase 1B: setter app MVP
+
+- [ ] `app/` Flutter project, `flutter_blue_plus`, Drift/SQLite. **Done when** it builds for iOS and Android.
+- [ ] Nearby list from adverts, sorted by RSSI. **Done when** a dev‑kit tag shows up with decoded fields.
+- [ ] Claim + assign + retire flows with HMAC signing, shared test vectors with the firmware.
+- [ ] Gym settings: grade scales, colours, zones, setters, gym key QR export.
+- [ ] Reset night batch flow + CSV export.
+
+## Phase 1C: mechanical
+
+- [ ] `mechanical/` CadQuery models for base, tag shells, battery door, start chip. **Done when** STEP + STL export from one script.
+- [ ] Print in PETG/ASA, iterate lug angle and detent. **Done when** setters say it is easy to mount and it passes the kick test.
+
+## Phase 2: custom PCB and pilot (5 → 30 tags)
+
+- [ ] `hardware/` KiCad 8/9 project: round 2‑layer board per [PCB notes](power.html#pcb-notes-for-the-kicad-session). Board outline from the CadQuery STEP.
+- [ ] Rev A: 10 boards assembled (JLCPCB or similar), bring‑up checklist, current measurement.
+- [ ] Pilot: 5 tags for one reset cycle, then 30 tags across a zone. Collect votes, battery drop, breakages, setter feedback.
+- [ ] Rev B fixes.
+
+## Phase 3: connected features (optional)
+
+- [ ] Gateway: nRF or ESP32 scanner at the front desk, posting adverts to a small backend.
+- [ ] Backend (Supabase or similar) for multi‑setter sync and history.
+- [ ] Climber web page via NFC/QR; merge web votes with tag votes.
+- [ ] Dashboard: wall map, grade distribution, drift alerts, setter stats.
+
+## Phase 4: productise (only if selling)
+
+- [ ] DFM review, injection mould tooling, colour rings.
+- [ ] FCC/CE (modular approval), Bluetooth SIG listing, company ID.
+- [ ] Packaging, setter quick‑start card, warranty and support plan.

@@ -1,0 +1,47 @@
+# CLAUDE.md: handoff for coding sessions
+
+This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that shows the setter's grade and the community's vote, mounted on a screwed‑in base. Right now it holds **planning docs only**. Read this file, then the docs listed below, before writing code.
+
+## Who and why
+
+- Owner: Aaron (GitHub `aqsnyder`). Hardware engineer: comfortable with KiCad, BLE, nRF boards, Zephyr. Engineering depth is welcome; don't over‑explain basics.
+- Target user: route setters at Aaron's climbing gym. Setter UX beats feature count.
+- Aaron's Claude usage can be tight. Prefer focused, incremental work with clear stopping points over long exploratory loops.
+
+## Read first
+
+| File | What it gives you |
+|---|---|
+| `docs/requirements.md` | Numbered requirements (F‑, P‑, E‑, C‑, S‑). Cite IDs in commits and tests. |
+| `docs/decisions.md` | Proposed decisions D‑1…D‑12. Don't silently contradict one; add a superseding entry. |
+| `docs/ble-protocol.md` | Advert payload, GATT table, state machine, security model. This is the firmware/app contract. |
+| `docs/power.md` | Part candidates, power budget, PCB notes for KiCad. |
+| `docs/mechanical.md` | Base + tag mechanics, stack‑up, robustness tests. |
+| `docs/tag-ui.md`, `docs/app-ux.md` | Screen states and app flows, with SVG mockups in `docs/assets/img/`. |
+| `docs/roadmap.md` | Phased task list with "done when" criteria. **Start here for what to do next.** |
+| `docs/open-questions.md` | Unknowns. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
+
+## Conventions
+
+- Anything that is an estimate or guess is marked with a `{: .guess }` callout or the word *guess*. Keep doing that. Replace guesses with measured/quoted values and cite the source.
+- Docs are Jekyll + just‑the‑docs, served by GitHub Pages from `/docs` on `main`. Every page needs front matter with `title` and `nav_order`. Diagrams: Mermaid code blocks or SVG files in `docs/assets/img/`. Use relative links like `power.html`.
+- Planned code layout (create as needed):
+  - `firmware/`: nRF Connect SDK (Zephyr) application, MCUboot, ztest unit tests on `native_sim`.
+  - `app/`: Flutter setter app (`flutter_blue_plus`, Drift).
+  - `tools/`: Python scripts (`bleak`) for talking to a tag from a laptop; shared HMAC test vectors.
+  - `mechanical/`: CadQuery scripts → STEP/STL.
+  - `hardware/`: KiCad project.
+- Protocol changes: update `docs/ble-protocol.md` in the same commit as the firmware or app change, and bump the protocol version byte.
+
+## Suggested first session (pick one track)
+
+1. **Firmware track** (Roadmap 1A): NCS skeleton for `nrf52840dk/nrf52840`, SSD16xx e‑paper on SPI, render screen 1 from `docs/assets/img/tag-screens.svg`, button state machine with ztest tests.
+2. **Protocol track**: write `tools/tagproto.py` that encodes/decodes the advert and signed GATT writes, plus test vectors in `tools/vectors.json`. Both firmware and app test against these.
+3. **Mechanical track** (Roadmap 1C): CadQuery base + tag shell with bayonet and magnet pockets, parameterised.
+4. **Hardware track** (Roadmap 2): only after Aaron confirms the display size (Q‑11) and module (Q‑18). Start with schematic, not layout.
+
+## Things to check with Aaron before doing
+
+- Choosing a specific module or display part (both open: Q‑11, Q‑18).
+- Anything that costs money (ordering boards/parts) or publishes (repo visibility, app store).
+- Changing a Proposed decision.

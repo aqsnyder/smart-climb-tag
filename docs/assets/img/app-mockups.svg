@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <g id="phone">
+      <rect width="220" height="450" rx="28" fill="#1a202c"/>
+      <rect x="8" y="8" width="204" height="434" rx="22" fill="#f7fafc"/>
+      <rect x="80" y="14" width="60" height="8" rx="4" fill="#1a202c"/>
+    </g>
+  </defs>
+  <rect width="1000" height="560" fill="#fff"/>
+  <text x="20" y="28" font-size="18" font-weight="700" fill="#1a202c">Setter app mockups (Flutter, iOS + Android)</text>
+
+  <!-- 1 Nearby -->
+  <g transform="translate(20 50)">
+    <use href="#phone"/>
+    <text x="22" y="52" font-size="17" font-weight="800">Nearby tags</text>
+    <text x="22" y="70" fill="#718096">Cave · 12 tags · sorted by signal</text>
+    <g>
+      <rect x="16" y="82" width="188" height="56" rx="8" fill="#fefcbf" stroke="#d69e2e"/>
+      <text x="26" y="102" font-weight="700">TAG 3F9A · pairing</text>
+      <text x="26" y="120" fill="#744210">Unassigned · tap to set up</text>
+      <path d="M182 118 v-6 M188 118 v-10 M194 118 v-14" stroke="#744210" stroke-width="3"/>
+    </g>
+    <g transform="translate(0 64)">
+      <rect x="16" y="82" width="188" height="56" rx="8" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="16" y="82" width="6" height="56" fill="#ed8936"/>
+      <text x="30" y="102" font-weight="700">B‑17 · V4 · Orange</text>
+      <text x="30" y="120" fill="#4a5568">Crowd V4.5 (23) · 82%</text>
+    </g>
+    <g transform="translate(0 128)">
+      <rect x="16" y="82" width="188" height="56" rx="8" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="16" y="82" width="6" height="56" fill="#4299e1"/>
+      <text x="30" y="102" font-weight="700">B‑18 · V6 · Blue</text>
+      <text x="30" y="120" fill="#c53030">Crowd V4.5 (31) · drift −1.5</text>
+    </g>
+    <g transform="translate(0 192)">
+      <rect x="16" y="82" width="188" height="56" rx="8" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="16" y="82" width="6" height="56" fill="#48bb78"/>
+      <text x="30" y="102" font-weight="700">B‑19 · V2 · Green</text>
+      <text x="30" y="120" fill="#4a5568">Crowd V2.0 (12) · 9% ⚠</text>
+    </g>
+    <rect x="16" y="390" width="188" height="36" rx="18" fill="#2b6cb0"/>
+    <text x="110" y="413" fill="#fff" text-anchor="middle" font-weight="700">+ New problem</text>
+    <text x="110" y="478" text-anchor="middle" font-weight="700" font-size="13">1 · Wall inventory from adverts</text>
+  </g>
+
+  <!-- 2 Assign -->
+  <g transform="translate(270 50)">
+    <use href="#phone"/>
+    <text x="22" y="52" font-size="17" font-weight="800">New problem</text>
+    <text x="22" y="70" fill="#718096">Writing to TAG 3F9A</text>
+    <text x="22" y="96" font-weight="700">Grade</text>
+    <g font-weight="700" text-anchor="middle">
+      <rect x="20" y="104" width="38" height="26" rx="6" fill="#edf2f7"/><text x="39" y="122">V1</text>
+      <rect x="64" y="104" width="38" height="26" rx="6" fill="#edf2f7"/><text x="83" y="122">V2</text>
+      <rect x="108" y="104" width="38" height="26" rx="6" fill="#edf2f7"/><text x="127" y="122">V3</text>
+      <rect x="152" y="104" width="38" height="26" rx="6" fill="#2b6cb0"/><text x="171" y="122" fill="#fff">V4</text>
+      <rect x="20" y="136" width="38" height="26" rx="6" fill="#edf2f7"/><text x="39" y="154">V5</text>
+      <rect x="64" y="136" width="38" height="26" rx="6" fill="#edf2f7"/><text x="83" y="154">V6</text>
+      <rect x="108" y="136" width="38" height="26" rx="6" fill="#edf2f7"/><text x="127" y="154">V7</text>
+      <rect x="152" y="136" width="38" height="26" rx="6" fill="#edf2f7"/><text x="171" y="154">V8+</text>
+    </g>
+    <text x="22" y="186" font-weight="700">Hold colour</text>
+    <g>
+      <circle cx="34" cy="206" r="11" fill="#ed8936" stroke="#1a202c" stroke-width="3"/>
+      <circle cx="62" cy="206" r="11" fill="#4299e1"/><circle cx="90" cy="206" r="11" fill="#48bb78"/>
+      <circle cx="118" cy="206" r="11" fill="#e53e3e"/><circle cx="146" cy="206" r="11" fill="#805ad5"/>
+      <circle cx="174" cy="206" r="11" fill="#1a202c"/>
+    </g>
+    <text x="22" y="244" font-weight="700">Zone</text>
+    <rect x="20" y="252" width="180" height="28" rx="6" fill="#fff" stroke="#cbd5e0"/>
+    <text x="30" y="271">Cave            ›</text>
+    <text x="22" y="302" font-weight="700">Setter</text>
+    <rect x="20" y="310" width="180" height="28" rx="6" fill="#fff" stroke="#cbd5e0"/>
+    <text x="30" y="329">JR (me)          ›</text>
+    <text x="22" y="362" fill="#718096">Number B‑20 · 12/08 · auto</text>
+    <rect x="16" y="390" width="188" height="36" rx="18" fill="#2b6cb0"/>
+    <text x="110" y="413" fill="#fff" text-anchor="middle" font-weight="700">Write to tag</text>
+    <text x="110" y="478" text-anchor="middle" font-weight="700" font-size="13">2 · Assign in &lt; 30 s</text>
+  </g>
+
+  <!-- 3 Detail -->
+  <g transform="translate(520 50)">
+    <use href="#phone"/>
+    <rect x="8" y="30" width="204" height="6" fill="#ed8936"/>
+    <text x="22" y="62" font-size="17" font-weight="800">B‑17 · V4</text>
+    <text x="22" y="80" fill="#718096">Orange · Cave · JR · 9 days</text>
+    <rect x="20" y="92" width="86" height="48" rx="8" fill="#edf2f7"/>
+    <text x="63" y="112" text-anchor="middle" fill="#4a5568">Setter</text>
+    <text x="63" y="132" text-anchor="middle" font-size="16" font-weight="800">V4</text>
+    <rect x="114" y="92" width="86" height="48" rx="8" fill="#edf2f7"/>
+    <text x="157" y="112" text-anchor="middle" fill="#4a5568">Crowd (23)</text>
+    <text x="157" y="132" text-anchor="middle" font-size="16" font-weight="800">V4.5</text>
+    <g fill="#2b6cb0">
+      <rect x="30" y="226" width="20" height="6"/><rect x="56" y="210" width="20" height="22"/><rect x="82" y="186" width="20" height="46"/><rect x="108" y="172" width="20" height="60"/><rect x="134" y="200" width="20" height="32"/><rect x="160" y="222" width="20" height="10"/>
+    </g>
+    <path d="M92 164 v72" stroke="#1a202c" stroke-dasharray="3 3"/>
+    <g fill="#718096" text-anchor="middle" font-size="10"><text x="40" y="246">V2</text><text x="66" y="246">V3</text><text x="92" y="246">V4</text><text x="118" y="246">V5</text><text x="144" y="246">V6</text><text x="170" y="246">V7</text></g>
+    <text x="22" y="274" font-weight="700">Ascents logged · 41</text>
+    <polyline points="22,310 50,300 78,304 106,290 134,292 162,280 196,284" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="22" y="326" fill="#718096" font-size="10">votes per day</text>
+    <g font-weight="700" text-anchor="middle">
+      <rect x="16" y="350" width="90" height="30" rx="15" fill="#edf2f7"/><text x="61" y="369">Edit</text>
+      <rect x="114" y="350" width="90" height="30" rx="15" fill="#edf2f7"/><text x="159" y="369">Clear votes</text>
+      <rect x="16" y="390" width="188" height="36" rx="18" fill="#c53030"/><text x="110" y="413" fill="#fff">Retire problem</text>
+    </g>
+    <text x="110" y="478" text-anchor="middle" font-weight="700" font-size="13">3 · Route detail</text>
+  </g>
+
+  <!-- 4 Reset night -->
+  <g transform="translate(770 50)">
+    <use href="#phone"/>
+    <text x="22" y="52" font-size="17" font-weight="800">Reset: Cave</text>
+    <text x="22" y="70" fill="#718096">7 of 12 retired · CSV saved</text>
+    <rect x="20" y="80" width="180" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="20" y="80" width="105" height="8" rx="4" fill="#38a169"/>
+    <g font-size="12">
+      <text x="22" y="118">✓ B‑11 · V3 · crowd V3.5</text>
+      <text x="22" y="142">✓ B‑12 · V5 · crowd V5.0</text>
+      <text x="22" y="166">✓ B‑13 · V1 · crowd V1.5</text>
+      <text x="22" y="190">✓ B‑14 · V7 · crowd V6.0</text>
+      <text x="22" y="214" fill="#c05621">! B‑15 · 9% · swap cell</text>
+      <text x="22" y="238">✓ B‑16 · V2 · crowd V2.5</text>
+      <text x="22" y="262">○ B‑17 · V4 · in range</text>
+      <text x="22" y="286" fill="#a0aec0">○ B‑18 · not seen</text>
+      <text x="22" y="310" fill="#a0aec0">○ B‑19 · not seen</text>
+    </g>
+    <rect x="16" y="340" width="188" height="40" rx="8" fill="#ebf8ff" stroke="#90cdf4"/>
+    <text x="26" y="357" fill="#2a4365" font-size="11">Walk the wall: tags in range</text>
+    <text x="26" y="372" fill="#2a4365" font-size="11">move to the top. Tap to retire.</text>
+    <rect x="16" y="390" width="188" height="36" rx="18" fill="#2b6cb0"/>
+    <text x="110" y="413" fill="#fff" text-anchor="middle" font-weight="700">Retire selected (1)</text>
+    <text x="110" y="478" text-anchor="middle" font-weight="700" font-size="13">4 · Reset‑night batch</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmMTcxMTUyZS1kODBkLTQ2ODgtOTg4MC00MGJkZWYxZmQ2M2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGwxBCYEtFpUFZnSPSIkT48AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxNzdjYWJhMy02OGYzLTQ3YmMtODk2MS1jNzkwYmFhNDlmMjdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo/eXwnwzA0CjHS5Dj15cOcgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggV4HT5+kJuoFbQLykO8OG2/kjOfe7YbQwhsQWyJzS5MCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaP3MxQXQSF43P8Lv1k9LdtIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILU3pPwEo81d8NO/JraihP6C56tGr9fZbCe5hwCdSDHUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSIZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmYxNzExNTJlLWQ4MGQtNDY4OC05ODgwLTQwYmRlZjFmZDYzYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEyNDliNjkzLWRiMjQtNGI3MC1hNjcyLTIyY2MzODY0N2U5YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBXgdPn6Qm6gVtAvKQ7w4bb+SM597thtDCGxBbInNLkwKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg7xd8PCgxbl/I4mngbQDSRspREg3OrqsaafEg2hL9ikKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTgRguAL/BhDVahp+GODMDx/Omu7sB6lR28OgD8/mzNN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHzOIJ2c3BZkUMP0SYHfcaadCf+gfnrJ9UI5rdQieDUo1xEDR0FAyuc4SSPjFJv1YCF/UPV90yrKurUHq6BbFmc=</c2pa:manifest></metadata></svg>

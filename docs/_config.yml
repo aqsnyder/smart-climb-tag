@@ -1,0 +1,22 @@
+title: Smart Climb Tag
+description: An e-paper, BLE route tag that shows the setter's grade and the community's grade, side by side.
+remote_theme: just-the-docs/just-the-docs@v0.10.0
+plugins:
+  - jekyll-remote-theme
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+mermaid:
+  version: "10.9.1"
+aux_links:
+  "Repo on GitHub": "https://github.com/aqsnyder/smart-climb-tag"
+callouts:
+  guess:
+    title: Guess / estimate
+    color: yellow
+  decision:
+    title: Proposed decision
+    color: blue
+  question:
+    title: Open question
+    color: purple
