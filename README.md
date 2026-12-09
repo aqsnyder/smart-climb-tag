@@ -8,7 +8,7 @@ More views: [docs/renders.md](docs/renders.md)
 
 **Status:** planning docs, concept renders and first printable parts ([`mechanical/`](mechanical/)). No firmware, app or PCB yet.
 
-📄 **Pilot overview for gyms (PDF):** [pilot/smart-route-tags-pilot-overview.pdf](pilot/smart-route-tags-pilot-overview.pdf), a 6‑page summary with renders for getting gym feedback. No prices. Source: [`pilot/pilot-overview.html`](pilot/pilot-overview.html), printed with headless Chromium.
+📄 **Pilot overview for gyms (PDF):** [pilot/smart-route-tags-pilot-overview.pdf](pilot/smart-route-tags-pilot-overview.pdf), a 5‑page idea overview with renders for getting gym feedback. No prices. Source: [`pilot/pilot-overview.html`](pilot/pilot-overview.html), printed with headless Chromium.
 
 📖 **Docs site:** https://aqsnyder.github.io/smart-climb-tag/ (GitHub Pages from `/docs`)
 
