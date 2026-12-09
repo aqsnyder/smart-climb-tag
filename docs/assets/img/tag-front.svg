@@ -34,17 +34,16 @@
       </g>
     </g>
     </g>
-    <!-- 4 corner buttons, roles assigned by orientation -->
+    <!-- 4 edge buttons (D-16), roles assigned by orientation -->
     <g fill="#4a5568" stroke="#a0aec0" stroke-width="2">
-      <circle cx="-116" cy="-116" r="19"/><circle cx="116" cy="-116" r="19"/>
-      <circle cx="-116" cy="116" r="19"/><circle cx="116" cy="116" r="19"/>
+      <circle cx="0" cy="-124" r="19"/><circle cx="124" cy="0" r="19"/>
+      <circle cx="0" cy="124" r="19"/><circle cx="-124" cy="0" r="19"/>
     </g>
     <g stroke="#f7fafc" stroke-width="4" fill="none" stroke-linecap="round">
-      <path d="M-125 -116 l6 7 l13 -14"/><path d="M107 -116 l6 7 l13 -14"/>
+      <path d="M-9 -124 l6 7 l13 -14"/><path d="M-9 124 l6 7 l13 -14"/>
     </g>
-    <path d="M-126 110 h20 l-10 13 z" fill="#f7fafc"/>
-    <path d="M106 122 h20 l-10 -13 z" fill="#f7fafc"/>
-    
+    <path d="M-134 -6 h20 l-10 13 z" fill="#f7fafc"/>
+    <path d="M114 6 h20 l-10 -13 z" fill="#f7fafc"/>
   </g>
 
   <!-- annotations -->
@@ -58,9 +57,9 @@
     <text x="484" y="150"><tspan font-weight="700">E‑paper</tspan>: grade huge, crowd stats under it</text>
     <text x="484" y="168" fill="#4a5568">Dashed line on histogram = setter grade</text>
     <circle cx="470" cy="196" r="6" fill="#4a5568"/>
-    <text x="484" y="200"><tspan font-weight="700">4 corner buttons</tspan>: big, chalk‑proof</text>
-    <text x="484" y="218" fill="#4a5568">Roles follow gravity: bottom‑left ▼, bottom‑right ▲,</text>
-    <text x="484" y="236" fill="#4a5568">top two ✓. Accelerometer turns screen + roles 90°</text>
+    <text x="484" y="200"><tspan font-weight="700">4 edge buttons</tspan>: big, chalk‑proof, metal‑dome click</text>
+    <text x="484" y="218" fill="#4a5568">Roles follow gravity: left ▼, right ▲,</text>
+    <text x="484" y="236" fill="#4a5568">top or bottom ✓. Screen and roles turn in 90° steps</text>
     <text x="484" y="254" fill="#4a5568">Hold ✓ 2 s: pair with setter app</text>
     <circle cx="470" cy="282" r="6" fill="#a0aec0"/>
     <text x="484" y="286"><tspan font-weight="700">No QR/NFC for climbers</tspan>: phones stay off the mat</text>

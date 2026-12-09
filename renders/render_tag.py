@@ -510,7 +510,7 @@ def v_hero():
     reset(); M = mats(); wall_scene()
     make_base(M); make_tag(M, TEX / "v4.png")
     camera((0.07, -0.19, 0.24), (0.025, 0.012, 0.008), lens=70, fstop=4.0, focus=0.32)
-    render("hero-wall")
+    render("hero-wall-v2")
 
 
 def v_wide():
@@ -518,28 +518,28 @@ def v_wide():
     make_base(M); make_tag(M, TEX / "v4.png")
     camera((0.05, -0.38, 0.55), (0.08, 0.06, 0.0), lens=40, fstop=4.0,
            focus=(Vector((0, 0, 0.01)) - Vector((0.05, -0.38, 0.55))).length)
-    render("wall-context")
+    render("wall-context-v2")
 
 
 def v_profile():
     reset(); M = mats(); wall_scene()
     make_base(M); make_tag(M, TEX / "v4.png")
     camera((0.06, -0.24, 0.05), (0.0, 0.0, 0.008), lens=80, fstop=8.0)
-    render("profile")
+    render("profile-v2")
 
 
 def v_front():
     reset(); M = mats(); studio_scene()
     make_tag(M, TEX / "v4.png")
     camera((0.0, -0.12, 0.30), (0.0, 0.0, 0.0), lens=85, fstop=6.0, focus=0.32)
-    render("studio-front")
+    render("studio-front-v2")
 
 
 def v_back():
     reset(); M = mats(); studio_scene()
     parent_all(make_tag(M, TEX / "v4.png"), "tag", loc=(0, 0, 0.0167), rot=(math.pi, 0, math.radians(20)))
     camera((0.10, -0.18, 0.22), (0.0, 0.0, 0.004), lens=85, fstop=3.0)
-    render("studio-back")
+    render("studio-back-v2")
 
 
 def v_exploded():
@@ -547,14 +547,14 @@ def v_exploded():
     parts = make_base(M, explode=0.085) + make_tag(M, TEX / "v4.png", explode=0.085)
     parent_all(parts, "asm", loc=(0, 0, 0.02))
     camera((0.34, -0.30, 0.17), (0.0, 0.0, 0.085), lens=70, fstop=8.0)
-    render("exploded")
+    render("exploded-v2")
 
 
 def v_base():
     reset(); M = mats(); wall_scene()
     make_base(M)
     camera((0.09, -0.11, 0.15), (0.0, 0.0, 0.002), lens=90, fstop=2.8)
-    render("base-on-wall")
+    render("base-on-wall-v2")
 
 
 def v_lineup():
@@ -565,7 +565,7 @@ def v_lineup():
         parent_all(make_tag(M, TEX / f"{tex}.png", bezel=col), f"tag{i}",
                    loc=(x, 0.012 * abs(i - 2), -0.003), rot=(0, 0, math.radians((i - 2) * -6)))
     camera((0.0, -0.50, 0.40), (0.0, 0.01, 0.0), lens=50, fstop=5.6)
-    render("lineup")
+    render("lineup-v2")
 
 
 ALL = {"hero": v_hero, "wide": v_wide, "profile": v_profile, "front": v_front, "back": v_back,

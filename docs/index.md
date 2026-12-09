@@ -9,7 +9,7 @@ nav_order: 1
 A route tag for bouldering gyms that shows **the setter's grade** and **what climbers think it is**, on a low‑power e‑paper screen, snapped onto a base that is screwed to the wall like any other hold.
 {: .fs-6 .fw-300 }
 
-![Concept render: the tag on its base on a plywood wall](assets/renders/hero-wall.jpg)
+![Concept render: the tag on its base on a plywood wall](assets/renders/hero-wall-v2.jpg)
 
 ## The idea in one paragraph
 
