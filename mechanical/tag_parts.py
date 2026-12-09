@@ -1,4 +1,6 @@
-"""Printable prototype parts for the Smart Climb Tag (magnet snap mount, D-13).
+"""LEGACY: superseded by the Onshape model (see mechanical/README.md). Kept for reference.
+
+Printable prototype parts for the Smart Climb Tag (magnet snap mount, D-13).
 
     pip install cadquery
     python3 mechanical/tag_parts.py          # writes mechanical/stl/*.stl and mechanical/step/*.step

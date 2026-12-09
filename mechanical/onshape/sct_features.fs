@@ -86,11 +86,12 @@ function joinAll(context is Context, pid is Id, tag is string)
                 "operationType" : BooleanOperationType.UNION });
 }
 
-function finish(context is Context, pid is Id, name is string, col is Color)
+function finish(context is Context, pid is Id, name is string, col is Color, mat is Material)
 {
     const bodies = qCreatedBy(pid, EntityType.BODY);
     try { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.NAME, "value" : name }); } catch (e) { throw regenError(name ~ " name: " ~ toString(e)); }
     try { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.APPEARANCE, "value" : col }); } catch (e) { throw regenError(name ~ " colour: " ~ toString(e)); }
+    setProperty(context, { "entities" : qCreatedBy(pid, EntityType.BODY), "propertyType" : PropertyType.MATERIAL, "value" : mat });
 }
 
 function buildBase(context is Context, o is Vector, pid is Id, baseR is number, magPts is array, magR is number, magT is number)
@@ -169,6 +170,12 @@ function buildDoor(context is Context, o is Vector, pid is Id)
     cutNs(context, pid, "c1");
 }
 
+function buildLens(context is Context, o is Vector, pid is Id)
+{
+    const l = LENS - 0.2;
+    cuboid(context, o, pid + "main", -l / 2, -l / 2, 0, l / 2, l / 2, LENS_T);
+}
+
 function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
 {
     cyl(context, o, pid + "main", 0, 0, tagR, 0, STEP + 0.4);
@@ -189,13 +196,27 @@ function buildButton(context is Context, o is Vector, pid is Id)
     joinAll(context, pid, "a");
 }
 
-function buildChip(context is Context, o is Vector, pid is Id)
+function buildChip(context is Context, o is Vector, pid is Id, label is string)
 {
     cyl(context, o, pid + "main", 0, 0, 14, 0, 3);
     cyl(context, o, pid + "c1" + "hole", 0, 7, 2.2, -1, 4);
     fCone(context, pid + "c1" + "csk", { "bottomCenter" : o + p3(0, 7, 0.8), "topCenter" : o + p3(0, 7, 3.01),
                 "bottomRadius" : mm(2.2), "topRadius" : mm(4.41) });
     cutNs(context, pid, "c1");
+    // raised letter(s); skipped quietly if text is unavailable
+    try silent
+    {
+        const sk = newSketchOnPlane(context, pid + "sk", { "sketchPlane" : plane(o + p3(0, 0, 3), vector(0, 0, 1), vector(1, 0, 0)) });
+        const w = length(label) == 1 ? 8 : 17;
+        const h = length(label) == 1 ? 11 : 6.5;
+        skText(sk, "t", { "text" : label, "fontName" : "OpenSans-Bold.ttf",
+                    "firstCorner" : vector(-w / 2, -3.5 - h / 2) * millimeter, "secondCorner" : vector(w / 2, -3.5 + h / 2) * millimeter });
+        skSolve(sk);
+        opExtrude(context, pid + "txt", { "entities" : qSketchRegion(pid + "sk", true), "direction" : vector(0, 0, 1),
+                    "endBound" : BoundingType.BLIND, "endDepth" : 0.6 * millimeter });
+        opDeleteBodies(context, pid + "delsk", { "entities" : qCreatedBy(pid + "sk", EntityType.BODY) });
+        joinAll(context, pid, "t");
+    }
 }
 
 annotation { "Feature Type Name" : "Smart Climb Tag parts",
@@ -243,7 +264,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         {
             const zf = BASE_FLOOR + BACK_H;
             off = { "base" : [0, 0, 0], "back" : [0, 0, BASE_FLOOR], "door" : [0, 0, BASE_FLOOR], "front" : [0, 0, zf],
-                    "bezel" : [0, 0, zf + bodyH - STEP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
+                    "bezel" : [0, 0, zf + bodyH - STEP], "lens" : [0, 0, zf + bodyH - TOP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
             var k = 0;
             for (var sx in [-1, 1])
                 for (var sy in [-1, 1])
@@ -255,7 +276,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         else
         {
             off = { "base" : [0, 0, 0], "back" : [baseD / 2 + g / 2 + 5, 0, 0], "front" : [baseD / 2 + 1.5 * g + 5, 0, BACK_H - BACK_FLOOR],
-                    "bezel" : [baseD / 2 + 2.5 * g + 5, 0, 0], "door" : [0, -g, 0], "chipS" : [110, -g, 0], "chipTop" : [145, -g, 0] };
+                    "bezel" : [baseD / 2 + 2.5 * g + 5, 0, 0], "door" : [0, -g, 0], "lens" : [185, -g, 0], "chipS" : [110, -g, 0], "chipTop" : [145, -g, 0] };
             for (var i = 0; i < 4; i += 1)
                 off["button" ~ i] = [30 + i * 15, -g, 1.5];
         }
@@ -266,19 +287,25 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         try { buildBezel(context, ov(off["bezel"]), id + "bezel", tagR, bezelId); } catch (e) { throw regenError("bezel: " ~ toString(e)); }
         for (var i = 0; i < 4; i += 1)
             try { buildButton(context, ov(off["button" ~ i]), id + ("button" ~ i)); } catch (e) { throw regenError("button: " ~ toString(e)); }
-        try { buildChip(context, ov(off["chipS"]), id + "chipS"); } catch (e) { throw regenError("chipS: " ~ toString(e)); }
-        try { buildChip(context, ov(off["chipTop"]), id + "chipTop"); } catch (e) { throw regenError("chipTop: " ~ toString(e)); }
+        try { buildLens(context, ov(off["lens"]), id + "lens"); } catch (e) { throw regenError("lens: " ~ toString(e)); }
+        try { buildChip(context, ov(off["chipS"]), id + "chipS", "S"); } catch (e) { throw regenError("chipS: " ~ toString(e)); }
+        try { buildChip(context, ov(off["chipTop"]), id + "chipTop", "TOP"); } catch (e) { throw regenError("chipTop: " ~ toString(e)); }
 
+        const petg = material("PETG", 1270 * kilogram / meter ^ 3);
+        const pla = material("PLA", 1240 * kilogram / meter ^ 3);
+        const tpu = material("TPU 95A", 1210 * kilogram / meter ^ 3);
+        const pc = material("Polycarbonate (clear)", 1200 * kilogram / meter ^ 3);
         const shell = color(0.17, 0.18, 0.21);
         const orange = color(0.94, 0.49, 0.12);
         const rubber = color(0.3, 0.31, 0.33);
-        finish(context, id + "base", "Base", color(0.23, 0.25, 0.28));
-        finish(context, id + "back", "Tag back shell", shell);
-        finish(context, id + "front", "Tag front shell", shell);
-        finish(context, id + "bezel", "Bezel ring", orange);
-        finish(context, id + "door", "Battery door", shell);
+        finish(context, id + "base", "Base", color(0.23, 0.25, 0.28), petg);
+        finish(context, id + "back", "Tag back shell", shell, petg);
+        finish(context, id + "front", "Tag front shell", shell, petg);
+        finish(context, id + "bezel", "Bezel ring", orange, pla);
+        finish(context, id + "door", "Battery door", shell, petg);
         for (var i = 0; i < 4; i += 1)
-            finish(context, id + ("button" ~ i), "Button cap (TPU) " ~ (i + 1), rubber);
-        finish(context, id + "chipS", "Start chip S", orange);
-        finish(context, id + "chipTop", "Start chip TOP", orange);
+            finish(context, id + ("button" ~ i), "Button cap (TPU) " ~ (i + 1), rubber, tpu);
+        finish(context, id + "lens", "Lens (0.8 mm clear PC, cut from sheet)", color(0.75, 0.85, 0.95, 0.35), pc);
+        finish(context, id + "chipS", "Start chip S", orange, pla);
+        finish(context, id + "chipTop", "Start chip TOP", orange, pla);
     }, { "layout" : SctLayout.PRINT });
