@@ -19,7 +19,7 @@ const TAG_D_BOUNDS = { (millimeter) : [40, 70, 150] } as LengthBoundSpec;
 const BASE_D_BOUNDS = { (millimeter) : [40, 76, 160] } as LengthBoundSpec;
 const MAG_D_BOUNDS = { (millimeter) : [2, 10, 30] } as LengthBoundSpec;
 const MAG_T_BOUNDS = { (millimeter) : [0.5, 3, 10] } as LengthBoundSpec;
-const MAG_R_BOUNDS = { (millimeter) : [5, 19, 60] } as LengthBoundSpec;
+const MAG_R_BOUNDS = { (millimeter) : [5, 20.5, 60] } as LengthBoundSpec;
 const FIT_BOUNDS = { (millimeter) : [0, 0.2, 2] } as LengthBoundSpec;
 
 // fixed dimensions (mm)
@@ -33,8 +33,11 @@ const CELL_D = 24.5;
 const DOOR_D = 27.0;
 const DOOR_T = 1.2;
 const WIN = 30.5;
-const LENS = 33.0;
+const LENS = 34.0;           // lens pocket; lens is 0.2 smaller, 1.65 mm glue land each side of the 30.5 window
 const LENS_T = 0.8;
+const LENS_R = 1.6;          // pocket corner radius (lens corners 1.5)
+const GLUE_T = 0.15;         // double-sided adhesive frame between lens and shell (3M 468MP is 0.13 mm)
+const BTN_RECESS = 0.3;      // button top sits this far below the shell top face
 const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module corners
 const BTN_ANG = [0, 90, 180, 270];
 const SCREW_ANG = [45, 135, 225, 315];
@@ -115,6 +118,15 @@ function info(context is Context, pid is Id, partNo is string, vendor is string,
     try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.DESCRIPTION, "value" : desc }); }
 }
 
+// round the edges that pass through the given points (part-local mm); tangent chains follow
+function filletAt(context is Context, o is Vector, pid is Id, tag is string, pts is array, r is number)
+{
+    var q = qNothing();
+    for (var p in pts)
+        q = qUnion([q, qContainsPoint(qCreatedBy(pid, EntityType.EDGE), o + p3(p[0], p[1], p[2]))]);
+    opFillet(context, pid + ("fil" ~ tag), { "entities" : q, "radius" : mm(r), "tangentPropagation" : true });
+}
+
 function buildBase(context is Context, o is Vector, pid is Id, baseR is number, magPts is array, magR is number, magT is number)
 {
     cyl(context, o, pid + "main", 0, 0, baseR, 0, BASE_FLOOR + LIP_H);
@@ -131,6 +143,10 @@ function buildBase(context is Context, o is Vector, pid is Id, baseR is number, 
     for (var i = 0; i < 4; i += 1)
         fCone(context, pid + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR - 0.1), "topCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR + DETENT_RAD * 0.7), "bottomRadius" : mm(DETENT_RAD), "topRadius" : mm(DETENT_RAD * 0.45) });
     joinAll(context, pid, "a");
+    // soft lip: less of a ledge to step on (Aaron 12/09); 1.5 + 0.7 fits the 2.5 mm lip
+    const zt = BASE_FLOOR + LIP_H;
+    filletAt(context, o, pid, "Out", [[baseR, 0, zt]], 1.5);
+    filletAt(context, o, pid, "In", [[baseR - LIP_W, 0, zt]], 0.7);
 }
 
 function buildBack(context is Context, o is Vector, pid is Id, tagR is number, magPts is array, magR is number, magT is number, fit is number)
@@ -151,6 +167,7 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
         cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 2.0);
     }
     cutNs(context, pid, "c1");
+    filletAt(context, o, pid, "Back", [[tagR, 0, 0]], 1.0);
 }
 
 function buildFront(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
@@ -162,7 +179,7 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     joinAll(context, pid, "a");
     cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, -1, ceil0);
     cuboid(context, o, pid + "c1" + "win", -WIN / 2, -WIN / 2, -1, WIN / 2, WIN / 2, bodyH + 1);
-    cuboid(context, o, pid + "c1" + "lens", -LENS / 2, -LENS / 2, ceil0 - 0.01, LENS / 2, LENS / 2, ceil0 + LENS_T);
+    cuboid(context, o, pid + "c1" + "lens", -LENS / 2, -LENS / 2, ceil0 - 0.01, LENS / 2, LENS / 2, ceil0 + LENS_T + GLUE_T);
     const btn = polar(BTN_R, BTN_ANG);
     for (var k = 0; k < 4; k += 1)
         cyl(context, o, pid + "c1" + ("btn" ~ k), btn[k][0], btn[k][1], BTN_D / 2, -1, bodyH + 1);
@@ -190,6 +207,16 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, -reach - 1, ceil0 - 0.1);
     cutNs(context, pid, "c2");
+    // rounded screen window (vertical corners, then the top edge loop) and button-hole edges
+    const w = WIN / 2;
+    const k = LENS / 2;
+    filletAt(context, o, pid, "Pk", [[k, k, ceil0 + 0.4], [-k, k, ceil0 + 0.4], [k, -k, ceil0 + 0.4], [-k, -k, ceil0 + 0.4]], LENS_R);
+    filletAt(context, o, pid, "WinC", [[w, w, bodyH - 0.6], [-w, w, bodyH - 0.6], [w, -w, bodyH - 0.6], [-w, -w, bodyH - 0.6]], 2.0);
+    filletAt(context, o, pid, "WinT", [[w, 0, bodyH], [-w, 0, bodyH], [0, w, bodyH], [0, -w, bodyH]], 0.8);
+    var bh = [];
+    for (var b in polar(BTN_R + BTN_D / 2, BTN_ANG))
+        bh = append(bh, [b[0], b[1], bodyH]);
+    filletAt(context, o, pid, "Btn", bh, 1.0);   // finger lead-in to the recessed cap
 }
 
 function buildDoor(context is Context, o is Vector, pid is Id)
@@ -206,6 +233,8 @@ function buildLens(context is Context, o is Vector, pid is Id)
 {
     const l = LENS - 0.2;
     cuboid(context, o, pid + "main", -l / 2, -l / 2, 0, l / 2, l / 2, LENS_T);
+    const k = l / 2;
+    filletAt(context, o, pid, "C", [[k, k, LENS_T / 2], [-k, k, LENS_T / 2], [k, -k, LENS_T / 2], [-k, -k, LENS_T / 2]], LENS_R - 0.1);
 }
 
 function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
@@ -221,27 +250,28 @@ function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, 
     cyl(context, o, pid + "c2" + "beadIn", 0, 0, bezelId / 2 - SNAP + 0.1, 0.4, 0.8);
     cutNs(context, pid, "c2");
     joinAll(context, pid, "b");
+    // rounded crown on the bezel's top outer edge
+    filletAt(context, o, pid, "Top", [[tagR, 0, STEP + 0.4]], 1.2);
 }
 
 function buildButton(context is Context, o is Vector, pid is Id)
 {
     const r = (BTN_D - 0.4) / 2;
-    const stemTop = 0.8 + TOP + 0.4;
-    const domeH = 1.8;
+    // low profile (Aaron 12/09): flat top BTN_RECESS below the shell face, so a foot can't snag or shear it
+    const stemTop = 0.8 + TOP - BTN_RECESS;
     cyl(context, o, pid + "flange", 0, 0, 5.4, 0, 0.8);
-    cyl(context, o, pid + "stem", 0, 0, r, 0.79, stemTop + 0.01);
+    cyl(context, o, pid + "stem", 0, 0, r, 0.79, stemTop);
     const ceil0 = FRONT_H - 0.4 - TOP;
     const plungerLen = (ceil0 - 0.8) - (PCB_TOP + DOME_H + PLUNGER_GAP);
     cyl(context, o, pid + "plunger", 0, 0, 1.5, -plungerLen, 0.01);
-    fCone(context, pid + "dome", { "bottomCenter" : o + p3(0, 0, stemTop - 0.01), "topCenter" : o + p3(0, 0, stemTop + domeH),
-                "bottomRadius" : mm(r), "topRadius" : mm(r * 0.6) });
     joinAll(context, pid, "a");
+    filletAt(context, o, pid, "Top", [[r, 0, stemTop]], 0.5);
 }
 
 // contrast-colour inlay in the cap tip: a separate part so a multicolour printer can give it its own filament
 function buildMark(context is Context, o is Vector, mid is Id, capId is Id)
 {
-    const tip = 0.8 + TOP + 0.4 + 1.8;
+    const tip = 0.8 + TOP - BTN_RECESS;
     cyl(context, o, mid + "dot", 0, 0, MARK_R, tip - MARK_T, tip);
     opBoolean(context, mid + "cut", { "tools" : qCreatedBy(mid + "dot", EntityType.BODY), "targets" : qCreatedBy(capId, EntityType.BODY),
                 "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
@@ -401,7 +431,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             finish(context, id + ("mark" ~ i), "Button mark (TPU, contrast colour) " ~ (i + 1), color(0.95, 0.95, 0.92), tpu);
         }
         finish(context, id + "lens", "Lens (0.8 mm clear PC, cut from sheet)", color(0.75, 0.85, 0.95, 0.35), pc);
-        info(context, id + "lens", "Clear polycarbonate sheet, 0.030 in (0.76 mm)", "McMaster-Carr", "Cut 32.8 x 32.8 mm squares. https://www.mcmaster.com/products/polycarbonate-sheets/");
+        info(context, id + "lens", "Clear polycarbonate sheet, 0.030 in (0.76 mm)", "McMaster-Carr", "Cut 33.8 x 33.8 mm squares with R1.5 corners; fix with a 0.13 mm 3M 468MP adhesive frame on the 1.65 mm land. https://www.mcmaster.com/products/polycarbonate-sheets/");
         finish(context, id + "chipS", "Start chip S", orange, pla);
         finish(context, id + "chipTop", "Start chip TOP", orange, pla);
         if (definition.layout == SctLayout.ASSEMBLED)

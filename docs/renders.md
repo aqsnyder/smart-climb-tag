@@ -6,7 +6,7 @@ nav_order: 2
 # Product renders
 {: .no_toc }
 
-Concept renders of the magnet-snap tag (D‑13) with B/W e‑paper (D‑1). They come from a rough Blender model built from the guessed dimensions in [Mechanical](mechanical.html). They show the idea, not a finished design: surfaces, radii and button shapes will change once the real CAD exists.
+Concept renders of the magnet-snap tag (D‑13) with B/W e‑paper (D‑1). They come from a rough Blender model built from the guessed dimensions in [Mechanical](mechanical.html). They show the idea, not a finished design. The exploded view and button section below are the exception: they are rendered from the Onshape model itself.
 
 1. TOC
 {:toc}
@@ -31,11 +31,21 @@ The back faces the base. Four disc magnets sit flush in the back, around the coi
 
 ![Back of the tag with the battery door](assets/renders/studio-back-v2.jpg)
 
+## From the CAD
+
+![Tag on its base, rendered from the Onshape model](assets/renders/cad-front-v3.jpg)
+
 ## Exploded
 
-From the bottom: base cup with screw and 4 steel discs, back shell and battery door, 4 disc magnets, CR2450, PCB (BLE module and accelerometer underneath), e‑paper with its FPC tail, lens, front shell with bezel ring and buttons.
+Rendered straight from the Onshape model (every part and the bought hardware, in their CAD positions), so it always matches the CAD. Made with `renders/fetch_cad.py <version>` and `renders/render_cad.py`.
 
-![Exploded view of every part](assets/renders/exploded-v2.jpg)
+![Exploded view of every part, labelled](assets/renders/exploded-v3.jpg)
+
+### Button and bezel section
+
+A cut through one edge button. The metal snap dome sits on a PCB pad. The TPU cap goes in from inside the front shell: its flange stops under the shell ceiling, and its plunger nub rests on the dome. The colour bezel's bead clicks into the groove around the front‑shell step.
+
+![Section through one button: dome, TPU cap, front shell step and bezel](assets/renders/button-stack-v3.jpg)
 
 ## The base on its own
 

@@ -1,5 +1,13 @@
 # Onshape model
 
+**V7 `e375961b6b74a756b1d5f1a2` (12/09, latest):** low‑profile buttons: flat cap top 0.3 mm below the shell face, R1 lead‑in on the holes (Aaron). Lens 33.8 mm square with R1.5 corners in a 34 mm R1.6 pocket, 1.65 mm glue land around the 30.5 mm window, 0.15 mm gap for a 3M 468MP adhesive frame.
+
+**V6 `7923da80a36a62a73b961f1f` (12/09):** rounded edges (Aaron): base lip R1.5 outside / R0.7 inside, bezel crown R1.2, screen window corners R2 with an R0.8 top edge, button holes R0.5, tag back edge R1. Fillets use `filletAt()` in the .fs, which picks edges by a point on them.
+
+**V5 `efc4e184106b0a5fa22acfcc` (12/09):** magnet pitch radius 19 → 20.5 mm (default and instance). The wall from the magnet pockets to the battery‑door recess was 0.3 mm; now 1.8 mm.
+
+To push .fs changes: POST the file to `featurestudios/d/{did}/w/{wid}/e/5960096f23379a80f13d9672`, read the new namespace from `.../featurespecs`, then update the Part Studio feature (and its enum parameter) to that namespace.
+
 **Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). Part Studio 1 has one feature, "Smart Climb Tag parts", that builds all the printable parts (plus the HW reference parts in Assembled layout; V3 `ee72ca1edacbaa926e52e2d1` is the latest version). Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
 
 ## Original handoff
