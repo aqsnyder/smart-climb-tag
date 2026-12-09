@@ -8,3 +8,6 @@ SPARES,pilot,Extra panels and modules for rework (3 each),30,guess,,,Panels crac
 TOOLING,production,Injection mould tooling (aluminium; 3-4 simple parts),10000,guess,,,5k-15k range; only after the pilot proves the design
 FCC,production,FCC/IC/CE using the module's modular approval,3000,guess,,,1k-5k range
 SIG,production,Bluetooth SIG qualification / listing,5000,guess,,,Check current SIG fees before budgeting
+LENS_SHEET,pilot,Clear polycarbonate sheet 0.030 in for 28 lenses (32.8 mm squares),12,guess,https://www.mcmaster.com/products/polycarbonate-sheets/,,One 12 x 12 in sheet covers the pilot
+ADHESIVE,pilot,3M 468MP adhesive transfer tape for lens frames,25,guess,https://ellsworth.com/products/by-manufacturer/3m/tapes/transfer-tape/3m-468mp-adhesive-transfer-tape-clear-12-in-x-12-in-square-6-pack,,One small sheet pack; cut frames by hand or on a cutter
+DOME_SHIP,pilot,Snaptron marketplace shipping,15,quoted,https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493,2026-12-09,

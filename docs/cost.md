@@ -16,7 +16,7 @@ The data lives in [`bom/`](https://github.com/aqsnyder/smart-climb-tag/tree/main
 
 ## Pilot: 25 tags
 
-Aaron orders bare boards from PCBWay, reflows them himself and prints the shells, button caps and bases from filament he already has. So this counts boards, components, magnets and cells only. Parts are bought for 28 sets (25 + 10% spares).
+Aaron orders bare boards from PCBWay, reflows them himself and prints the shells, button caps and bases from filament he already has. So this counts boards, components, magnets and cells only. Parts are bought for 28 sets (25 + 10% spares). Bought mechanical parts (magnets, steel discs, screws, snap domes, lens sheet, adhesive) are included; printed parts are not. Part names match the Onshape model's hardware list where it has one.
 
 | Function | Example part | Qty | $ each | $ / tag | Basis |
 |---|---|---|---|---|---|
@@ -26,24 +26,28 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Accelerometer with INT | ST LIS2DH12TR | 1 | 0.63 | 0.63 | quoted (LCSC @30) |
 | CR2450 holder, SMD | MYOUNG MY‑2450‑03 | 1 | 0.21 | 0.21 | quoted (LCSC) |
 | CR2450 cell | Panasonic CR2450 bulk | 1 | 1.32 | 1.32 | quoted (Battery Junction, 100 min) |
-| 5 mm metal snap domes (D‑16) | generic 4‑leg | 4 | 0.10 | 0.40 | *guess* |
+| 5 mm metal snap domes (D‑16) | Snaptron GX05300 | 4 | 0.38 | 1.52 | quoted (DigiKey Marketplace @100) |
 | FPC connector 24p 0.5 mm | XFCN/HDGC class | 1 | 0.15 | 0.15 | *guess* |
 | Reverse‑polarity P‑FET | DMG2305UX class | 1 | 0.06 | 0.06 | *guess* |
 | E‑paper rail switch | TPS22916 class | 1 | 0.30 | 0.30 | *guess* |
 | Bulk cap ~220 µF | polymer/tantalum | 1 | 0.25 | 0.25 | *guess* |
 | Other passives, 32 kHz crystal | misc | 1 | 0.30 | 0.30 | *guess* |
-| Disc magnets 10 × 3 mm (tag) | N52 | 4 | 0.12 | 0.48 | *guess* |
+| Disc magnets ~10 × 3 mm N52 (tag) | K&J D62‑N52 | 4 | 0.92 | 3.68 | quoted (K&J, 1–24 price) |
 | Steel discs (base; magnets if the pull test is weak) | 10 × 3 mm, zinc plated | 4 | 0.04 | 0.16 | *guess* |
-| **Parts per tag** | | | | **14.34** | $2.50 of it guessed |
+| Shell screws M2 × 10, thread‑forming | PT‑style pan head | 4 | 0.10 | 0.40 | *guess* |
+| Wall screw for the base | #10 × 1‑1/4 in flat head | 1 | 0.10 | 0.10 | *guess* |
+| **Parts per tag** | | | | **19.16** | $2.12 of it guessed |
 
 | Batch cost | $ |
 |---|---|
-| Parts for 28 sets | 402 |
+| Parts for 28 sets | 536 |
 | PCBWay boards (30 pcs, ~Ø55 mm, 2‑layer, 1.0 mm) + DHL | 60 *guess* |
 | Stencil | 20 *guess* |
 | Distributor + Good Display shipping | 65 *guess* |
 | Extra panels and modules for rework | 30 *guess* |
-| **Pilot total** | **≈ 577** (≈ $23 per working tag) |
+| Polycarbonate lens sheet + 3M 468MP adhesive for lens frames | 37 *guess* |
+| Snaptron shipping | 15 |
+| **Pilot total** | **≈ 763** (≈ $31 per working tag) |
 
 {: .guess }
 Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
@@ -54,17 +58,18 @@ Assumes runs of 1k+ tags, moulded plastics and turnkey assembly. Parts at 1k+ pr
 
 | | $ / tag |
 |---|---|
-| Parts (same functions as above, 1k+ prices) | 11.04 |
+| Parts (same functions as above, 1k+ prices; generic bulk magnets) | 12.29 |
 | Bare PCB | 0.40 *guess* |
 | SMT assembly, flashing, test | 1.50 *guess* |
 | Moulded shells, door, lens, O‑ring | 2.00 *guess* |
 | Button caps, bezel ring, base, packing | 1.15 *guess* |
-| **Per tag** | **≈ 16** |
-| **Set of 100** | **≈ $1,600** |
+| **Per tag** | **≈ 17** |
+| **Set of 100** | **≈ $1,750** |
 
 Biggest levers, roughly in order:
 - **BLE module (~$4.90).** Chip‑down nRF52805/nRF54L05 would save roughly $2–3 a tag but means RF layout and our own certification (D‑8). nRF54L15 modules (Fanstel BM15M, Raytac AN54LV‑15) are about $5 at 1k, similar to nRF52832 modules.
 - **Display (~$3 guess).** A direct 1k quote from Good Display or another ESL panel maker could be well under this.
+- **Magnets and domes (pilot).** K&J magnets ($3.68 a tag) and Snaptron domes ($1.52) are premium sources; generic N52 discs and AliExpress domes would cut about $4 a tag from the pilot.
 - **Coin cell (~$1.13).** Buying direct from a cell maker at volume is often half that.
 - **Base discs.** Steel discs in the base (chosen 12/09) are already counted; assembly costs are worth quoting.
 
@@ -77,11 +82,11 @@ This is above the ≤ $15 target in C‑1; the module and panel quotes decide wh
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 577 | See above |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 763 | See above |
 
 ## Pricing sanity check
 
-If a tag costs ~$16 to build, selling to gyms at **$30–40 per tag** (bases included), or as a subscription (hardware at cost + app/dashboard per month), leaves room for support and replacements. A medium gym with ~150 problems would spend ~$5k for a full set, compared with near zero for plastic tags. The value pitch has to be the setter time saved and the data, not the tag itself.
+If a tag costs ~$17 to build, selling to gyms at **$30–40 per tag** (bases included), or as a subscription (hardware at cost + app/dashboard per month), leaves room for support and replacements. A medium gym with ~150 problems would spend ~$5k for a full set, compared with near zero for plastic tags. The value pitch has to be the setter time saved and the data, not the tag itself.
 
 {: .question }
 How many problems does Aaron's gym keep up, and how often do they reset? That sets the pilot size and the battery maths.
