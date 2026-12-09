@@ -39,7 +39,7 @@ Roles below are by position after orientation (see above).
 |---|---|---|---|
 | ▲ / ▼ | Start vote at setter grade ±1 | Change grade | – |
 | ✓ | Start vote at setter grade | Submit vote | – |
-| Hold ✓ 2 s | Pairing mode (30 s) | – | Pairing mode |
+| Hold ✓ 2 s | Show pairing QR (60 s) | – | Show pairing QR |
 | Hold ✓ 5 s (Could) | Log ascent ("I sent it") | – | – |
 | Hold ✓ + ▲ 10 s | Factory reset request (needs power cycle to confirm) | | |
 | No input 5 s | – | Cancel, back to Live | – |
@@ -74,7 +74,8 @@ The histogram always shows the setter grade ±3 steps, clipped to the scale.
 - Grade block: centred, takes the top ~55% of the screen.
 - Crowd line: "Crowd V4.5" + vote count.
 - Histogram: 6–7 bars, dashed marker at the setter grade.
-- Status bar (inverted) only when something needs attention: low battery, pairing, drift alert.
+- Status bar (inverted) only when something needs attention: low battery, drift alert.
+- Pairing QR screen: QR centred and as large as possible (≥ 140 px), tag ID in text under it, countdown bar.
 
 ## Accessibility
 

@@ -23,6 +23,7 @@ Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDi
 
 - [ ] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf52840dk/nrf52840` succeeds in CI.
 - [ ] E‑paper driver + renderer for screens 1–6. **Done when** all six screens render and partial refresh is < 0.6 s.
+- [ ] Pairing QR screen (QR encoder, e.g. a small C QR library) with one‑time nonce.
 - [ ] Button state machine per [BLE protocol](ble-protocol.html#tag-state-machine), with cooldown. **Done when** unit tests (ztest, native_sim) cover the state machine.
 - [ ] Advertising payload per spec. **Done when** nRF Connect mobile decodes the fields as expected.
 - [ ] GATT service with HMAC‑signed writes. **Done when** a Python `bleak` test script can claim, assign, read votes, retire, and a bad signature is rejected.
@@ -32,7 +33,8 @@ Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDi
 ## Phase 1B: setter app MVP
 
 - [ ] `app/` Flutter project, `flutter_blue_plus`, Drift/SQLite. **Done when** it builds for iOS and Android.
-- [ ] Nearby list from adverts, sorted by RSSI. **Done when** a dev‑kit tag shows up with decoded fields.
+- [ ] Scan‑tag flow: camera QR scan → connect to that address → nonce in first signed write. **Done when** pairing works with 5+ tags powered nearby.
+- [ ] Nearby list from adverts, sorted by RSSI (fallback + inventory). **Done when** a dev‑kit tag shows up with decoded fields.
 - [ ] Claim + assign + retire flows with HMAC signing, shared test vectors with the firmware.
 - [ ] Gym settings: grade scales, colours, zones, setters, gym key QR export.
 - [ ] Reset night batch flow + CSV export.
@@ -53,7 +55,7 @@ Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDi
 
 - [ ] Gateway: nRF or ESP32 scanner at the front desk, posting adverts to a small backend.
 - [ ] Backend (Supabase or similar) for multi‑setter sync and history.
-- [ ] Climber web page via NFC/QR; merge web votes with tag votes.
+- [ ] Climber app/web: search routes by name, colour, grade, zone; merge app votes with tag votes.
 - [ ] Dashboard: wall map, grade distribution, drift alerts, setter stats.
 
 ## Phase 4: productise (only if selling)

@@ -20,7 +20,6 @@ flowchart LR
     MCU -- GPIO + wake --> BTN[4 sealed buttons]
     MCU -- I2C/SPI + INT --> ACC[Accelerometer<br/>LIS2DH12 class]
     MCU -- ADC / VDD sense --> BAT
-    MCU -. later .- NFC[NFC antenna<br/>or NTAG sticker]
     MCU --- SWD[Tag‑Connect SWD pads]
 ```
 

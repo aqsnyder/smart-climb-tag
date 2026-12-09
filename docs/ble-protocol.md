@@ -47,9 +47,10 @@ stateDiagram-v2
     Live --> Live: setter edits route
     Live --> Idle: retire route
     Idle --> Unclaimed: factory reset (signed)
-    Live --> Pairing: hold ✓ 2 s
-    Idle --> Pairing: hold ✓ 2 s
-    Pairing --> Live: 30 s timeout / app connects
+    Live --> PairingQR: hold ✓ 2 s
+    Idle --> PairingQR: hold ✓ 2 s
+    Unclaimed --> PairingQR: hold ✓ 2 s
+    PairingQR --> Live: app connects + signed write / 60 s timeout
 ```
 
 ## Advertising payload
@@ -88,7 +89,9 @@ Manufacturer Specific Data so the app can show a full wall inventory without con
 App‑level signed writes instead of BLE bonding. Each gym has a 128‑bit **gym key**, written to a tag once during `CLAIM`. Every write carries `HMAC‑SHA256(gym_key, nonce ‖ payload)` truncated to 8 bytes. Any setter phone that holds the gym key can manage any tag without pairing each phone to each tag.
 
 - Bonding is awkward with dozens of tags and several setter phones, and iOS bonding UX is clunky.
-- Claiming an unclaimed tag requires physical presence: hold ✓ for 2 s within the last 30 s.
+- **Pairing by QR (D‑14):** holding ✓ for 2 s shows a QR code on the e‑paper. It encodes `sct:1/<tag ID>/<BLE address>/<pairing nonce>`. The setter app scans it, connects straight to that address, and must include the nonce in its first signed write. The nonce is random per QR display and expires after 60 s or one use.
+- Claiming an unclaimed tag requires a valid pairing nonce, which proves the setter is physically at the tag. A photo of an old QR is useless once it expires.
+- QR size: version 3 (29×29 modules) at 5 px/module = 145 px, fits the 200 px screen with a quiet zone (guess: check the payload length once the format is fixed).
 - Factory reset requires either a signed command or a long hold (10 s ✓ + ▲) plus a power cycle, so a lost gym key does not brick a fleet.
 - Reads are open: grades are public information anyway.
 - Firmware images signed with MCUboot keys; DFU only accepted with a signed `DFU_ENABLE` command first.

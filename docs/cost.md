@@ -31,7 +31,6 @@ Every price on this page is a rough guess from memory of typical hobby and small
 |---|---|
 | Base (moulded cup) + stamped steel ring | 0.50–1.00 |
 | Start chip (moulded) | 0.05–0.15 |
-| NFC sticker (phase 3) | 0.10–0.20 |
 
 ## One‑off costs
 

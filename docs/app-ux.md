@@ -16,8 +16,8 @@ nav_order: 8
 | | Setter app | Climber page |
 |---|---|---|
 | Who | Setters, head setter | Anyone with a phone |
-| Platform | Native app (Flutter + `flutter_blue_plus`) | Web page opened by NFC tap or QR on the bezel |
-| Talks to | Tags over BLE (signed writes) | Cloud DB only (phase 3); no BLE, because iOS Safari has no Web Bluetooth |
+| Platform | Native app (Flutter + `flutter_blue_plus`) | Climber app or web page, used off the mat |
+| Talks to | Tags over BLE (signed writes) | Cloud DB only (phase 3); never the tags directly |
 | v1? | **Yes** | No, phase 3 |
 
 {: .decision }
@@ -25,7 +25,7 @@ Flutter for the setter app: one codebase for iOS and Android, a mature BLE plugi
 
 ## Setter app screens
 
-1. **Nearby tags**: built from passive advert scans, no connections. Sorted by signal strength, so the tag in front of you is on top. Badges: pairing, low battery, drift alert, unassigned. Doubles as a wall inventory.
+1. **Scan tag** (primary): a big button opens the camera; scanning the tag's pairing QR connects straight to it. **Nearby tags** (fallback and inventory): built from passive advert scans, sorted by signal strength. Badges: pairing, low battery, drift alert, unassigned. Doubles as a wall inventory.
 2. **New problem / Edit**: grade chips (scale from gym settings), colour swatches, zone, setter (defaults to me), auto number and date. One big **Write to tag** button. The tag flashes its screen to confirm.
 3. **Route detail**: setter vs crowd, histogram, ascents, votes over time. Actions: Edit, Clear votes, Retire.
 4. **Reset night**: pick a zone; walk the wall; tags in range move to the top; tap to retire. Retiring archives the votes to the phone and resets the tag to Idle. Low battery tags are flagged so cells get swapped while tags are off the wall.
@@ -36,7 +36,7 @@ Flutter for the setter app: one codebase for iOS and Android, a mature BLE plugi
 
 - **Big targets, one hand.** Setters hold a drill in the other hand.
 - **Offline first.** Everything works with no signal. Sync is a later add‑on.
-- **Proximity, not IDs.** Nobody should type or read a tag ID. Pairing is "hold ✓ on the tag" + "top of the list".
+- **Scan, don't hunt.** Nobody should type or read a tag ID, or guess which of 20 nearby tags is the right one. Pairing is "hold ✓ on the tag" + "scan the QR" (D‑14).
 - **Undo.** Retire and Clear votes get a 10 s undo snackbar; archived data stays on the phone.
 - **Batch safety.** No "retire everything in range" without a confirm that names the count and zone.
 
@@ -49,6 +49,11 @@ Flutter for the setter app: one codebase for iOS and Android, a mature BLE plugi
 {: .question }
 Does the gym want multi‑setter sync (shared history across phones) in v1? If yes, a small hosted backend (Supabase or Firebase) comes in earlier. See [Open questions](open-questions.html).
 
-## Climber page (phase 3)
+## Climber app (phase 3)
 
-Reached via an NTAG213 sticker or QR on the bezel. Shows the route card, the crowd histogram, and lets a logged‑in climber vote once per route and log ascents. Votes from the web merge with tag votes in the cloud; the gateway or the next setter visit pushes the merged numbers back to the tag.
+{: .decision }
+Climbers find a problem by **searching the app** (name, colour, grade, wall zone, setter), not by scanning or tapping the tag. Nothing on the tag invites phones onto the mat (D‑15).
+
+- Built on the cloud DB, which the setter app fills when routes are assigned. Works away from the wall: browse before a session, log ascents and rate afterwards.
+- App votes merge with tag votes in the cloud; the gateway or the next setter visit pushes merged numbers back to the tag.
+- No BLE in the climber app, so no "near me" list and no reason to stand at the wall with a phone.

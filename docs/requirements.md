@@ -21,14 +21,14 @@ Numbered so code, tests and decisions can cite them. **Must** = v1 pilot blocker
 | F‑4 | Must | Climber can submit a grade vote on the tag without a phone. |
 | F‑5 | Must | Setter can assign, edit and retire a route from a phone over BLE. |
 | F‑6 | Must | Only authorised setters (gym key) can write route data or wipe votes. |
-| F‑7 | Must | Tag identifies itself to the app on demand (button hold, or app "identify" flashes the screen). |
+| F‑7 | Must | Tag shows a pairing QR on demand (hold ✓ 2 s) so the setter app connects to exactly that tag; app "identify" flashes the screen. |
 | F‑8 | Must | Votes persist through battery removal (stored in flash). |
 | F‑9 | Should | Support grade scales: V‑scale, Font, and custom circuits (colour bands, ranges like "V2–V4"). |
 | F‑10 | Should | Show hold colour (as text or colour bezel) and setter initials and set date. |
 | F‑11 | Should | Broadcast a summary (route, grade, votes, battery) in advertising so the app can inventory a wall without connecting. |
 | F‑12 | Should | Over‑the‑air firmware update. |
 | F‑13 | Could | "I sent it" ascent counter. |
-| F‑14 | Could | NFC/QR link to a phone page for the route. |
+| F‑14 | Could | Climber app: find routes by name, colour, grade or zone, used off the mat; no scan‑at‑the‑wall feature. |
 | F‑15 | Could | Gateway that scans all tags and feeds a gym dashboard. |
 
 ## Physical

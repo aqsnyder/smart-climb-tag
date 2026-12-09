@@ -44,8 +44,7 @@
     </g>
     <path d="M-126 110 h20 l-10 13 z" fill="#f7fafc"/>
     <path d="M106 122 h20 l-10 -13 z" fill="#f7fafc"/>
-    <!-- NFC / QR mark -->
-    <text x="0" y="168" font-size="10" fill="#a0aec0" text-anchor="middle">tap phone · climb #B‑17</text>
+    
   </g>
 
   <!-- annotations -->
@@ -64,8 +63,8 @@
     <text x="484" y="236" fill="#4a5568">top two ✓. Accelerometer turns screen + roles 90°</text>
     <text x="484" y="254" fill="#4a5568">Hold ✓ 2 s: pair with setter app</text>
     <circle cx="470" cy="282" r="6" fill="#a0aec0"/>
-    <text x="484" y="286"><tspan font-weight="700">NFC sticker / QR</tspan> on bezel (later phase)</text>
-    <text x="484" y="304" fill="#4a5568">Opens a route page for loggers</text>
+    <text x="484" y="286"><tspan font-weight="700">No QR/NFC for climbers</tspan>: phones stay off the mat</text>
+    <text x="484" y="304" fill="#4a5568">Setters get a pairing QR on screen (hold ✓ 2 s)</text>
     <text x="470" y="350" fill="#718096">Alternative layout to test: 2.13" landscape</text>
     <text x="470" y="368" fill="#718096">screen in a rounded‑rectangle body if the</text>
     <text x="470" y="386" fill="#718096">1.54" grade glyph is too small at 3 m.</text>

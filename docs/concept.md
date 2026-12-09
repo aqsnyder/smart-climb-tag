@@ -15,7 +15,7 @@ nav_order: 2
 |---|---|---|
 | **Route setter** | Label a new problem fast, see if the grade landed | Setter app (BLE), tag buttons for "identify" |
 | **Head setter** | Plan resets, check grading consistency across the team | Setter app: history and stats |
-| **Climber** | See the grade, argue with it, feel heard | Tag screen and buttons; optional phone page via NFC/QR |
+| **Climber** | See the grade, argue with it, feel heard | Tag screen and buttons on the wall; climber app off the mat (search by name, colour, grade, zone) |
 | **Front desk / owner** | Know what is on the wall, show off "community grades" | Optional gateway + dashboard (later phase) |
 
 ## The route lifecycle
@@ -36,8 +36,8 @@ flowchart LR
 ## Journey 1: setting a new problem
 
 1. Setter screws holds, and screws a **tag base** next to the start holds (or reuses a base already on the panel).
-2. Snaps a tag onto the base (magnet, any rotation; the screen turns itself upright). The tag shows "Unassigned · hold ✓ to pair".
-3. Opens the setter app, taps **New problem**. The app lists nearby tags sorted by signal strength. The setter holds ✓ on the tag for 2 s; that tag jumps to the top of the list with a "pairing" badge.
+2. Snaps a tag onto the base (magnet, any rotation; the screen turns itself upright). The tag shows "Unassigned · hold ✓ for QR".
+3. Holds ✓ on the tag for 2 s; the screen shows a pairing QR. Taps **Scan tag** in the setter app and points the camera at it. The app connects to exactly that tag, however many tags are nearby.
 4. Picks grade (V‑scale or the gym's own circuit), hold colour, wall zone, setter name. Taps **Write**.
 5. The tag refreshes: big grade, colour name, setter initials, date. Done in under 30 s.
 6. Optional: sticks **start chips** next to the start holds (see [Mechanical](mechanical.html#start-markers)).
@@ -57,7 +57,7 @@ flowchart LR
 
 ## Why not just a QR code and an app?
 
-Several climbing apps already put a QR code on each route so climbers can log and grade on their phones. That works for loggers, but most climbers do not carry a phone on the mat, and the grade on the wall stays a single opinion. The point of this tag is that the **community grade is visible on the wall** and voting takes one press. Phone logging can still be added via an NFC sticker or QR printed on the bezel (phase 3).
+Several climbing apps already put a QR code on each route so climbers can log and grade on their phones. That works for loggers, but most climbers do not carry a phone on the mat, and the grade on the wall stays a single opinion. The point of this tag is that the **community grade is visible on the wall** and voting takes one press. Climbers who want to log or look up routes use the climber app off the mat, finding problems by name, colour, grade or zone. On purpose, nothing on the tag invites climbers to get their phones out at the wall (D‑15).
 
 {: .guess }
 The claim that "most climbers do not carry a phone on the mat" is an assumption to check with the gym (see [Open questions](open-questions.html)).

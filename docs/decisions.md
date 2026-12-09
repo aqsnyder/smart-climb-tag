@@ -22,3 +22,5 @@ Short ADR‑style entries. Status is **Proposed** until Aaron confirms it. When 
 | D‑11 | Store a vote histogram on the tag, not individual votes | Proposed | Simple, private, low flash wear | Vote log |
 | D‑12 | Colour shown with a snap‑in bezel ring + colour name on screen | Proposed | Cheap, fast refresh, accessible | Colour e‑paper |
 | D‑13 | Magnet‑only snap mount: steel ring in a cupped base, ring magnet in the tag, accelerometer rotates the screen and button roles in 90° steps; 4 corner buttons | Proposed (Aaron, 12/08) | No twist or alignment for setters; lip takes side loads | D‑2 bayonet, free rotation with arbitrary‑angle rendering |
+| D‑14 | Setters pair by scanning a QR the tag shows on its e‑paper (hold ✓ 2 s); one‑time nonce doubles as proof of presence for claiming | Proposed (Aaron, 12/08) | No hunting among many nearby tags; free, no NFC hardware | RSSI list only, NFC tap, printed QR sticker |
+| D‑15 | Climbers find routes by searching the climber app off the mat; no QR/NFC on the tag for climbers | Proposed (Aaron, 12/08) | Keep phones off the mat | Bezel QR/NFC, BLE "near me" list |
