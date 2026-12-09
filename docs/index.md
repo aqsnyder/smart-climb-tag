@@ -20,7 +20,7 @@ Gyms label problems with a plastic tag or a strip of tape that carries a V grade
 | Setter pain today | What the tag does |
 |---|---|
 | Printing/writing tags every reset | Pick grade, colour and setter name in the app, tap the tag, done |
-| Tags fall off, get kicked, look tatty | Low‑profile puck, recessed screen, magnet + twist lock base |
+| Tags fall off, get kicked, look tatty | Low‑profile puck, recessed screen, magnet snap‑on base, screen self‑orients |
 | No feedback on grading except complaints | Live vote histogram per problem, and per‑setter "sandbag index" over time |
 | Hard to know what is on the wall | Every tag advertises its route over BLE; the app builds a wall inventory just by walking past |
 | Charging gadgets is a chore | Coin cell, multi‑year life estimate, battery swap in seconds (see [Power](power.html)) |

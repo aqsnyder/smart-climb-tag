@@ -36,7 +36,7 @@ flowchart LR
 ## Journey 1: setting a new problem
 
 1. Setter screws holds, and screws a **tag base** next to the start holds (or reuses a base already on the panel).
-2. Snaps a tag onto the base and twists to lock. The tag shows "Unassigned · hold ✓ to pair".
+2. Snaps a tag onto the base (magnet, any rotation; the screen turns itself upright). The tag shows "Unassigned · hold ✓ to pair".
 3. Opens the setter app, taps **New problem**. The app lists nearby tags sorted by signal strength. The setter holds ✓ on the tag for 2 s; that tag jumps to the top of the list with a "pairing" badge.
 4. Picks grade (V‑scale or the gym's own circuit), hold colour, wall zone, setter name. Taps **Write**.
 5. The tag refreshes: big grade, colour name, setter initials, date. Done in under 30 s.

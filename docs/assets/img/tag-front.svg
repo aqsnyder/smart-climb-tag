@@ -5,6 +5,7 @@
     <circle r="200" fill="#ed8936"/>
     <circle r="182" fill="#2d3748"/>
     <circle r="182" fill="none" stroke="#1a202c" stroke-width="2"/>
+    <g transform="scale(0.82) translate(0 45)">
     <!-- e-paper window -->
     <rect x="-112" y="-150" width="224" height="210" rx="8" fill="#1a202c"/>
     <rect x="-104" y="-142" width="208" height="194" rx="3" fill="#f1efe9"/>
@@ -32,17 +33,19 @@
         <text x="11" y="50">5</text><text x="41" y="50">6</text><text x="71" y="50">7</text>
       </g>
     </g>
-    <!-- buttons -->
-    <g>
-      <circle cx="-70" cy="112" r="26" fill="#4a5568" stroke="#a0aec0" stroke-width="2"/>
-      <circle cx="0" cy="124" r="30" fill="#4a5568" stroke="#a0aec0" stroke-width="2"/>
-      <circle cx="70" cy="112" r="26" fill="#4a5568" stroke="#a0aec0" stroke-width="2"/>
-      <path d="M-82 106 h24 l-12 16 z" fill="#f7fafc"/>
-      <path d="M-12 124 l8 9 l17 -18" stroke="#f7fafc" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M58 118 h24 l-12 -16 z" fill="#f7fafc"/>
     </g>
+    <!-- 4 corner buttons, roles assigned by orientation -->
+    <g fill="#4a5568" stroke="#a0aec0" stroke-width="2">
+      <circle cx="-116" cy="-116" r="19"/><circle cx="116" cy="-116" r="19"/>
+      <circle cx="-116" cy="116" r="19"/><circle cx="116" cy="116" r="19"/>
+    </g>
+    <g stroke="#f7fafc" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M-125 -116 l6 7 l13 -14"/><path d="M107 -116 l6 7 l13 -14"/>
+    </g>
+    <path d="M-126 110 h20 l-10 13 z" fill="#f7fafc"/>
+    <path d="M106 122 h20 l-10 -13 z" fill="#f7fafc"/>
     <!-- NFC / QR mark -->
-    <text x="0" y="172" font-size="10" fill="#a0aec0" text-anchor="middle">tap phone · climb #B‑17</text>
+    <text x="0" y="168" font-size="10" fill="#a0aec0" text-anchor="middle">tap phone · climb #B‑17</text>
   </g>
 
   <!-- annotations -->
@@ -56,10 +59,10 @@
     <text x="484" y="150"><tspan font-weight="700">E‑paper</tspan>: grade huge, crowd stats under it</text>
     <text x="484" y="168" fill="#4a5568">Dashed line on histogram = setter grade</text>
     <circle cx="470" cy="196" r="6" fill="#4a5568"/>
-    <text x="484" y="200"><tspan font-weight="700">▼ ✓ ▲</tspan>: big, gloveless, chalk‑proof</text>
-    <text x="484" y="218" fill="#4a5568">✓ or ▲/▼ opens a vote, ✓ submits, 5 s idle cancels</text>
-    <text x="484" y="236" fill="#4a5568">Hold ✓ 2 s: identify / pair with setter app</text>
-    <text x="484" y="254" fill="#4a5568">Hold ✓ 5 s (Could): "I sent it" ascent tally</text>
+    <text x="484" y="200"><tspan font-weight="700">4 corner buttons</tspan>: big, chalk‑proof</text>
+    <text x="484" y="218" fill="#4a5568">Roles follow gravity: bottom‑left ▼, bottom‑right ▲,</text>
+    <text x="484" y="236" fill="#4a5568">top two ✓. Accelerometer turns screen + roles 90°</text>
+    <text x="484" y="254" fill="#4a5568">Hold ✓ 2 s: pair with setter app</text>
     <circle cx="470" cy="282" r="6" fill="#a0aec0"/>
     <text x="484" y="286"><tspan font-weight="700">NFC sticker / QR</tspan> on bezel (later phase)</text>
     <text x="484" y="304" fill="#4a5568">Opens a route page for loggers</text>

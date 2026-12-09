@@ -31,6 +31,7 @@ The tag is the source of truth for its live route and votes. The app keeps a his
 
 - nRF Connect SDK (Zephyr), MCUboot + MCUmgr SMP for OTA DFU (F‑12).
 - Settings/NVS in flash for route data and vote histogram (F‑8).
+- Accelerometer: read gravity on motion wake (tag placed/moved), pick the nearest 90° rotation, then sleep the sensor's data path; motion interrupt also flags `removed`/`knocked` events.
 - Button handling via GPIO interrupts with debounce; system OFF or deep idle otherwise.
 - Display driver: Zephyr's SSD16xx driver or a thin custom driver; render with a tiny font set (one large grade font, one small text font) to keep flash small.
 

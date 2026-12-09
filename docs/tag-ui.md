@@ -19,7 +19,21 @@ nav_order: 7
 4. **Feedback within 0.5 s.** Use partial refresh for vote screens. Do a full refresh at night to clear ghosting.
 5. **Fail quiet.** If a press is ignored (cooldown, battery), say why on screen instead of doing nothing.
 
+## Orientation
+
+The tag snaps on magnetically at any of four 90° positions (D‑13). An accelerometer reads gravity when the tag is placed and turns the screen to match.
+
+- **Four buttons, one at each corner of the screen.** Whatever way the tag lands, two buttons are at the bottom and two at the top. The firmware gives them roles by position, not by part number: **bottom‑left = ▼, bottom‑right = ▲, either top button = ✓**.
+- **Soft labels.** Button symbols are drawn on the screen edge next to each button, so they always read correctly. The membrane itself has only plain round bumps.
+- **When it re‑reads:** on a motion wake (tag placed, moved or knocked), after the tag has been still for 1 s. A hysteresis band stops it flipping when the wall is steep or overhanging: on a roof the gravity vector is mostly into the panel, so it uses the in‑plane component and keeps the last rotation if that is too small.
+- **Bonus signals:** "removed from base" (big motion + magnet off, could add a Hall sensor), "knocked" events for the setter app, and tap‑to‑wake.
+
+{: .guess }
+The 1 s settle time and the overhang threshold (keep the last rotation if the in‑plane gravity is under ~0.3 g) are first guesses to tune on the prototype.
+
 ## Button map
+
+Roles below are by position after orientation (see above).
 
 | Input | Live | Voting | Idle / Unassigned |
 |---|---|---|---|

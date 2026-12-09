@@ -30,7 +30,7 @@ Answer these before or during the prototype. Record answers in [Decisions](decis
 | Q‑12 | Real current draw for advertising + partial refresh on the chosen panel? | Power Profiler Kit on the breadboard prototype |
 | Q‑13 | Does a CR2450 hold voltage through a refresh at 30% charge, at gym temperature? | Bench test with a part‑drained cell |
 | Q‑14 | Does BLE range hold through a wall of plywood and steel frame (tags on the far side of a cave)? | Walk test with a dev kit |
-| Q‑15 | Do the magnets or the steel strike plates detune the module antenna? | Compare RSSI with and without the base |
+| Q‑15 | Do the ring magnet or the steel ring detune the module antenna? | Compare RSSI with and without the base |
 | Q‑16 | Vote cooldown: 15 s, 60 s, or per‑session? | Pilot data + climber feedback |
 | Q‑17 | Median vs trimmed mean for the crowd figure? | Simulate with pilot votes |
 | Q‑18 | nRF52832 module vs nRF54L module: price, availability, NCS support today? | Check distributors and Nordic docs |

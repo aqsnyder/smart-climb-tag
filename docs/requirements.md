@@ -36,12 +36,13 @@ Numbered so code, tests and decisions can cite them. **Must** = v1 pilot blocker
 | ID | Pri | Requirement |
 |---|---|---|
 | P‑1 | Must | Mounts with tools setters already carry: impact driver and wood screws into plywood. One screw preferred. |
-| P‑2 | Must | Tag separates from the base without tools for a setter, but not by a casual tug (twist lock + magnet). |
+| P‑2 | Must | Tag separates from the base without tools for a setter, but not by a casual tug (magnet pull‑off ≥ *30 N* + cup lip against side loads). |
 | P‑3 | Must | Survives a fall, a kick from a climbing shoe, and a brush: *1.5 m* drop onto padded mat, *50 N* side load on the base. |
 | P‑4 | Must | Chalk‑tolerant: buttons and screen keep working with chalk dust; target *IP5X*‑ish dust ingress, splash resistant. |
 | P‑5 | Must | Low profile: ≤ *20 mm* proud of the wall including base, no sharp edges. |
 | P‑6 | Should | Footprint ≤ *75 mm* diameter so it fits between holds. |
 | P‑7 | Should | Base can also bolt into an existing 3/8"‑16 T‑nut (common hold insert) as a zero‑drill option. |
+| P‑9 | Must | Tag can be mounted at any of 4 rotations; the screen reads upright automatically (accelerometer). |
 | P‑8 | Could | Theft deterrent: optional security screw locks the tag to the base. |
 
 ## Power

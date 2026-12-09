@@ -10,7 +10,7 @@ Short ADR‑style entries. Status is **Proposed** until Aaron confirms it. When 
 | ID | Decision | Status | Reason | Alternatives |
 |---|---|---|---|---|
 | D‑1 | E‑paper display, 1.54" B/W with partial refresh for the prototype | Proposed | Zero hold power, readable, cheap | TFT/OLED (power), colour e‑paper (slow) |
-| D‑2 | Two‑piece mount: screwed base with steel plates + tag with magnets and bayonet twist lock | Proposed | One screw, cheap bases, survives kicks | Magnets only, adhesive, hook |
+| D‑2 | ~~Two‑piece mount: screwed base with steel plates + tag with magnets and bayonet twist lock~~ | Superseded by D‑13 | One screw, cheap bases, survives kicks | Magnets only, adhesive, hook |
 | D‑3 | Primary CR2450 coin cell with twist door, no charging | Proposed | ~3–4 year estimate, zero charging labour | LiPo + pogo dock, Qi, USB‑C |
 | D‑4 | Voting on the tag with ▼ ✓ ▲; phone voting later | Proposed | Phones are not on the mat (assumption Q‑6) | Phone‑only via QR/NFC |
 | D‑5 | Crowd figure = median, half‑grade resolution, hidden until 5 votes | Proposed | Robust to joke votes | Mean, trimmed mean |
@@ -21,3 +21,4 @@ Short ADR‑style entries. Status is **Proposed** until Aaron confirms it. When 
 | D‑10 | Flutter setter app, offline first | Proposed | One codebase, BLE plugin, no Web Bluetooth on iOS | React Native, native ×2 |
 | D‑11 | Store a vote histogram on the tag, not individual votes | Proposed | Simple, private, low flash wear | Vote log |
 | D‑12 | Colour shown with a snap‑in bezel ring + colour name on screen | Proposed | Cheap, fast refresh, accessible | Colour e‑paper |
+| D‑13 | Magnet‑only snap mount: steel ring in a cupped base, ring magnet in the tag, accelerometer rotates the screen and button roles in 90° steps; 4 corner buttons | Proposed (Aaron, 12/08) | No twist or alignment for setters; lip takes side loads | D‑2 bayonet, free rotation with arbitrary‑angle rendering |

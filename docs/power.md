@@ -17,7 +17,8 @@ flowchart LR
     CAP --> MCU[BLE SoC module<br/>nRF52 / nRF54L]
     CAP --> EPD[E‑paper panel<br/>SSD1681‑class driver]
     MCU -- SPI + BUSY/RST/DC --> EPD
-    MCU -- GPIO + wake --> BTN[3 sealed buttons]
+    MCU -- GPIO + wake --> BTN[4 sealed buttons]
+    MCU -- I2C/SPI + INT --> ACC[Accelerometer<br/>LIS2DH12 class]
     MCU -- ADC / VDD sense --> BAT
     MCU -. later .- NFC[NFC antenna<br/>or NTAG sticker]
     MCU --- SWD[Tag‑Connect SWD pads]
@@ -60,10 +61,11 @@ Assumptions: 40 climber interactions per day, each causes ~4 partial refreshes; 
 |---|---|---|
 | Sleep (RTC, RAM retention, button wake) | 2 µA × 24 h | 0.05 |
 | Advertising, 3 channels, 0 dBm, every 2 s | ~7 µA average | 0.17 |
+| Accelerometer, low‑power mode, motion wake | ~1 µA (guess) | 0.02 |
 | Partial refreshes | 160 × 0.5 s × 4 mA | 0.09 |
 | Full refresh | 1 × 3 s × 4 mA | 0.003 |
 | Setter connections | ~1 min/week | ~0 |
-| **Total** | | **≈ 0.31** |
+| **Total** | | **≈ 0.33** |
 
 | Battery | Usable capacity (derated ~70%) | Estimated life |
 |---|---|---|

@@ -22,13 +22,20 @@ nav_order: 4
 | Fixing | One countersunk #10 / 5 mm wood screw through the centre | Setters already carry these and an impact driver (P‑1) |
 | Anti‑rotation | Two small spurs on the back bite the plywood | One screw alone would let the base spin |
 | Alt. fixing | 3/8"‑16 socket cap bolt into an existing T‑nut | Zero drilling; uses the hold grid (P‑7) |
-| Retention | Magnets for pull‑in + 3‑lug bayonet, 20° twist with a detent | Magnets alone get knocked off by feet and brushes |
-| Magnets | 3 × N52 Ø6 × 2 mm in the **tag**, steel strike plates in the **base** | Keeps the base at ~$1 and avoids magnets collecting screws and chalk on the wall |
-| Orientation | "UP" arrow on the base face | Bayonet only seats one way, so the screen is always level |
-| Theft deterrent | Optional M2.5 security‑Torx grub screw through the tag rim into the base | For gyms that see tags walk off (P‑8) |
+| Retention | **Magnet only**: one ring magnet in the tag snaps onto a steel ring in the base. No twist, no alignment. | Setter just slaps it on (Aaron's idea, D‑13) |
+| Magnet | N42/N52 ring magnet, about Ø30 OD × Ø25 ID × 3 mm, sitting **around** the coin cell door | Pull force lands on the centre line; the coin cell fits inside the ring |
+| Steel | Stamped steel ring/washer (about Ø32 × 1 mm) moulded or pressed into the base, screw head inside it | ~$0.10 part; no magnets on the wall to collect screws and chalk |
+| Side load | Base is a shallow **cup with a 2 mm lip**; the tag nests inside it | Kicks and brushes push against the lip instead of shearing the magnet. A magnet holds far less in shear (friction only) than in pull |
+| Rotation | 4 soft detents (bumps on the base, dimples on the tag) so the tag settles at a 90° step; a TPU friction ring stops it spinning | The screen rotates in 90° steps, so the tag only has to land roughly square |
+| Orientation | **Accelerometer** on the tag reads gravity and rotates the screen and button roles (see [On‑tag UI](tag-ui.html#orientation)) | No "UP" arrow, no twisting, any of 4 positions works |
+| Removal | Pull straight off, with a thumb notch in the lip | Needs a deliberate pull, not a sideways knock |
+| Theft deterrent | Optional M2.5 security‑Torx grub screw through the lip into the tag rim | For gyms that see tags walk off (P‑8). The accelerometer can also log "removed" events |
 
 {: .guess }
-Magnet size, lug angle and wall thickness are first guesses. Prototype step: print 5 bases with different lug angles and detent heights, then hand them to setters and ask them to break them.
+Magnet size, lip height and pull force are first guesses. Target pull‑off ≥ 30 N (guess) so a fall onto it does not knock it off but a setter can still pull it. Prototype step: buy 3 ring magnet sizes, print bases with 1.5/2/3 mm lips, and let setters try to kick them off.
+
+{: .question }
+Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q‑7), keep the optional security grub screw through the lip.
 
 ## Tag stack (front to back)
 
@@ -48,7 +55,7 @@ The battery door faces the base, so nobody on the mat can open it. Pulling the t
 
 ## Buttons and sealing
 
-- Three tact switches with long travel under a moulded silicone or TPU membrane, like a car key fob. Chalk can't get into the switch, and they work with sweaty or chalky fingers.
+- Four tact switches (one per corner of the screen, see [orientation](tag-ui.html#orientation)) with long travel under a moulded silicone or TPU membrane, like a car key fob. Chalk can't get into the switch, and they work with sweaty or chalky fingers.
 - Capacitive touch is cheaper and has no moving parts, but chalk, sweat and gloves make it unreliable, and it costs idle current. Keep it as a fallback idea only.
 - O‑ring on the battery door and a gasket around the lens give splash resistance if someone wipes the tags down.
 
@@ -69,7 +76,7 @@ Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red
 2. Kick test: swing a climbing shoe into the tag; it must stay on the base.
 3. Brush test: 100 strokes with a boar's hair brush across the face.
 4. Chalk test: buttons pressed 1,000 times with chalky fingers, then check for dust inside.
-5. Pull test: the force to remove an unlocked tag vs a locked tag (target: unlocked ≥ 10 N, locked ≥ 50 N).
+5. Pull test: straight pull‑off force (target ≥ 30 N, guess) and sideways force to pop it over the lip (target ≥ 50 N).
 
 ## CAD next steps
 

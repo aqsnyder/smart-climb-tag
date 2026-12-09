@@ -16,9 +16,10 @@ Every price on this page is a rough guess from memory of typical hobby and small
 | Pre‑certified BLE module (nRF52832/nRF54L class) | 2.50–4.00 | Chip‑down saves ~$1–1.50 but costs certification |
 | PCB, 2‑layer Ø55 mm, 1.0 mm | 0.30–0.60 | |
 | Passives, FPC connector, P‑FET, load switch | 0.50–0.80 | |
-| 3 tact switches + silicone membrane | 0.40–0.70 | Membrane needs a small tool |
+| 4 tact switches + silicone membrane | 0.40–0.70 | Membrane needs a small tool |
 | CR2450 + holder | 0.35–0.60 | |
-| 3 × N52 magnets | 0.15–0.30 | |
+| Ring magnet, about Ø30 × 3 mm | 0.20–0.50 |
+| Accelerometer (LIS2DH12 class) | 0.40–0.90 | |
 | Enclosure: front, back, door, lens, O‑ring | 1.50–3.00 | Injection moulded; MJF/SLS prints are ~$4–8 for pilots |
 | Colour bezel ring | 0.10–0.25 | |
 | SMT assembly + test + flashing | 1.00–2.00 | |
@@ -28,7 +29,7 @@ Every price on this page is a rough guess from memory of typical hobby and small
 
 | Item | Est. $ |
 |---|---|
-| Base (moulded) + 3 steel strike plates | 0.60–1.20 |
+| Base (moulded cup) + stamped steel ring | 0.50–1.00 |
 | Start chip (moulded) | 0.05–0.15 |
 | NFC sticker (phase 3) | 0.10–0.20 |
 
