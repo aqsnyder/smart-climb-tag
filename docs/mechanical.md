@@ -55,7 +55,10 @@ The battery door faces the base, so nobody on the mat can open it. Pulling the t
 
 ## Buttons and sealing
 
-- Four tact switches (one per corner of the screen, see [orientation](tag-ui.html#orientation)) with long travel under a moulded silicone or TPU membrane, like a car key fob. Chalk can't get into the switch, and they work with sweaty or chalky fingers.
+- Four buttons, one at the middle of each screen edge (D‑16, see [orientation](tag-ui.html#orientation)). They sit clear of the e‑paper module, which the old corner positions hit.
+- **Click and rebound: 5 mm metal snap domes** on the PCB, one under each button. A TPU cap with a short plunger presses the dome, which buckles with a crisp click (about 0.2 mm travel, 1.6–2.5 N, a few hundred thousand cycles is typical for stainless domes, *guess* until a part is picked) and snaps back, pushing the cap up. Domes come on adhesive sheets, so they also seal the contact pads from chalk. Low‑profile SMD tact switches (for example 6 × 6 mm, 2.5 N) are the fallback if domes are hard to source.
+- In the prototype the cap is a printed TPU 95A part, and the model leaves 0.1 mm between the plunger and the dome. Production would use one moulded silicone keypad, like a car key fob.
+- Capacitive touch is cheaper and has no moving parts, but chalk, sweat and gloves make it unreliable, and it costs idle current. Keep it as a fallback idea only.
 - Capacitive touch is cheaper and has no moving parts, but chalk, sweat and gloves make it unreliable, and it costs idle current. Keep it as a fallback idea only.
 - O‑ring on the battery door and a gasket around the lens give splash resistance if someone wipes the tags down.
 
@@ -68,7 +71,9 @@ v1: one smart tag per problem, placed by the start, plus optional **passive star
 
 ## Colour bezel ring
 
-Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red/yellow, or the 6‑colour panels) is slower to refresh and costs more. A snap‑in coloured bezel ring is a cheaper fix: setters keep a bin of rings in the 8–10 hold colours and swap them at reset. The app also writes the colour name on screen, for colour‑blind climbers.
+Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red/yellow, or the 6‑colour panels) is slower to refresh and costs more. A snap‑in coloured bezel ring is a cheaper fix: setters keep a bin of rings in the 8–10 hold colours and swap them at reset.
+
+**How it stays on (D‑16):** the ring has a 0.2–0.3 mm bead on its inside edge that clicks into a groove around the front‑shell step. Pushing it on takes a firm press, and it pries off with a fingernail or a guitar pick. The ring sits inside the base lip when the tag is mounted, so nothing can catch its edge. Print it in PETG, which flexes enough for the snap; PLA may crack. If a ring still comes loose on the prototype, add a drop of removable glue. *Guess:* the bead size needs a test print. The app also writes the colour name on screen, for colour‑blind climbers.
 
 ## Robustness checks for the prototype
 

@@ -35,12 +35,22 @@ const DOOR_T = 1.2;
 const WIN = 30.5;
 const LENS = 33.0;
 const LENS_T = 0.8;
-const BTN_R = 19.5;
+const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module corners
+const BTN_ANG = [0, 90, 180, 270];
+const SCREW_ANG = [45, 135, 225, 315];
+const EPD_W = 31.8;         // e-paper module outline (1.54" class), guess
+const EPD_L = 37.3;
+const EPD_T = 1.0;
+const PCB_T = 1.0;
+const PCB_TOP = 2.5;        // PCB top face, front-shell local z
+const DOME_H = 0.35;        // 5 mm metal snap dome on the PCB under each button
+const PLUNGER_GAP = 0.1;
+const SNAP = 0.3;           // bezel snap bead / groove depth
 const BTN_D = 8.0;
 const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
 const LIP_W = 2.5;
-const DETENT_R = 26.0;
+const DETENT_R = 24.0;
 const DETENT_RAD = 1.2;
 const SCREW_HOLE = 5.2;
 const CSK_D = 10.5;
@@ -123,8 +133,8 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
         cyl(context, o, pid + "c1" + ("det" ~ i), det[i][0], det[i][1], DETENT_RAD + 0.25, -1, DETENT_RAD);
-    const scr = polar(tagR - 4.8, [90, 210, 330]);
-    for (var i = 0; i < 3; i += 1)
+    const scr = polar(tagR - 4.8, SCREW_ANG);
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
         cyl(context, o, pid + "c1" + ("scr" ~ i), scr[i][0], scr[i][1], 1.2, -1, BACK_H + 1);
         cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 2.0);
@@ -142,20 +152,23 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, -1, ceil0);
     cuboid(context, o, pid + "c1" + "win", -WIN / 2, -WIN / 2, -1, WIN / 2, WIN / 2, bodyH + 1);
     cuboid(context, o, pid + "c1" + "lens", -LENS / 2, -LENS / 2, ceil0 - 0.01, LENS / 2, LENS / 2, ceil0 + LENS_T);
-    var k = 0;
-    for (var sx in [-1, 1])
-        for (var sy in [-1, 1])
-        {
-            cyl(context, o, pid + "c1" + ("btn" ~ k), sx * BTN_R, sy * BTN_R, BTN_D / 2, -1, bodyH + 1);
-            k += 1;
-        }
+    const btn = polar(BTN_R, BTN_ANG);
+    for (var k = 0; k < 4; k += 1)
+        cyl(context, o, pid + "c1" + ("btn" ~ k), btn[k][0], btn[k][1], BTN_D / 2, -1, bodyH + 1);
+    // snap groove around the bezel step
     cutNs(context, pid, "c1");
+    // snap groove: annular cut 0.3 mm deep x 0.4 mm tall in the step wall
+    cyl(context, o, pid + "gr" + "o", 0, 0, (bezelId - 0.2) / 2 + 1, bodyH - STEP + 0.3, bodyH - STEP + 0.7);
+    cyl(context, o, pid + "gr" + "i", 0, 0, (bezelId - 0.2) / 2 - SNAP, bodyH - STEP + 0.29, bodyH - STEP + 0.71);
+    opBoolean(context, pid + "gr" + "sub", { "tools" : qCreatedBy(pid + "gr" + "i", EntityType.BODY),
+                "targets" : qCreatedBy(pid + "gr" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
+    cutNs(context, pid, "gr");
     const reach = BACK_H - BACK_FLOOR;
-    const scr = polar(tagR - 4.8, [90, 210, 330]);
-    for (var i = 0; i < 3; i += 1)
+    const scr = polar(tagR - 4.8, SCREW_ANG);
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + ("boss" ~ i), scr[i][0], scr[i][1], 2.5, -reach, ceil0 + 0.1);
     joinAll(context, pid, "b");
-    for (var i = 0; i < 3; i += 1)
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, -reach - 1, ceil0 - 0.1);
     cutNs(context, pid, "c2");
 }
@@ -181,6 +194,11 @@ function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, 
     cyl(context, o, pid + "main", 0, 0, tagR, 0, STEP + 0.4);
     cyl(context, o, pid + "c1" + "in", 0, 0, bezelId / 2, -1, STEP + 1.4);
     cutNs(context, pid, "c1");
+    // snap bead: 0.3 mm inward ridge that clicks into the step groove
+    cyl(context, o, pid + "bead", 0, 0, bezelId / 2 + 0.01, 0.35, 0.65);
+    cyl(context, o, pid + "c2" + "beadIn", 0, 0, bezelId / 2 - SNAP + 0.1, 0.2, 0.8);
+    cutNs(context, pid, "c2");
+    joinAll(context, pid, "b");
 }
 
 function buildButton(context is Context, o is Vector, pid is Id)
@@ -190,10 +208,51 @@ function buildButton(context is Context, o is Vector, pid is Id)
     const domeH = 1.8;
     cyl(context, o, pid + "flange", 0, 0, 5.4, 0, 0.8);
     cyl(context, o, pid + "stem", 0, 0, r, 0.79, stemTop + 0.01);
-    cyl(context, o, pid + "plunger", 0, 0, 1.5, -1.5, 0.01);
+    const ceil0 = FRONT_H - 0.4 - TOP;
+    const plungerLen = (ceil0 - 0.8) - (PCB_TOP + DOME_H + PLUNGER_GAP);
+    cyl(context, o, pid + "plunger", 0, 0, 1.5, -plungerLen, 0.01);
     fCone(context, pid + "dome", { "bottomCenter" : o + p3(0, 0, stemTop - 0.01), "topCenter" : o + p3(0, 0, stemTop + domeH),
                 "bottomRadius" : mm(r), "topRadius" : mm(r * 0.6) });
     joinAll(context, pid, "a");
+}
+
+function buildHardware(context is Context, id is Id, tagR is number, magPts is array, magD is number, magT is number, fit is number)
+{
+    const zb = BASE_FLOOR;                 // tag back face (abs)
+    const zf = BASE_FLOOR + BACK_H;        // front shell mating plane (abs)
+    const ceil0 = FRONT_H - 0.4 - TOP;
+    const o0 = vector(0, 0, 0) * millimeter;
+    for (var i = 0; i < size(magPts); i += 1)
+    {
+        cyl(context, o0, id + ("magTag" ~ i), magPts[i][0], magPts[i][1], magD / 2, zb, zb + magT);
+        cyl(context, o0, id + ("magBase" ~ i), magPts[i][0], magPts[i][1], magD / 2, BASE_FLOOR - magT - 0.1, BASE_FLOOR - 0.1);
+    }
+    // wood screw: countersunk head flush with the floor, 30 mm into the wall
+    const cskH = (CSK_D - SCREW_HOLE) / 2;
+    fCone(context, id + "wood" + "head", { "bottomCenter" : p3(0, 0, BASE_FLOOR - cskH), "topCenter" : p3(0, 0, BASE_FLOOR),
+                "bottomRadius" : mm(SCREW_HOLE / 2 - 0.1), "topRadius" : mm(CSK_D / 2 - 0.1) });
+    cyl(context, o0, id + "wood" + "shank", 0, 0, 2.4, -30, BASE_FLOOR - cskH + 0.01);
+    joinAll(context, id + "wood", "j");
+    // M2 x 10 shell screws from the back
+    const scr = polar(tagR - 4.8, SCREW_ANG);
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
+    {
+        cyl(context, o0, id + ("m2_" ~ i) + "head", scr[i][0], scr[i][1], 1.9, zb + 0.5, zb + 2.0);
+        cyl(context, o0, id + ("m2_" ~ i) + "shank", scr[i][0], scr[i][1], 1.0, zb + 1.99, zb + 10.5);
+        joinAll(context, id + ("m2_" ~ i), "j");
+    }
+    // CR2450 resting on the battery door ring
+    cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T + 0.8, zb + DOOR_T + 5.8);
+    // PCB (notched for bosses) + 4 snap domes
+    cyl(context, o0, id + "pcb" + "main", 0, 0, tagR - WALL - 0.4, zf + PCB_TOP - PCB_T, zf + PCB_TOP);
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
+        cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], 2.9, zf, zf + PCB_TOP + 1);
+    cutNs(context, id + "pcb", "c1");
+    const btn = polar(BTN_R, BTN_ANG);
+    for (var k = 0; k < 4; k += 1)
+        cyl(context, o0, id + ("dome" ~ k), btn[k][0], btn[k][1], 2.5, zf + PCB_TOP, zf + PCB_TOP + DOME_H);
+    // e-paper module directly under the lens
+    cuboid(context, o0, id + "epd", -EPD_W / 2, -EPD_L / 2, zf + ceil0 - EPD_T, EPD_W / 2, EPD_L / 2, zf + ceil0);
 }
 
 function buildChip(context is Context, o is Vector, pid is Id, label is string)
@@ -265,20 +324,16 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             const zf = BASE_FLOOR + BACK_H;
             off = { "base" : [0, 0, 0], "back" : [0, 0, BASE_FLOOR], "door" : [0, 0, BASE_FLOOR], "front" : [0, 0, zf],
                     "bezel" : [0, 0, zf + bodyH - STEP], "lens" : [0, 0, zf + bodyH - TOP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
-            var k = 0;
-            for (var sx in [-1, 1])
-                for (var sy in [-1, 1])
-                {
-                    off["button" ~ k] = [sx * BTN_R, sy * BTN_R, zf + bodyH - TOP - 0.8];
-                    k += 1;
-                }
+            const btn = polar(BTN_R, BTN_ANG);
+            for (var k = 0; k < 4; k += 1)
+                off["button" ~ k] = [btn[k][0], btn[k][1], zf + bodyH - TOP - 0.8];
         }
         else
         {
             off = { "base" : [0, 0, 0], "back" : [baseD / 2 + g / 2 + 5, 0, 0], "front" : [baseD / 2 + 1.5 * g + 5, 0, BACK_H - BACK_FLOOR],
                     "bezel" : [baseD / 2 + 2.5 * g + 5, 0, 0], "door" : [0, -g, 0], "lens" : [185, -g, 0], "chipS" : [110, -g, 0], "chipTop" : [145, -g, 0] };
             for (var i = 0; i < 4; i += 1)
-                off["button" ~ i] = [30 + i * 15, -g, 1.5];
+                off["button" ~ i] = [30 + i * 15, -g, 3];
         }
         try { buildBase(context, ov(off["base"]), id + "base", baseD / 2, magPts, magR, magT); } catch (e) { throw regenError("base: " ~ toString(e)); }
         try { buildBack(context, ov(off["back"]), id + "back", tagR, magPts, magR, magT, fit); } catch (e) { throw regenError("back: " ~ toString(e)); }
@@ -290,6 +345,9 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         try { buildLens(context, ov(off["lens"]), id + "lens"); } catch (e) { throw regenError("lens: " ~ toString(e)); }
         try { buildChip(context, ov(off["chipS"]), id + "chipS", "S"); } catch (e) { throw regenError("chipS: " ~ toString(e)); }
         try { buildChip(context, ov(off["chipTop"]), id + "chipTop", "TOP"); } catch (e) { throw regenError("chipTop: " ~ toString(e)); }
+
+        if (definition.layout == SctLayout.ASSEMBLED)
+            try { buildHardware(context, id + "hw", tagR, magPts, definition.magD / millimeter, magT, fit); } catch (e) { throw regenError("hardware: " ~ toString(e)); }
 
         const petg = material("PETG", 1270 * kilogram / meter ^ 3);
         const pla = material("PLA", 1240 * kilogram / meter ^ 3);
@@ -308,4 +366,25 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         finish(context, id + "lens", "Lens (0.8 mm clear PC, cut from sheet)", color(0.75, 0.85, 0.95, 0.35), pc);
         finish(context, id + "chipS", "Start chip S", orange, pla);
         finish(context, id + "chipTop", "Start chip TOP", orange, pla);
+        if (definition.layout == SctLayout.ASSEMBLED)
+        {
+            const ndfeb = material("NdFeB N52", 7500 * kilogram / meter ^ 3);
+            const steel = material("Steel, zinc plated", 7850 * kilogram / meter ^ 3);
+            const metal = color(0.72, 0.74, 0.77);
+            for (var i = 0; i < size(magPts); i += 1)
+            {
+                finish(context, id + "hw" + ("magTag" ~ i), "HW Magnet 10x3 N52 (tag) " ~ (i + 1), color(0.8, 0.8, 0.82), ndfeb);
+                finish(context, id + "hw" + ("magBase" ~ i), "HW Magnet or steel disc 10x3 (base) " ~ (i + 1), color(0.8, 0.8, 0.82), ndfeb);
+            }
+            finish(context, id + "hw" + "wood", "HW Wood screw #10 / 5 mm countersunk", metal, steel);
+            for (var i = 0; i < size(SCREW_ANG); i += 1)
+            {
+                finish(context, id + "hw" + ("m2_" ~ i), "HW M2x10 self-tapping screw " ~ (i + 1), metal, steel);
+            }
+            finish(context, id + "hw" + "cell", "HW CR2450 coin cell", color(0.85, 0.86, 0.88), material("Lithium cell", 2900 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "pcb", "HW PCB envelope (1.0 mm FR4)", color(0.12, 0.42, 0.23), material("FR4", 1850 * kilogram / meter ^ 3));
+            for (var k = 0; k < 4; k += 1)
+                finish(context, id + "hw" + ("dome" ~ k), "HW Metal snap dome 5 mm " ~ (k + 1), metal, steel);
+            finish(context, id + "hw" + "epd", "HW E-paper 1.54in module (envelope)", color(0.9, 0.89, 0.85), material("Glass", 2500 * kilogram / meter ^ 3));
+        }
     }, { "layout" : SctLayout.PRINT });
