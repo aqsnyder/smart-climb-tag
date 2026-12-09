@@ -20,3 +20,6 @@ callouts:
   question:
     title: Open question
     color: purple
+  important:
+    title: Important
+    color: red

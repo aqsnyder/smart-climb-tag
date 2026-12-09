@@ -1,0 +1,8 @@
+id,item,usd_per_tag,basis,notes
+PCB,Bare PCB at 1k+,0.40,guess,
+PCBA,SMT assembly + flash + test at 1k+,1.50,guess,Turnkey (e.g. JLCPCB/PCBWay) quote needed
+ENCL,Moulded front + back shell + door + lens + O-ring,2.00,guess,1.50-3.00
+CAPS,TPU/silicone button caps (4),0.30,guess,
+BEZEL,Colour bezel ring,0.15,guess,
+BASE,Moulded base,0.50,guess,
+PACK,Packing/labels,0.20,guess,

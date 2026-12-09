@@ -1,36 +1,74 @@
 ---
-title: Cost targets
+title: Cost
 nav_order: 10
 ---
 
-# Cost targets
+# Cost
+{: .no_toc }
+
+1. TOC
+{:toc}
+
+{: .important }
+**Example parts, not a part selection.** Each line prices a *function* (display, BLE module, accelerometer…) using one example part so we can track rough cost before the board exists. Schematic and layout work is free to pick different parts; when it does, update `bom/parts.csv` to match. Display size (Q‑11) and module (Q‑18) are still open.
+
+The data lives in [`bom/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/bom) as CSV files, with a source URL and check date for every quoted price. `python3 bom/bom_cost.py` regenerates the tables below. Prices checked **2026‑12‑09**.
+
+## Pilot: 25 tags
+
+Aaron orders bare boards from PCBWay, reflows them himself and prints the shells, button caps and bases from filament he already has. So this counts boards, components, magnets and cells only. Parts are bought for 28 sets (25 + 10% spares).
+
+| Function | Example part | Qty | $ each | $ / tag | Basis |
+|---|---|---|---|---|---|
+| E‑paper 1.54" B/W, SSD1681 class | Good Display GDEY0154D67 | 1 | 4.28 | 4.28 | quoted (buy‑lcd.com, 0 in stock on check) |
+| E‑paper boost parts (L, FET, diodes, caps) | per panel datasheet | 1 set | 0.40 | 0.40 | *guess* |
+| BLE module, nRF, pre‑certified | Raytac MDBT42Q‑512KV2 (nRF52832) | 1 | 5.40 | 5.40 | quoted (TME @25) |
+| Accelerometer with INT | ST LIS2DH12TR | 1 | 0.63 | 0.63 | quoted (LCSC @30) |
+| CR2450 holder, SMD | MYOUNG MY‑2450‑03 | 1 | 0.21 | 0.21 | quoted (LCSC) |
+| CR2450 cell | Panasonic CR2450 bulk | 1 | 1.32 | 1.32 | quoted (Battery Junction, 100 min) |
+| 5 mm metal snap domes (D‑16) | generic 4‑leg | 4 | 0.10 | 0.40 | *guess* |
+| FPC connector 24p 0.5 mm | XFCN/HDGC class | 1 | 0.15 | 0.15 | *guess* |
+| Reverse‑polarity P‑FET | DMG2305UX class | 1 | 0.06 | 0.06 | *guess* |
+| E‑paper rail switch | TPS22916 class | 1 | 0.30 | 0.30 | *guess* |
+| Bulk cap ~220 µF | polymer/tantalum | 1 | 0.25 | 0.25 | *guess* |
+| Other passives, 32 kHz crystal | misc | 1 | 0.30 | 0.30 | *guess* |
+| Disc magnets 10 × 3 mm (tag) | N52 | 4 | 0.12 | 0.48 | *guess* |
+| Steel discs or magnets (base) | 10 × 3 mm | 4 | 0.12 | 0.48 | *guess* |
+| **Parts per tag** | | | | **14.66** | $2.82 of it guessed |
+
+| Batch cost | $ |
+|---|---|
+| Parts for 28 sets | 410 |
+| PCBWay boards (30 pcs, ~Ø55 mm, 2‑layer, 1.0 mm) + DHL | 60 *guess* |
+| Stencil | 20 *guess* |
+| Distributor + Good Display shipping | 65 *guess* |
+| Extra panels and modules for rework | 30 *guess* |
+| **Pilot total** | **≈ 585** (≈ $23 per working tag) |
 
 {: .guess }
-Every price on this page is a rough guess from memory of typical hobby and small‑batch pricing, not a quote. First task for a pricing pass: check each line on LCSC/DigiKey/Mouser and get a JLCPCB or similar assembly quote.
+Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
 
-## Tag BOM at 500 units
+## Production: a set of 100 tags
 
-| Item | Est. $ | Notes |
-|---|---|---|
-| 1.54" B/W e‑paper panel | 3.00–4.50 | Cheaper in volume direct from panel makers |
-| Pre‑certified BLE module (nRF52832/nRF54L class) | 2.50–4.00 | Chip‑down saves ~$1–1.50 but costs certification |
-| PCB, 2‑layer Ø55 mm, 1.0 mm | 0.30–0.60 | |
-| Passives, FPC connector, P‑FET, load switch | 0.50–0.80 | |
-| 4 tact switches + silicone membrane | 0.40–0.70 | Membrane needs a small tool |
-| CR2450 + holder | 0.35–0.60 | |
-| Ring magnet, about Ø30 × 3 mm | 0.20–0.50 |
-| Accelerometer (LIS2DH12 class) | 0.40–0.90 | |
-| Enclosure: front, back, door, lens, O‑ring | 1.50–3.00 | Injection moulded; MJF/SLS prints are ~$4–8 for pilots |
-| Colour bezel ring | 0.10–0.25 | |
-| SMT assembly + test + flashing | 1.00–2.00 | |
-| **Tag total** | **≈ 10–17** | Target **≤ $15** (C‑1) |
+Assumes runs of 1k+ tags, moulded plastics and turnkey assembly. Parts at 1k+ prices; quoted where a distributor lists a 1k break, otherwise guessed.
 
-## Base and accessories
-
-| Item | Est. $ |
+| | $ / tag |
 |---|---|
-| Base (moulded cup) + stamped steel ring | 0.50–1.00 |
-| Start chip (moulded) | 0.05–0.15 |
+| Parts (same functions as above, 1k+ prices) | 11.20 |
+| Bare PCB | 0.40 *guess* |
+| SMT assembly, flashing, test | 1.50 *guess* |
+| Moulded shells, door, lens, O‑ring | 2.00 *guess* |
+| Button caps, bezel ring, base, packing | 1.15 *guess* |
+| **Per tag** | **≈ 16** |
+| **Set of 100** | **≈ $1,600** |
+
+Biggest levers, roughly in order:
+- **BLE module (~$4.90).** Chip‑down nRF52805/nRF54L05 would save roughly $2–3 a tag but means RF layout and our own certification (D‑8). nRF54L15 modules (Fanstel BM15M, Raytac AN54LV‑15) are about $5 at 1k, similar to nRF52832 modules.
+- **Display (~$3 guess).** A direct 1k quote from Good Display or another ESL panel maker could be well under this.
+- **Coin cell (~$1.13).** Buying direct from a cell maker at volume is often half that.
+- **Base magnets.** Steel discs instead of magnets in the base, and assembly costs, are worth quoting.
+
+This is above the ≤ $15 target in C‑1; the module and panel quotes decide whether we hit it.
 
 ## One‑off costs
 
@@ -39,11 +77,11 @@ Every price on this page is a rough guess from memory of typical hobby and small
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Prototype run: 30 tags, printed enclosures, JLC assembly | 600–1,200 | Pilot |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 585 | See above |
 
 ## Pricing sanity check
 
-If a tag costs ~$13 to build, selling to gyms at **$30–40 per tag** (bases included), or as a subscription (hardware at cost + app/dashboard per month), leaves room for support and replacements. A medium gym with ~150 problems would spend ~$5k for a full set, compared with near zero for plastic tags. The value pitch has to be the setter time saved and the data, not the tag itself.
+If a tag costs ~$16 to build, selling to gyms at **$30–40 per tag** (bases included), or as a subscription (hardware at cost + app/dashboard per month), leaves room for support and replacements. A medium gym with ~150 problems would spend ~$5k for a full set, compared with near zero for plastic tags. The value pitch has to be the setter time saved and the data, not the tag itself.
 
 {: .question }
 How many problems does Aaron's gym keep up, and how often do they reset? That sets the pilot size and the battery maths.

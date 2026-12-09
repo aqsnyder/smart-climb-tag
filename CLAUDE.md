@@ -18,6 +18,7 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 | `docs/power.md` | Part candidates, power budget, PCB notes for KiCad. |
 | `docs/mechanical.md` | Base + tag mechanics, stack‑up, robustness tests. |
 | `docs/tag-ui.md`, `docs/app-ux.md` | Screen states and app flows, with SVG mockups in `docs/assets/img/`. |
+| `bom/` | Cost tracking: example parts per function with dated prices. Placeholders, not a part selection. |
 | `docs/roadmap.md` | Phased task list with "done when" criteria. **Start here for what to do next.** |
 | `docs/open-questions.md` | Unknowns. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
 
@@ -40,6 +41,10 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 2. **Protocol track**: write `tools/tagproto.py` that encodes/decodes the advert and signed GATT writes, plus test vectors in `tools/vectors.json`. Both firmware and app test against these.
 3. **Mechanical track** (Roadmap 1C): CadQuery base + tag shell with bayonet and magnet pockets, parameterised.
 4. **Hardware track** (Roadmap 2): only after Aaron confirms the display size (Q‑11) and module (Q‑18). Start with schematic, not layout.
+
+## BOM and cost files are placeholders
+
+`bom/` and `docs/cost.md` price each function with an **example part** so we can track rough cost. They are not a part selection. When you do schematic or layout, choose parts on engineering merit (and check Q‑11/Q‑18 with Aaron), then update `bom/parts.csv` to match what you chose. Don't pick a part just because it is in the BOM file.
 
 ## Things to check with Aaron before doing
 

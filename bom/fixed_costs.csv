@@ -1,0 +1,10 @@
+id,scenario,item,usd,basis,source,checked,notes
+PCB_FAB,pilot,PCBWay bare PCBs: 30 pcs 2-layer ~55 mm round 1.0 mm HASL,35,guess,https://www.pcbway.com/,,Run the PCBWay instant quote once the outline exists; 1.0 mm and round outline usually no surcharge
+PCB_SHIP,pilot,PCBWay shipping (DHL),25,guess,,,
+STENCIL,pilot,PCBWay SMT stencil (non-framework),20,guess,https://www.pcbway.com/pcb_prototype/SMT_stencil_and_Laser_Stencil.html,,Order with the boards to share shipping
+DIST_SHIP,pilot,Distributor shipping (TME/LCSC/DigiKey),40,guess,,,Two or three orders
+EPD_SHIP,pilot,Good Display shipping,25,guess,,,
+SPARES,pilot,Extra panels and modules for rework (3 each),30,guess,,,Panels crack; modules get lifted
+TOOLING,production,Injection mould tooling (aluminium; 3-4 simple parts),10000,guess,,,5k-15k range; only after the pilot proves the design
+FCC,production,FCC/IC/CE using the module's modular approval,3000,guess,,,1k-5k range
+SIG,production,Bluetooth SIG qualification / listing,5000,guess,,,Check current SIG fees before budgeting
