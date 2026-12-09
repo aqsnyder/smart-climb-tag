@@ -17,7 +17,7 @@ Goal: rebuild the printable parts from `tag_parts.py` as a **parametric Part Stu
 
 ## Exporting STLs
 
-The `/parts/.../stl` export redirects to `cad-usw2.onshape.com`, which this environment's network does not allow, so curl silently left the old files in place (the V2 "export" never replaced the CadQuery STLs). Use the tessellation endpoint on `cad.onshape.com` instead and convert with [`onshape/tess2stl.py`](onshape/tess2stl.py):
+The `/parts/.../stl` export redirects to `cad-usw2.onshape.com`, which this environment's network does not allow, so curl silently left the old files in place (the V2 "export" never replaced the CadQuery STLs). Run [`onshape/export_stl.py`](onshape/export_stl.py) `<version id>`: it does all of the below. It uses the tessellation endpoint on `cad.onshape.com` instead and convert with [`onshape/tess2stl.py`](onshape/tess2stl.py):
 
 ```
 GET /api/v10/partstudios/d/{did}/v/{vid}/e/{eid}/tessellatedfaces?partId={pid}&chordTolerance=0.02&angleTolerance=0.04363
