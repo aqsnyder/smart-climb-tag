@@ -1,6 +1,6 @@
 # Printable prototype parts
 
-**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V3 hardware, bezel snap, button domes** (`ee72ca1edacbaa926e52e2d1`). Get STEP files straight from Onshape (right-click a part → Export).
+**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V4 snap lead-ins, button marks, purchase info** (`24a90eac41168c56120d9be5`). Get STEP files straight from Onshape (right-click a part → Export).
 
 Every change goes in as a new Onshape version, and the STLs here are re-exported from that version. The version history in Onshape is the change log for the geometry. [`tag_parts.py`](tag_parts.py) is the earlier CadQuery version, kept for reference only.
 
@@ -13,20 +13,31 @@ All dimensions are first guesses. **Print one set and check the fits before prin
 | `base.stl` | 1 per wall spot | PETG / ASA | Flat side down | 1 countersunk #10 / 5 mm wood screw. Pockets take 4 magnets or 4 steel discs |
 | `tag_back_shell.stl` | 1 | PETG / ASA | Back face down | 4 magnet pockets open to the back; glue the magnets in |
 | `tag_front_shell.stl` | 1 | PETG / ASA | Face down | Supports needed only under the bezel step ledge (touching build plate) |
-| `bezel_ring.stl` | 1 | PETG in route colour | Flat | Snaps onto the front shell step (0.3 mm bead into a groove). Print one per hold colour |
+| `bezel_ring.stl` | 1 | PETG in route colour | Flat | Snaps onto the front shell step: the bead has a 45° ramp underneath and the step has a 0.4 mm chamfer, so it presses on easily; the bead top is square so it holds. Pry off with a fingernail. Print one per hold colour |
 | `battery_door.stl` | 1 | PETG | Flat | Press fit, coin slot to pry out |
-| `button_cap_tpu.stl` | 4 | TPU 95A | Dome tip down, plunger up | The plunger is sized to stop 0.1 mm above a 5 mm snap dome on a PCB whose top face is 2.5 mm above the shell joint |
+| `button_cap_tpu.stl` | 4 | TPU 95A, dark | Dome tip down, plunger up | The plunger is sized to stop 0.1 mm above a 5 mm snap dome on a PCB whose top face is 2.5 mm above the shell joint |
+| `button_mark_tpu.stl` | 4 | TPU 95A, contrast colour (white/orange) | Same coordinates as the cap | Inlay dot in the cap tip. Load it with the cap as one object (see below) |
 | `start_chip_S.stl` / `start_chip_TOP.stl` | as needed | PLA / PETG in route colour | Flat | Small countersunk wood screw. Swap filament at the letter height for two colours |
 
-## Hardware for one tag + base
+## Multicolour button caps (Bambu)
 
-- 4 × Ø10 × 3 mm N52 disc magnets in the tag. In the base, either 4 more magnets (strongest; put them in with the polarity that **attracts** the tag's) or 4 × Ø10 × 3 mm steel discs
-- 1 × CR2450
-- 4 × M2 × 10 self‑tapping screws (join the shells from the back, at 45°)
-- 4 × 5 mm metal snap domes (button click), or 4 low‑profile SMD tact switches
-- 1 × 32.8 × 32.8 × 0.8 mm clear PC or acrylic sheet (lens)
-- 1 × #10 / 5 mm countersunk wood screw (base to wall)
-- Superglue or 2‑part epoxy for the magnets
+`button_cap_tpu.stl` and `button_mark_tpu.stl` share the same coordinates. In Bambu Studio, select both files and import them together, then answer **Yes** to "load as a single object with multiple parts". Give the cap your dark TPU and the mark a contrast colour. The mark sits at the bed, so the colour change happens only in the first 0.6 mm (3 layers at 0.2 mm). This needs an AMS that can feed TPU, or print the marks in PETG/PLA instead, which still bonds fine for a flush inlay. The caps carry a plain dot, not ▼ ✓ ▲, because the button roles change when the tag is mounted at a different rotation (D‑13, D‑16). The screen shows the symbol next to each button.
+
+## Bought hardware for one tag + base
+
+Each bought part is also in the Onshape model (Assembled layout, "HW" parts) with its part number, vendor and link in the part properties.
+
+| Qty | Part | Part number / source | Notes |
+|---|---|---|---|
+| 4 | Tag magnets | [K&J D62‑N52](https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet), 3/8 × 1/8 in (9.5 × 3.2 mm) N52 | Glue in |
+| 4 | Base magnets or steel discs | Same magnet, polarity **attracting** the tag's; or 3/8 × 1/8 in steel discs for a weaker hold | |
+| 1 | Wood screw | #10 × 1‑1/4 in flat head (82°), any hardware store | Base to wall |
+| 4 | Shell screws | M2 × 10 thread‑forming screws for plastic, pan head, from [McMaster PT‑style screws](https://www.mcmaster.com/pt-style-screws) | Join the shells from the back, at 45° |
+| 4 | Snap domes | [Snaptron GX05300](https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493) (5 mm, 4‑leg), *guess* at the force: check the datasheet | Button click. Low‑profile SMD tact switches as a fallback |
+| 1 | Coin cell | CR2450 (Panasonic, Renata, Energizer) | |
+| 1 | Lens | 0.030 in (0.76 mm) clear polycarbonate sheet, [McMaster](https://www.mcmaster.com/products/polycarbonate-sheets/), cut to 32.8 × 32.8 mm | |
+| 1 | E‑paper (candidate, Q‑11 open) | [Waveshare 1.54" raw panel](https://www.waveshare.com/1.54inch-e-paper.htm), 200 × 200, SSD1681 | |
+| – | Glue | Superglue or 2‑part epoxy for the magnets | |
 
 ## Fit checks for the first print
 

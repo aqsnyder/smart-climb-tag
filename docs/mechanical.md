@@ -73,7 +73,7 @@ v1: one smart tag per problem, placed by the start, plus optional **passive star
 
 Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red/yellow, or the 6‑colour panels) is slower to refresh and costs more. A snap‑in coloured bezel ring is a cheaper fix: setters keep a bin of rings in the 8–10 hold colours and swap them at reset.
 
-**How it stays on (D‑16):** the ring has a 0.2–0.3 mm bead on its inside edge that clicks into a groove around the front‑shell step. Pushing it on takes a firm press, and it pries off with a fingernail or a guitar pick. The ring sits inside the base lip when the tag is mounted, so nothing can catch its edge. Print it in PETG, which flexes enough for the snap; PLA may crack. If a ring still comes loose on the prototype, add a drop of removable glue. *Guess:* the bead size needs a test print. The app also writes the colour name on screen, for colour‑blind climbers.
+**How it stays on (D‑16):** the ring has a 0.2–0.3 mm bead on its inside edge that clicks into a groove around the front‑shell step. Pushing it on takes a firm press, and it pries off with a fingernail or a guitar pick. The ring sits inside the base lip when the tag is mounted, so nothing can catch its edge. Print it in PETG, which flexes enough for the snap; PLA may crack. If a ring still comes loose on the prototype, add a drop of removable glue. The bead has a 45° ramp underneath and the step edge has a 0.4 mm chamfer, so it presses on without a tool; the square top of the bead holds it. *Guess:* the bead size needs a test print. The app also writes the colour name on screen, for colour‑blind climbers.
 
 ## Robustness checks for the prototype
 

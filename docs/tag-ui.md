@@ -24,7 +24,7 @@ nav_order: 8
 The tag snaps on magnetically at any of four 90° positions (D‑13). An accelerometer reads gravity when the tag is placed and turns the screen to match.
 
 - **Four buttons, one at the middle of each screen edge** (D‑16). Whatever way the tag lands, there is one button on each side. The firmware gives them roles by position, not by part number: **left = ▼, right = ▲, top or bottom = ✓**.
-- **Soft labels.** Button symbols are drawn on the screen edge next to each button, so they always read correctly. The membrane itself has only plain round bumps.
+- **Soft labels.** Button symbols are drawn on the screen edge next to each button, so they always read correctly. The caps carry only a plain contrast‑colour dot (D‑16), since a printed ▲ would be wrong at 3 of the 4 mount rotations.
 - **When it re‑reads:** on a motion wake (tag placed, moved or knocked), after the tag has been still for 1 s. A hysteresis band stops it flipping when the wall is steep or overhanging: on a roof the gravity vector is mostly into the panel, so it uses the in‑plane component and keeps the last rotation if that is too small.
 - **Bonus signals:** "removed from base" (big motion + magnet off, could add a Hall sensor), "knocked" events for the setter app, and tap‑to‑wake.
 

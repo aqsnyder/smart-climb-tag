@@ -45,7 +45,9 @@ const PCB_T = 1.0;
 const PCB_TOP = 2.5;        // PCB top face, front-shell local z
 const DOME_H = 0.35;        // 5 mm metal snap dome on the PCB under each button
 const PLUNGER_GAP = 0.1;
-const SNAP = 0.3;           // bezel snap bead / groove depth
+const SNAP = 0.3;
+const MARK_R = 1.4;         // button tip inlay
+const MARK_T = 0.6;           // bezel snap bead / groove depth
 const BTN_D = 8.0;
 const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
@@ -102,6 +104,15 @@ function finish(context is Context, pid is Id, name is string, col is Color, mat
     try { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.NAME, "value" : name }); } catch (e) { throw regenError(name ~ " name: " ~ toString(e)); }
     try { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.APPEARANCE, "value" : col }); } catch (e) { throw regenError(name ~ " colour: " ~ toString(e)); }
     setProperty(context, { "entities" : qCreatedBy(pid, EntityType.BODY), "propertyType" : PropertyType.MATERIAL, "value" : mat });
+}
+
+// purchase info for bought hardware: shows in Properties and the BOM
+function info(context is Context, pid is Id, partNo is string, vendor is string, desc is string)
+{
+    const bodies = qCreatedBy(pid, EntityType.BODY);
+    try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.PART_NUMBER, "value" : partNo }); }
+    try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.VENDOR, "value" : vendor }); }
+    try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.DESCRIPTION, "value" : desc }); }
 }
 
 function buildBase(context is Context, o is Vector, pid is Id, baseR is number, magPts is array, magR is number, magT is number)
@@ -163,6 +174,14 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     opBoolean(context, pid + "gr" + "sub", { "tools" : qCreatedBy(pid + "gr" + "i", EntityType.BODY),
                 "targets" : qCreatedBy(pid + "gr" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
     cutNs(context, pid, "gr");
+    // 0.4 mm lead-in chamfer on the step's top outer edge so the bezel bead rides up onto it
+    const rs = (bezelId - 0.2) / 2;
+    cyl(context, o, pid + "ch" + "o", 0, 0, rs + 1, bodyH - 0.4, bodyH + 1);
+    fCone(context, pid + "ch" + "i", { "bottomCenter" : o + p3(0, 0, bodyH - 0.41), "topCenter" : o + p3(0, 0, bodyH + 0.01),
+                "bottomRadius" : mm(rs + 0.01), "topRadius" : mm(rs - 0.41) });
+    opBoolean(context, pid + "ch" + "sub", { "tools" : qCreatedBy(pid + "ch" + "i", EntityType.BODY),
+                "targets" : qCreatedBy(pid + "ch" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
+    cutNs(context, pid, "ch");
     const reach = BACK_H - BACK_FLOOR;
     const scr = polar(tagR - 4.8, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
@@ -195,8 +214,11 @@ function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, 
     cyl(context, o, pid + "c1" + "in", 0, 0, bezelId / 2, -1, STEP + 1.4);
     cutNs(context, pid, "c1");
     // snap bead: 0.3 mm inward ridge that clicks into the step groove
-    cyl(context, o, pid + "bead", 0, 0, bezelId / 2 + 0.01, 0.35, 0.65);
-    cyl(context, o, pid + "c2" + "beadIn", 0, 0, bezelId / 2 - SNAP + 0.1, 0.2, 0.8);
+    // underside is a 45 deg ramp (lead-in going on); top is square so it holds, and pries off with a nail
+    cyl(context, o, pid + "bead", 0, 0, bezelId / 2 + 0.01, 0.2, 0.65);
+    fCone(context, pid + "c2" + "ramp", { "bottomCenter" : o + p3(0, 0, 0.19), "topCenter" : o + p3(0, 0, 0.41),
+                "bottomRadius" : mm(bezelId / 2 + 0.01), "topRadius" : mm(bezelId / 2 - SNAP + 0.1) });
+    cyl(context, o, pid + "c2" + "beadIn", 0, 0, bezelId / 2 - SNAP + 0.1, 0.4, 0.8);
     cutNs(context, pid, "c2");
     joinAll(context, pid, "b");
 }
@@ -214,6 +236,15 @@ function buildButton(context is Context, o is Vector, pid is Id)
     fCone(context, pid + "dome", { "bottomCenter" : o + p3(0, 0, stemTop - 0.01), "topCenter" : o + p3(0, 0, stemTop + domeH),
                 "bottomRadius" : mm(r), "topRadius" : mm(r * 0.6) });
     joinAll(context, pid, "a");
+}
+
+// contrast-colour inlay in the cap tip: a separate part so a multicolour printer can give it its own filament
+function buildMark(context is Context, o is Vector, mid is Id, capId is Id)
+{
+    const tip = 0.8 + TOP + 0.4 + 1.8;
+    cyl(context, o, mid + "dot", 0, 0, MARK_R, tip - MARK_T, tip);
+    opBoolean(context, mid + "cut", { "tools" : qCreatedBy(mid + "dot", EntityType.BODY), "targets" : qCreatedBy(capId, EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
 }
 
 function buildHardware(context is Context, id is Id, tagR is number, magPts is array, magD is number, magT is number, fit is number)
@@ -341,7 +372,10 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         try { buildDoor(context, ov(off["door"]), id + "door"); } catch (e) { throw regenError("door: " ~ toString(e)); }
         try { buildBezel(context, ov(off["bezel"]), id + "bezel", tagR, bezelId); } catch (e) { throw regenError("bezel: " ~ toString(e)); }
         for (var i = 0; i < 4; i += 1)
+        {
             try { buildButton(context, ov(off["button" ~ i]), id + ("button" ~ i)); } catch (e) { throw regenError("button: " ~ toString(e)); }
+            try { buildMark(context, ov(off["button" ~ i]), id + ("mark" ~ i), id + ("button" ~ i)); } catch (e) { throw regenError("mark: " ~ toString(e)); }
+        }
         try { buildLens(context, ov(off["lens"]), id + "lens"); } catch (e) { throw regenError("lens: " ~ toString(e)); }
         try { buildChip(context, ov(off["chipS"]), id + "chipS", "S"); } catch (e) { throw regenError("chipS: " ~ toString(e)); }
         try { buildChip(context, ov(off["chipTop"]), id + "chipTop", "TOP"); } catch (e) { throw regenError("chipTop: " ~ toString(e)); }
@@ -362,8 +396,12 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         finish(context, id + "bezel", "Bezel ring", orange, pla);
         finish(context, id + "door", "Battery door", shell, petg);
         for (var i = 0; i < 4; i += 1)
+        {
             finish(context, id + ("button" ~ i), "Button cap (TPU) " ~ (i + 1), rubber, tpu);
+            finish(context, id + ("mark" ~ i), "Button mark (TPU, contrast colour) " ~ (i + 1), color(0.95, 0.95, 0.92), tpu);
+        }
         finish(context, id + "lens", "Lens (0.8 mm clear PC, cut from sheet)", color(0.75, 0.85, 0.95, 0.35), pc);
+        info(context, id + "lens", "Clear polycarbonate sheet, 0.030 in (0.76 mm)", "McMaster-Carr", "Cut 32.8 x 32.8 mm squares. https://www.mcmaster.com/products/polycarbonate-sheets/");
         finish(context, id + "chipS", "Start chip S", orange, pla);
         finish(context, id + "chipTop", "Start chip TOP", orange, pla);
         if (definition.layout == SctLayout.ASSEMBLED)
@@ -386,5 +424,18 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var k = 0; k < 4; k += 1)
                 finish(context, id + "hw" + ("dome" ~ k), "HW Metal snap dome 5 mm " ~ (k + 1), metal, steel);
             finish(context, id + "hw" + "epd", "HW E-paper 1.54in module (envelope)", color(0.9, 0.89, 0.85), material("Glass", 2500 * kilogram / meter ^ 3));
+            for (var i = 0; i < size(magPts); i += 1)
+            {
+                info(context, id + "hw" + ("magTag" ~ i), "D62-N52", "K&J Magnetics", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magBase" ~ i), "D62-N52 (or steel disc)", "K&J Magnetics", "Same magnet, polarity attracting the tag's; or a 3/8 x 1/8 in steel disc for a weaker hold. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+            }
+            info(context, id + "hw" + "wood", "#10 x 1-1/4 in flat head wood screw", "Any hardware store", "Countersunk, 82 deg head; setters already carry these");
+            for (var i = 0; i < size(SCREW_ANG); i += 1)
+                info(context, id + "hw" + ("m2_" ~ i), "M2 x 10 thread-forming screw for plastic, pan head", "McMaster-Carr", "Pick M2 x 10 from https://www.mcmaster.com/pt-style-screws");
+            info(context, id + "hw" + "cell", "CR2450", "Panasonic / Renata / Energizer", "3 V lithium coin cell, 620 mAh class");
+            for (var k = 0; k < 4; k += 1)
+                info(context, id + "hw" + ("dome" ~ k), "GX05300", "Snaptron (Digi-Key)", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");
+            info(context, id + "hw" + "epd", "1.54inch e-Paper (raw panel)", "Waveshare", "200x200 B/W, SSD1681. Candidate only, Q-11 is open. https://www.waveshare.com/1.54inch-e-paper.htm");
+            info(context, id + "hw" + "pcb", "Custom PCB (not designed yet)", "-", "Envelope only: 1.0 mm FR4, notched for the shell bosses");
         }
     }, { "layout" : SctLayout.PRINT });
