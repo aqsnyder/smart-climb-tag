@@ -26,6 +26,8 @@ table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4px 0 
 td, th { text-align: left; padding: 5px 7px; border-bottom: 1px solid #d0d7de; vertical-align: top; }
 th { background: #f6f8fa; }
 ol.q li { margin-bottom: 6px; }
+.hw img { height: 1.6in; object-fit: cover; }
+.hw .cap { margin-bottom: 2px; }
 .svgbox { break-inside: avoid;  background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px; }
 </style></head><body>
 
@@ -90,9 +92,11 @@ ol.q li { margin-bottom: 6px; }
 <!-- 4 hardware -->
 <section class="page">
   <h2>The hardware</h2>
-  <div class="grid2">
-    <div><img src="../docs/assets/renders/exploded.jpg" alt="Exploded view"><p class="cap">Inside: e‑ink screen, circuit board, coin cell, magnets, two‑part shell.</p></div>
+  <div class="grid2 hw">
+    <div><img src="../docs/assets/renders/exploded.jpg" alt="Exploded view" style="object-fit:contain;background:#1b1c1f"><p class="cap">Inside: e‑ink screen, circuit board, coin cell, magnets, two‑part shell.</p></div>
     <div><img src="../docs/assets/renders/base-on-wall.jpg" alt="Base on the wall"><p class="cap">The base: one countersunk wood screw, the same kind setters already carry.</p></div>
+    <div><img src="../docs/assets/renders/profile.jpg" alt="Side profile"><p class="cap">Low profile: the tag sits inside the base lip, so feet and brushes slide past.</p></div>
+    <div><img src="../docs/assets/renders/studio-back.jpg" alt="Back of the tag"><p class="cap">The back: magnets and the battery door face the wall, out of reach on the mat.</p></div>
   </div>
   <div class="grid3" style="margin:10px 0">
     <div class="card"><div class="num">~3–4 yrs</div>Estimated battery life on one standard CR2450 coin cell, sold at any hardware or grocery store. Nothing to charge; swap the cell at reset if the app flags it.</div>
@@ -108,21 +112,9 @@ ol.q li { margin-bottom: 6px; }
   <p class="note">Renders show an earlier concept; button placement and some details have changed in the current CAD. Battery life is a design estimate until a prototype is measured.</p>
 </section>
 
-<!-- 6 questions -->
+<!-- 5 close -->
 <section class="page">
-  <h2>Your thoughts</h2>
-  <p>I'd love your honest take, and I'd be happy to build a few for your gym to try, free, if you think it's worth it. How and whether to try it is completely up to you. These are the questions where your answer would shape the design; rough answers are fine.</p>
-  <ol class="q">
-    <li>Do you grade on the V‑scale, your own circuit system, or both? How many hold colours are on the wall at once?</li>
-    <li>How often is each section reset, and how many problems are up at a time?</li>
-    <li>Would members actually press a button to vote? Would the crowd grade on the wall be welcome, or could it cause friction with setters?</li>
-    <li>Do your setters want the crowd grade visible to everyone, or only in the setter app?</li>
-    <li>Where would tags sit best: next to the start holds, at the bottom of the panel, or somewhere else?</li>
-    <li>Do tags or small items walk off the wall at your gym? (We can add a hidden security screw if so.)</li>
-    <li>How do setters label problems today, and what bugs them about it?</li>
-    <li>Would members want a climber app to look up routes and see crowd grades from home?</li>
-    <li>Anything you'd want on the screen that isn't there: setter name, date set, problem name, a "new" flag?</li>
-  </ol>
-  <div class="card" style="margin-top:16px"><b>What happens next</b>Your call. If you're interested, I'll take your feedback and come back with a few 3D‑printed tags to hold and try on the wall.</div>
+  <h2>What do you think?</h2>
+  <p style="font-size:12pt;max-width:6in">That's the idea. I'd love to hear what you think, good or bad, and any questions you have. If it sounds interesting, I'd be happy to build a few for your gym to try, free. Whether and how to try it is completely up to you.</p>
 </section>
 </body></html>
