@@ -23,4 +23,6 @@ More views: [docs/renders.md](docs/renders.md)
 | [On‑tag UI](docs/tag-ui.md) / [Phone app UX](docs/app-ux.md) | Mockups |
 | [Cost](docs/cost.md) · [Open questions](docs/open-questions.md) · [Decisions](docs/decisions.md) · [Roadmap](docs/roadmap.md) | |
 
+**Author / maintainer:** Aaron Snyder ([@aqsnyder](https://github.com/aqsnyder)). Docs, renders and CAD drafted with help from Claude Code.
+
 Working on this with Claude Code? Start with [`CLAUDE.md`](CLAUDE.md).

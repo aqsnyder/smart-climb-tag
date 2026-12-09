@@ -24,6 +24,8 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 
 ## Conventions
 
+- Commit as Aaron so he shows up as the contributor: `git -c user.name="Aaron Snyder" -c user.email="98185673+aqsnyder@users.noreply.github.com" commit …`, with Claude as a `Co-Authored-By:` trailer. Never put his personal email in the repo.
+
 - Anything that is an estimate or guess is marked with a `{: .guess }` callout or the word *guess*. Keep doing that. Replace guesses with measured/quoted values and cite the source.
 - Docs are Jekyll + just‑the‑docs, served by GitHub Pages from `/docs` on `main`. Every page needs front matter with `title` and `nav_order`. Diagrams: Mermaid code blocks or SVG files in `docs/assets/img/`. Use relative links like `power.html`.
 - Planned code layout (create as needed):
