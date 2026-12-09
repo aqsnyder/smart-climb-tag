@@ -31,6 +31,7 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
   - `tools/`: Python scripts (`bleak`) for talking to a tag from a laptop; shared HMAC test vectors.
   - `mechanical/`: CadQuery scripts → STEP/STL.
   - `hardware/`: KiCad project.
+  - `renders/`: Blender (`bpy`) concept model + render script; output in `docs/assets/renders/`. Update it when D‑13 geometry changes, or replace it with renders from the real CAD.
 - Protocol changes: update `docs/ble-protocol.md` in the same commit as the firmware or app change, and bump the protocol version byte.
 
 ## Suggested first session (pick one track)

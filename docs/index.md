@@ -9,7 +9,7 @@ nav_order: 1
 A route tag for bouldering gyms that shows **the setter's grade** and **what climbers think it is**, on a low‑power e‑paper screen, snapped onto a base that is screwed to the wall like any other hold.
 {: .fs-6 .fw-300 }
 
-![Front of the tag](assets/img/tag-front.svg)
+![Concept render: the tag on its base on a plywood wall](assets/renders/hero-wall.jpg)
 
 ## The idea in one paragraph
 
@@ -27,6 +27,7 @@ Gyms label problems with a plastic tag or a strip of tape that carries a V grade
 
 ## Where to go next
 
+- [Product renders](renders.html): concept renders from every angle
 - [Concept & user journeys](concept.html): who uses it and how
 - [Requirements](requirements.html): numbered, testable requirements
 - [Mechanical & mounting](mechanical.html): two‑piece wall mount, magnets, start markers

@@ -1,6 +1,6 @@
 ---
 title: Firmware & BLE protocol
-nav_order: 6
+nav_order: 7
 ---
 
 # Firmware & BLE protocol (draft v0)
