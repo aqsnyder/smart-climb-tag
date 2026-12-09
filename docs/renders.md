@@ -6,7 +6,7 @@ nav_order: 2
 # Product renders
 {: .no_toc }
 
-Every image on this page is rendered from the Onshape model (currently version V9), so it matches the CAD: the printed parts and the bought hardware, in their CAD positions. Only the wall, holds and lighting are scene dressing.
+Every image on this page is rendered from the Onshape model (currently version V10), so it matches the CAD: the printed parts and the bought hardware, in their CAD positions. Only the wall, holds and lighting are scene dressing.
 
 1. TOC
 {:toc}
@@ -46,6 +46,12 @@ Rendered straight from the Onshape model (every part and the bought hardware, in
 A cut through one edge button. The metal snap dome sits on a PCB pad. The TPU cap goes in from inside the front shell: its flange stops under the shell ceiling, and its plunger nub rests on the dome. The colour bezel's bead clicks into the groove around the front‑shell step.
 
 ![Section through one button: dome, TPU cap, front shell step and bezel](assets/renders/button-stack-v3.jpg)
+
+### Screen stack
+
+How the e‑paper is held (V10). Four L‑shaped ribs under the front‑shell ceiling locate the glass edges with 0.15 mm clearance, so the window lines up with the active area through one part. A 1 mm PORON foam pad on the PCB, compressed to 0.6 mm, pushes the panel up against the lens, which is bonded to the shell with a 0.13 mm adhesive frame. The M2 screws clamp the PCB, never the glass. The FPC tail folds down through a 13 × 1.4 mm slot in the PCB to a connector on its back, outside the coin cell. *Guess:* the FPC exit side and length depend on the panel chosen (Q‑11).
+
+![Section through the screen stack: lens, e-paper panel, foam pad, PCB, FPC and connector](assets/renders/screen-stack-v3.jpg)
 
 ## The base on its own
 

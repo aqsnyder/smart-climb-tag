@@ -1,6 +1,12 @@
 # Onshape model
 
-**V7 `e375961b6b74a756b1d5f1a2` (12/09, latest):** low‑profile buttons: flat cap top 0.3 mm below the shell face, R1 lead‑in on the holes (Aaron). Lens 33.8 mm square with R1.5 corners in a 34 mm R1.6 pocket, 1.65 mm glue land around the 30.5 mm window, 0.15 mm gap for a 3M 468MP adhesive frame.
+**V10 `454ca7e744bd23c7a07ef06c` (12/09, latest):** e‑paper mounting: 4 L locating ribs under the front‑shell ceiling (0.15 mm clearance), PORON foam pad (0.6 mm compressed) on the PCB, 13 × 1.4 mm FPC slot in the PCB, FPC tail and a 24p connector envelope on the PCB back.
+
+**V9 `fb19f1b4ffabebbecff54794` (12/09):** no thumb notch in the base lip (Aaron).
+
+**V8 `6907bb7d961537796c0fa1d6` (12/09):** base discs are steel (Aaron); magnets only if the pull test is weak.
+
+**V7 `e375961b6b74a756b1d5f1a2` (12/09):** low‑profile buttons: flat cap top 0.3 mm below the shell face, R1 lead‑in on the holes (Aaron). Lens 33.8 mm square with R1.5 corners in a 34 mm R1.6 pocket, 1.65 mm glue land around the 30.5 mm window, 0.15 mm gap for a 3M 468MP adhesive frame.
 
 **V6 `7923da80a36a62a73b961f1f` (12/09):** rounded edges (Aaron): base lip R1.5 outside / R0.7 inside, bezel crown R1.2, screen window corners R2 with an R0.8 top edge, button holes R0.5, tag back edge R1. Fillets use `filletAt()` in the .fs, which picks edges by a point on them.
 

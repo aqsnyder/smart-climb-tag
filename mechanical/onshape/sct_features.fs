@@ -44,6 +44,10 @@ const SCREW_ANG = [45, 135, 225, 315];
 const EPD_W = 31.8;         // e-paper module outline (1.54" class), guess
 const EPD_L = 37.3;
 const EPD_T = 1.0;
+const EPD_CLR = 0.15;        // glass-to-rib clearance
+const RIB_W = 0.8;           // locating rib wall
+const FOAM_T = 0.6;          // foam pad between PCB and panel, as compressed (1.0 mm PORON, 40 %)
+const FPC_Y = -19.5;         // FPC slot centre in the PCB, just past the panel's FPC edge (guess: tail exits at -y)
 const PCB_T = 1.0;
 const PCB_TOP = 2.5;        // PCB top face, front-shell local z
 const DOME_H = 0.35;        // 5 mm metal snap dome on the PCB under each button
@@ -207,6 +211,20 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, -reach - 1, ceil0 - 0.1);
     cutNs(context, pid, "c2");
+    // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass
+    const ex = EPD_W / 2;
+    const ey = EPD_L / 2;
+    for (var sx in [-1, 1])
+        for (var sy in [-1, 1])
+        {
+            const tg = (sx > 0 ? "p" : "m") ~ (sy > 0 ? "p" : "m");
+            cuboid(context, o, pid + ("ribA" ~ tg), sx * (ex + EPD_CLR), sy * (ey - 4), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
+            cuboid(context, o, pid + ("ribB" ~ tg), sx * (ex - 4), sy * (ey + EPD_CLR), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
+        }
+    joinAll(context, pid, "r");
+    // keep the lens pocket clear of the rib tops
+    cuboid(context, o, pid + "c3" + "pk", -LENS / 2, -LENS / 2, ceil0, LENS / 2, LENS / 2, ceil0 + LENS_T + GLUE_T);
+    cutNs(context, pid, "c3");
     // rounded screen window (vertical corners, then the top edge loop) and button-hole edges
     const w = WIN / 2;
     const k = LENS / 2;
@@ -308,7 +326,16 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
     cyl(context, o0, id + "pcb" + "main", 0, 0, tagR - WALL - 0.4, zf + PCB_TOP - PCB_T, zf + PCB_TOP);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], 2.9, zf, zf + PCB_TOP + 1);
+    cuboid(context, o0, id + "pcb" + "c1" + "slot", -6.5, FPC_Y - 0.7, zf, 6.5, FPC_Y + 0.7, zf + PCB_TOP + 1);
     cutNs(context, id + "pcb", "c1");
+    // foam pad: PCB presses the panel up against the lens, so screw torque never loads the glass
+    cuboid(context, o0, id + "foam", -13, -15, zf + PCB_TOP, 13, 15, zf + PCB_TOP + FOAM_T);
+    // FPC tail (envelope): down the panel edge, through the slot, under the PCB into a ZIF on its back
+    const zpb = zf + PCB_TOP - PCB_T;
+    cuboid(context, o0, id + "fpc" + "v", -6, FPC_Y - 0.08, zpb - 0.15, 6, FPC_Y + 0.08, zf + PCB_TOP + FOAM_T);
+    cuboid(context, o0, id + "fpc" + "h", -6, FPC_Y - 0.08, zpb - 0.15, 6, -16.5, zpb);
+    joinAll(context, id + "fpc", "j");
+    cuboid(context, o0, id + "zif", -8.5, -18.3, zpb - 1.2, 8.5, -13.8, zpb);
     const btn = polar(BTN_R, BTN_ANG);
     for (var k = 0; k < 4; k += 1)
         cyl(context, o0, id + ("dome" ~ k), btn[k][0], btn[k][1], 2.5, zf + PCB_TOP, zf + PCB_TOP + DOME_H);
@@ -454,6 +481,9 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var k = 0; k < 4; k += 1)
                 finish(context, id + "hw" + ("dome" ~ k), "HW Metal snap dome 5 mm " ~ (k + 1), metal, steel);
             finish(context, id + "hw" + "epd", "HW E-paper 1.54in module (envelope)", color(0.9, 0.89, 0.85), material("Glass", 2500 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "foam", "HW Foam pad 26x30 (PORON)", color(0.15, 0.15, 0.17), material("PU foam", 300 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "fpc", "HW E-paper FPC tail (envelope)", color(0.77, 0.48, 0.12), material("Polyimide", 1420 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "zif", "HW FPC connector 24p 0.5 mm (envelope)", color(0.2, 0.2, 0.22), material("LCP", 1600 * kilogram / meter ^ 3));
             for (var i = 0; i < size(magPts); i += 1)
             {
                 info(context, id + "hw" + ("magTag" ~ i), "D62-N52", "K&J Magnetics", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
@@ -466,6 +496,9 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var k = 0; k < 4; k += 1)
                 info(context, id + "hw" + ("dome" ~ k), "GX05300", "Snaptron (Digi-Key)", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");
             info(context, id + "hw" + "epd", "1.54inch e-Paper (raw panel)", "Waveshare", "200x200 B/W, SSD1681. Candidate only, Q-11 is open. https://www.waveshare.com/1.54inch-e-paper.htm");
-            info(context, id + "hw" + "pcb", "Custom PCB (not designed yet)", "-", "Envelope only: 1.0 mm FR4, notched for the shell bosses");
+            info(context, id + "hw" + "pcb", "Custom PCB (not designed yet)", "-", "Envelope only: 1.0 mm FR4, notched for the shell bosses, 13 x 1.4 mm FPC slot");
+            info(context, id + "hw" + "foam", "PORON 4701-30, 1.0 mm (guess)", "Rogers (die-cut)", "26 x 30 mm, compressed to 0.6 mm between PCB and panel back; keep PCB top side clear under it");
+            info(context, id + "hw" + "fpc", "Part of the e-paper module", "-", "Envelope: 12 mm wide tail, exits the -y edge (guess until Q-11 picks the panel)");
+            info(context, id + "hw" + "zif", "24-pin 0.5 mm FPC connector, bottom contact, <= 1.2 mm tall (guess)", "TBD", "On the PCB back, outside the coin cell; envelope only");
         }
     }, { "layout" : SctLayout.PRINT });
