@@ -28,7 +28,8 @@ BACK_H = 6.5          # back shell height
 FRONT_H = 6.5         # front shell height (incl. bezel step)
 WALL = 1.6            # side wall
 BACK_FLOOR = 4.0      # back floor (holds the magnets)
-TOP = 1.6             # front shell top thickness
+TOP = 2.0             # front shell top thickness (1.0 full-width + 1.0 bezel step)
+STEP = 1.0            # height of the reduced-diameter step the bezel ring sits on
 
 MAG_D, MAG_T, MAG_R = 10.0, 3.0, 19.0   # disc magnet dia, thickness, pitch radius
 FIT = 0.2                               # clearance for press-fit pockets (tune for your printer)
@@ -42,7 +43,7 @@ LENS_T = 0.8          # 0.8 mm clear PC / acrylic sheet
 BTN_R = 19.5          # button hole position (x = y = ±BTN_R)
 BTN_D = 8.0           # button hole diameter
 BEZEL_ID = 64.8       # bezel ring inner diameter (front shell step = BEZEL_ID - 0.2)
-BEZEL_H = 2.0
+BEZEL_H = STEP + 0.4  # sits 0.4 mm proud of the face
 
 SCREW_R = 30.2        # shell screw pitch radius, 3 screws
 SCREW_ANG = (90, 210, 330)
@@ -119,10 +120,10 @@ def battery_door():
 
 # ------------------------------------------------------------------ tag front shell (window, buttons)
 def front_shell():
-    body_h = FRONT_H - BEZEL_H + 0.4         # bezel sits 0.4 mm proud of the face
-    s = cq.Workplane("XY").circle(TAG_D / 2).extrude(body_h - 1.6)
-    s = s.union(cq.Workplane("XY").workplane(offset=body_h - 1.6)
-                .circle((BEZEL_ID - 0.2) / 2).extrude(1.6))
+    body_h = FRONT_H - 0.4                   # top of the step; the bezel adds 0.4 mm above it
+    s = cq.Workplane("XY").circle(TAG_D / 2).extrude(body_h - STEP)
+    s = s.union(cq.Workplane("XY").workplane(offset=body_h - STEP)
+                .circle((BEZEL_ID - 0.2) / 2).extrude(STEP))
     # hollow under the top
     s = s.cut(cq.Workplane("XY").circle(TAG_D / 2 - WALL).extrude(body_h - TOP))
     # window, lens pocket (from inside), button holes
@@ -187,4 +188,8 @@ if __name__ == "__main__":
         cq.exporters.export(part, str(HERE / "stl" / f"{name}.stl"), tolerance=0.02, angularTolerance=0.15)
         cq.exporters.export(part, str(HERE / "step" / f"{name}.step"))
         bb = part.val().BoundingBox()
-        print(f"{name:18s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  valid={part.val().isValid()}")
+        n = len(part.solids().vals())
+        ok = part.val().isValid() and n == 1
+        print(f"{name:18s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  solids={n} valid={ok}")
+        assert ok, f"{name}: not a single valid solid"
+

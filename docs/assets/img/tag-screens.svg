@@ -66,7 +66,7 @@
     <circle cx="100" cy="90" r="30" fill="none" stroke="#111" stroke-width="4"/>
     <path d="M100 70 v20 l14 10" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
     <text x="100" y="148" font-size="12" text-anchor="middle">Next vote on this tag</text>
-    <text x="100" y="166" font-size="12" text-anchor="middle">in 0:45</text>
+    <text x="100" y="166" font-size="12" text-anchor="middle">in 0:08</text>
     <text x="100" y="246" font-size="13" text-anchor="middle" fill="#1a202c" font-weight="700">5 · Cooldown (anti‑spam)</text>
   </g>
 

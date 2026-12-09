@@ -48,14 +48,15 @@ Roles below are by position after orientation (see above).
 
 Votes on a shared device can't be tied to a person, so the goal is "good enough", not perfect.
 
-- **Cooldown:** after a vote, the tag ignores new votes for 60 s (configurable from the app).
-- **Burst cap:** at most N votes per hour per tag (default 30).
+- **Short cooldown:** after a vote, the tag ignores new votes for 10 s. That's long enough to stop mashing but short enough for a group to vote one after another. Configurable from the app.
+- **Loose burst cap:** at most 120 votes per hour per tag by default, only to stop runaway spam. A busy gym can raise it from the app.
+- **Burst flagging instead of hard limits:** most spam protection happens later, in the setter app, which flags runs of identical votes close together. That way real traffic on a busy night is never blocked at the wall.
 - **Robust statistics:** show the median, not the mean; the app can also show a trimmed mean.
 - **Min votes:** hide the crowd figure until 5 votes are in ("Crowd: need 5 votes").
 - **Setter reset:** setters can clear votes from the app, e.g. after a hold spins and changes the problem.
 
 {: .question }
-Is a 60 s cooldown annoying when two friends want to vote one after the other? Option: 15 s cooldown + burst cap. Test with real climbers.
+Are 10 s and 120 per hour right for this gym? Tune them from pilot data. A busy problem at peak time might see a vote every minute or two.
 
 ## Grade scales
 
