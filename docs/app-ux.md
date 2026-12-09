@@ -32,7 +32,7 @@ Dark theme by default: setters work under bright gym lights but often in caves a
 | Background | `#0b0d10` → `#14171c` gradient | Screens |
 | Surface | `#171a20` | Cards, rows |
 | Text | `#f5f5f4` / `#8b93a1` | Primary / secondary |
-| Accent | `#ff8a2a` → `#f05d0e` | One action per screen, crowd grade, progress (matches the tag's orange bezel) |
+| Accent | `#ff8a2a` → `#f05d0e` | One action per screen, community grade, progress (matches the tag's orange bezel) |
 | Good / warn / bad | `#3ddc84` / `#fbbf24` / `#ff6b6d` | Battery, low battery, grade drift |
 | Hold colours | Ring around the grade badge | Same colours as the bezel rings |
 
@@ -42,10 +42,10 @@ Rules: grades are set in a heavy display weight and are the biggest thing on eve
 
 1. **Scan tag** (primary): a big button opens the camera; scanning the tag's pairing QR connects straight to it. **Nearby tags** (fallback and inventory): built from passive advert scans, sorted by signal strength. Badges: pairing, low battery, drift alert, unassigned. Doubles as a wall inventory.
 2. **New problem / Edit**: grade chips (scale from gym settings), colour swatches, zone, setter (defaults to me), auto number and date. One big **Write to tag** button. The tag flashes its screen to confirm.
-3. **Route detail**: setter vs crowd, histogram, ascents, votes over time. Actions: Edit, Clear votes, Retire.
+3. **Route detail**: setter vs community, histogram, ascents, votes over time. Actions: Edit, Clear votes, Retire.
 4. **Reset night**: pick a zone; walk the wall; tags in range move to the top; tap to retire. Retiring archives the votes to the phone and resets the tag to Idle. Low battery tags are flagged so cells get swapped while tags are off the wall.
 5. **Gym settings** (not drawn): grade scales, colours, zones, setter list, vote cooldown, open hours (advert schedule), gym key export/import via QR for adding a new setter phone.
-6. **Stats** (not drawn, Should): per‑setter average difference between setter and crowd grade ("sandbag index"), grade distribution of the wall vs target distribution.
+6. **Stats** (not drawn, Should): per‑setter average difference between setter and community grade ("sandbag index"), grade distribution of the wall vs target distribution.
 
 ## Interaction details that matter on the gym floor
 

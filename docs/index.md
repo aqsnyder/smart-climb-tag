@@ -12,7 +12,7 @@ A route tag for bouldering gyms that shows **the setter's grade** and **what cli
 By Aaron Snyder ([@aqsnyder](https://github.com/aqsnyder)), with help from Claude Code.
 {: .text-grey-dk-000 }
 
-![Concept render: the tag on its base on a plywood wall](assets/renders/hero-wall-v2.jpg)
+![Concept render: the tag on its base on a plywood wall](assets/renders/hero-wall-v3.jpg)
 
 ## The idea in one paragraph
 

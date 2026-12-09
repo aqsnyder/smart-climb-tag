@@ -33,17 +33,17 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Bulk cap ~220 µF | polymer/tantalum | 1 | 0.25 | 0.25 | *guess* |
 | Other passives, 32 kHz crystal | misc | 1 | 0.30 | 0.30 | *guess* |
 | Disc magnets 10 × 3 mm (tag) | N52 | 4 | 0.12 | 0.48 | *guess* |
-| Steel discs or magnets (base) | 10 × 3 mm | 4 | 0.12 | 0.48 | *guess* |
-| **Parts per tag** | | | | **14.66** | $2.82 of it guessed |
+| Steel discs (base; magnets if the pull test is weak) | 10 × 3 mm, zinc plated | 4 | 0.04 | 0.16 | *guess* |
+| **Parts per tag** | | | | **14.34** | $2.50 of it guessed |
 
 | Batch cost | $ |
 |---|---|
-| Parts for 28 sets | 410 |
+| Parts for 28 sets | 402 |
 | PCBWay boards (30 pcs, ~Ø55 mm, 2‑layer, 1.0 mm) + DHL | 60 *guess* |
 | Stencil | 20 *guess* |
 | Distributor + Good Display shipping | 65 *guess* |
 | Extra panels and modules for rework | 30 *guess* |
-| **Pilot total** | **≈ 585** (≈ $23 per working tag) |
+| **Pilot total** | **≈ 577** (≈ $23 per working tag) |
 
 {: .guess }
 Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
@@ -54,7 +54,7 @@ Assumes runs of 1k+ tags, moulded plastics and turnkey assembly. Parts at 1k+ pr
 
 | | $ / tag |
 |---|---|
-| Parts (same functions as above, 1k+ prices) | 11.20 |
+| Parts (same functions as above, 1k+ prices) | 11.04 |
 | Bare PCB | 0.40 *guess* |
 | SMT assembly, flashing, test | 1.50 *guess* |
 | Moulded shells, door, lens, O‑ring | 2.00 *guess* |
@@ -66,7 +66,7 @@ Biggest levers, roughly in order:
 - **BLE module (~$4.90).** Chip‑down nRF52805/nRF54L05 would save roughly $2–3 a tag but means RF layout and our own certification (D‑8). nRF54L15 modules (Fanstel BM15M, Raytac AN54LV‑15) are about $5 at 1k, similar to nRF52832 modules.
 - **Display (~$3 guess).** A direct 1k quote from Good Display or another ESL panel maker could be well under this.
 - **Coin cell (~$1.13).** Buying direct from a cell maker at volume is often half that.
-- **Base magnets.** Steel discs instead of magnets in the base, and assembly costs, are worth quoting.
+- **Base discs.** Steel discs in the base (chosen 12/09) are already counted; assembly costs are worth quoting.
 
 This is above the ≤ $15 target in C‑1; the module and panel quotes decide whether we hit it.
 
@@ -77,7 +77,7 @@ This is above the ≤ $15 target in C‑1; the module and panel quotes decide wh
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 585 | See above |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 577 | See above |
 
 ## Pricing sanity check
 

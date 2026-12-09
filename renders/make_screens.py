@@ -11,7 +11,7 @@ OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-def screen(grade, colour, zone, init, crowd, votes, hist, setter_idx):
+def screen(grade, colour, zone, init, community, votes, hist, setter_idx):
     bars = labels = ""
     first = int(grade[1:]) - 2
     for i, h in enumerate(hist):
@@ -26,7 +26,7 @@ def screen(grade, colour, zone, init, crowd, votes, hist, setter_idx):
 <text x="100" y="98" font-size="72" font-weight="bold" text-anchor="middle" letter-spacing="-3">{grade}</text>
 <text x="100" y="114" font-size="10" text-anchor="middle">setter · {init}</text>
 <line x1="14" y1="122" x2="186" y2="122" stroke="#1b1b1b" stroke-width="1.2"/>
-<text x="16" y="139" font-size="13" font-weight="bold">Crowd {crowd}</text>
+<text x="16" y="139" font-size="12" font-weight="bold">Community {community}</text>
 <text x="184" y="139" font-size="10" text-anchor="end">{votes} votes</text>
 {bars}<path d="M{sx} 146 v42" stroke="#1b1b1b" stroke-dasharray="2 2"/>{labels}
 <path d="M2 96 h8 l-4 7 z"/><path d="M190 103 h8 l-4 -7 z"/>

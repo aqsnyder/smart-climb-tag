@@ -44,7 +44,7 @@ flowchart LR
 
 ## Journey 2: climber votes
 
-1. Climber reads "V4 · setter" and "crowd V4.6 · 23 votes".
+1. Climber reads "V4 · setter" and "community V4.6 · 23 votes".
 2. After sending (or failing), presses ▲ or ▼. The screen shows "Your grade: V5" with the setter grade as the starting point.
 3. Presses ✓ to submit, or waits 5 s and it cancels. The screen updates the histogram and says "Thanks".
 4. The tag rate‑limits votes (see [On‑tag UI](tag-ui.html#abuse-handling)).
@@ -65,7 +65,7 @@ The claim that "most climbers do not carry a phone on the mat" is an assumption 
 ## Optional extras worth keeping in mind
 
 - **"I sent it" counter**: long‑press ✓ logs an ascent. Gives setters a popularity signal.
-- **Grade drift alert**: the app flags problems where the crowd median is more than one grade off after N votes.
-- **Setter stats**: average signed difference between setter grade and crowd median, per setter, over months.
+- **Grade drift alert**: the app flags problems where the community median is more than one grade off after N votes.
+- **Setter stats**: average signed difference between setter grade and community median, per setter, over months.
 - **Comp mode**: the tag shows problem number and points instead of grade.
 - **Colour bezel ring**: snap‑in coloured ring that matches the hold colour (the "ring" in "ring tag").

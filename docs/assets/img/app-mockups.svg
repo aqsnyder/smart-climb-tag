@@ -58,7 +58,7 @@
       <circle cx="46" cy="157" r="17" fill="#0b0d10" stroke="#f07c1e" stroke-width="4"/>
       <text x="46" y="162" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">V4</text>
       <text x="72" y="152" fill="#f5f5f4" font-weight="700">B‑17 · Orange</text>
-      <text x="72" y="170" fill="#8b93a1" font-size="11">Crowd V4.5 · 23</text>
+      <text x="72" y="170" fill="#8b93a1" font-size="11">Community V4.5 · 23</text>
       <text x="206" y="152" fill="#3ddc84" font-size="10" text-anchor="end">82%</text>
     </g>
     <g transform="translate(0 66)">
@@ -66,7 +66,7 @@
       <circle cx="46" cy="157" r="17" fill="#0b0d10" stroke="#2d7fd8" stroke-width="4"/>
       <text x="46" y="162" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">V6</text>
       <text x="72" y="152" fill="#f5f5f4" font-weight="700">B‑18 · Blue</text>
-      <text x="72" y="170" fill="#8b93a1" font-size="11">Crowd V4.5 · 31</text>
+      <text x="72" y="170" fill="#8b93a1" font-size="11">Community V4.5 · 31</text>
       <rect x="168" y="141" width="40" height="18" rx="9" fill="#3a1416"/><text x="188" y="154" fill="#ff6b6d" font-size="10" font-weight="700" text-anchor="middle">−1.5</text>
     </g>
     <g transform="translate(0 132)">
@@ -74,7 +74,7 @@
       <circle cx="46" cy="157" r="17" fill="#0b0d10" stroke="#2fae5a" stroke-width="4"/>
       <text x="46" y="162" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">V2</text>
       <text x="72" y="152" fill="#f5f5f4" font-weight="700">B‑19 · Green</text>
-      <text x="72" y="170" fill="#8b93a1" font-size="11">Crowd V2.0 · 12</text>
+      <text x="72" y="170" fill="#8b93a1" font-size="11">Community V2.0 · 12</text>
       <rect x="170" y="141" width="38" height="18" rx="9" fill="#3a2a10"/><text x="189" y="154" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">9%</text>
     </g>
     <g transform="translate(0 198)">
@@ -223,7 +223,7 @@
     <g font-size="11">
       <rect x="18" y="210" width="200" height="34" rx="12" fill="#171a20"/>
       <circle cx="36" cy="227" r="8" fill="#3ddc84"/><path d="M32 227 l3 3 l5 -6" stroke="#0b0d10" stroke-width="2" fill="none"/>
-      <text x="52" y="231" fill="#c9ced6">B‑14 · V7 → crowd V6.0</text>
+      <text x="52" y="231" fill="#c9ced6">B‑14 · V7 → community V6.0</text>
       <rect x="18" y="250" width="200" height="34" rx="12" fill="#2a1d0c"/>
       <circle cx="36" cy="267" r="8" fill="#fbbf24"/><text x="36" y="271" fill="#0b0d10" font-weight="900" text-anchor="middle">!</text>
       <text x="52" y="271" fill="#fbbf24">B‑15 · 9% · swap CR2450</text>

@@ -131,7 +131,7 @@ function buildBase(context is Context, o is Vector, pid is Id, baseR is number, 
 {
     cyl(context, o, pid + "main", 0, 0, baseR, 0, BASE_FLOOR + LIP_H);
     cyl(context, o, pid + "c1" + "cup", 0, 0, baseR - LIP_W, BASE_FLOOR, BASE_FLOOR + LIP_H + 1);
-    cyl(context, o, pid + "c1" + "notch", 0, -baseR, 7, BASE_FLOOR, BASE_FLOOR + LIP_H + 1);
+    // no thumb notch (Aaron 12/09): the tag side wall stands 10 mm proud of the lip, enough to grip
     cyl(context, o, pid + "c1" + "hole", 0, 0, SCREW_HOLE / 2, -1, BASE_FLOOR + 1);
     const cskH = (CSK_D - SCREW_HOLE) / 2;
     fCone(context, pid + "c1" + "csk", { "bottomCenter" : o + p3(0, 0, BASE_FLOOR - cskH), "topCenter" : o + p3(0, 0, BASE_FLOOR + 0.01),
@@ -442,7 +442,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var i = 0; i < size(magPts); i += 1)
             {
                 finish(context, id + "hw" + ("magTag" ~ i), "HW Magnet 10x3 N52 (tag) " ~ (i + 1), color(0.8, 0.8, 0.82), ndfeb);
-                finish(context, id + "hw" + ("magBase" ~ i), "HW Magnet or steel disc 10x3 (base) " ~ (i + 1), color(0.8, 0.8, 0.82), ndfeb);
+                finish(context, id + "hw" + ("magBase" ~ i), "HW Steel disc 10x3 (base) " ~ (i + 1), color(0.55, 0.57, 0.6), steel);
             }
             finish(context, id + "hw" + "wood", "HW Wood screw #10 / 5 mm countersunk", metal, steel);
             for (var i = 0; i < size(SCREW_ANG); i += 1)
@@ -457,7 +457,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var i = 0; i < size(magPts); i += 1)
             {
                 info(context, id + "hw" + ("magTag" ~ i), "D62-N52", "K&J Magnetics", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
-                info(context, id + "hw" + ("magBase" ~ i), "D62-N52 (or steel disc)", "K&J Magnetics", "Same magnet, polarity attracting the tag's; or a 3/8 x 1/8 in steel disc for a weaker hold. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magBase" ~ i), "Steel disc 10 x 3 mm, zinc plated", "generic", "Low-carbon steel, pressed in flush. Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
             }
             info(context, id + "hw" + "wood", "#10 x 1-1/4 in flat head wood screw", "Any hardware store", "Countersunk, 82 deg head; setters already carry these");
             for (var i = 0; i < size(SCREW_ANG); i += 1)

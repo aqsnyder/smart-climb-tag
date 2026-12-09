@@ -6,30 +6,30 @@ nav_order: 2
 # Product renders
 {: .no_toc }
 
-Concept renders of the magnet-snap tag (D‑13) with B/W e‑paper (D‑1). They come from a rough Blender model built from the guessed dimensions in [Mechanical](mechanical.html). They show the idea, not a finished design. The exploded view and button section below are the exception: they are rendered from the Onshape model itself.
+Every image on this page is rendered from the Onshape model (currently version V9), so it matches the CAD: the printed parts and the bought hardware, in their CAD positions. Only the wall, holds and lighting are scene dressing.
 
 1. TOC
 {:toc}
 
 ## On the wall
 
-![Tag on its base on a plywood wall, next to orange holds](assets/renders/hero-wall-v2.jpg)
+![Tag on its base on a plywood wall, next to orange holds](assets/renders/hero-wall-v3.jpg)
 
-![Wider view: tag beside the start holds with an S start chip](assets/renders/wall-context-v2.jpg)
+![Wider view: tag beside the start holds with an S start chip](assets/renders/wall-context-v3.jpg)
 
 ## Low profile
 
 About 16 mm proud of the wall: the base is a shallow cup and the tag nests inside its lip.
 
-![Side profile of the tag on the wall](assets/renders/profile-v2.jpg)
+![Side profile of the tag on the wall](assets/renders/profile-v3.jpg)
 
 ## Front and back
 
-![Front of the tag: e-paper grade screen, four edge buttons, orange bezel ring](assets/renders/studio-front-v2.jpg)
+![Front of the tag: e-paper grade screen, four edge buttons, orange bezel ring](assets/renders/studio-front-v3.jpg)
 
 The back faces the base. Four disc magnets sit flush in the back, around the coin-slot door over the CR2450.
 
-![Back of the tag with the battery door](assets/renders/studio-back-v2.jpg)
+![Back of the tag with the battery door](assets/renders/studio-back-v3.jpg)
 
 ## From the CAD
 
@@ -49,23 +49,26 @@ A cut through one edge button. The metal snap dome sits on a PCB pad. The TPU ca
 
 ## The base on its own
 
-One countersunk screw, four steel discs flush in the floor, four detent bumps and a thumb notch in the lip.
+One countersunk screw, four steel discs flush in the floor, four detent bumps at 45°. No thumb notch: you grip the tag's side wall.
 
-![Empty base screwed to the wall](assets/renders/base-on-wall-v2.jpg)
+![Empty base screwed to the wall](assets/renders/base-on-wall-v3.jpg)
 
 ## Colour rings
 
 One tag design, with a snap-in bezel ring to match each circuit colour.
 
-![Five tags with yellow, green, orange, blue and purple bezel rings](assets/renders/lineup-v2.jpg)
+![Five tags with yellow, green, orange, blue and purple bezel rings](assets/renders/lineup-v3.jpg)
 
 ## Regenerating
 
-The model and renders are code, so a later session can change a dimension and re-render:
+The renders are code. After a new Onshape version, fetch its parts and re-render:
 
 ```bash
-pip install bpy cairosvg          # Blender as a Python module (~430 MB)
+pip install bpy cairosvg pillow   # Blender as a Python module (~430 MB)
 python3 renders/make_screens.py /tmp/tex
-SAMPLES=64 RES=1400x875 python3 renders/render_tag.py docs/assets/renders /tmp/tex   # all views
-python3 renders/render_tag.py docs/assets/renders /tmp/tex hero exploded           # just some
+python3 renders/fetch_cad.py <onshape version id> /tmp/cad           # every part, Assembled layout
+SAMPLES=96 RES=1600x1000 python3 renders/render_cad.py /tmp/cad docs/assets/renders /tmp/tex            # all views
+python3 renders/render_cad.py /tmp/cad docs/assets/renders /tmp/tex exploded buttons                    # just some
 ```
+
+`renders/render_tag.py` holds the old hand-built concept model. It is no longer used for the site, but `render_cad.py` borrows its materials and scenes.

@@ -65,7 +65,7 @@ Manufacturer Specific Data so the app can show a full wall inventory without con
 | 2 | Gym ID hash | Lets the app ignore other gyms' tags |
 | 2 | Route ID | 0 = no route |
 | 1 | Setter grade | Index into the grade scale |
-| 1 | Crowd median ×2 | Half‑grade resolution |
+| 1 | Community median ×2 | Half‑grade resolution |
 | 2 | Vote count | |
 | 1 | Battery % | |
 | 1 | Flags | bit0 pairing, bit1 low batt, bit2 drift alert, bit3 unclaimed |
@@ -99,6 +99,6 @@ App‑level signed writes instead of BLE bonding. Each gym has a 128‑bit **gym
 ## Vote handling on the tag
 
 - Store a histogram, not individual votes (privacy, flash wear, simplicity).
-- Crowd figure: show **median** with half‑grade resolution; the trimmed mean also works. A median shrugs off the friend who votes V10 as a joke.
+- Community figure: show **median** with half‑grade resolution; the trimmed mean also works. A median shrugs off the friend who votes V10 as a joke.
 - See [On‑tag UI → abuse handling](tag-ui.html#abuse-handling) for rate limits.
 - Flash wear: write the histogram at most once every 5 minutes, or at retire, or on low battery (RAM copy in between). NVS spreads wear across pages. Trade‑off: up to 5 minutes of votes are lost if the cell is pulled without warning; fine for this use (F‑8 covers deliberate battery swaps, which go through the app's retire/swap flow).

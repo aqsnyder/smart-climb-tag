@@ -13,7 +13,7 @@ nav_order: 8
 
 ## Principles
 
-1. **The grade wins.** The setter grade is the biggest thing on the tag, readable from the mat. Crowd data is secondary and smaller.
+1. **The grade wins.** The setter grade is the biggest thing on the tag, readable from the mat. Community data is secondary and smaller.
 2. **One press to start, one press to finish.** No menus on the tag. Anything complex lives in the setter app.
 3. **Start from the setter's grade.** ✓ opens a vote at the setter grade, so "agree" is ✓ ✓. ▲/▼ opens it one grade harder or softer, so most votes take two presses.
 4. **Feedback within 0.5 s.** Use partial refresh for vote screens. Do a full refresh at night to clear ghosting.
@@ -52,7 +52,7 @@ Votes on a shared device can't be tied to a person, so the goal is "good enough"
 - **Loose burst cap:** at most 120 votes per hour per tag by default, only to stop runaway spam. A busy gym can raise it from the app.
 - **Burst flagging instead of hard limits:** most spam protection happens later, in the setter app, which flags runs of identical votes close together. That way real traffic on a busy night is never blocked at the wall.
 - **Robust statistics:** show the median, not the mean; the app can also show a trimmed mean.
-- **Min votes:** hide the crowd figure until 5 votes are in ("Crowd: need 5 votes").
+- **Min votes:** hide the community figure until 5 votes are in ("Community: need 5 votes").
 - **Setter reset:** setters can clear votes from the app, e.g. after a hold spins and changes the problem.
 
 {: .question }
@@ -73,7 +73,7 @@ The histogram always shows the setter grade ±3 steps, clipped to the scale.
 - 200 × 200 px, 1‑bit. Two fonts: a 72 px heavy numeric font for grades, a 12 px font for text.
 - Top line: colour name + wall zone (left), setter initials + date (right).
 - Grade block: centred, takes the top ~55% of the screen.
-- Crowd line: "Crowd V4.5" + vote count.
+- Community line: "Community V4.5" (12 px bold) + "23 votes" (10 px, right‑aligned) on one 200 px line. Fits up to "Community V10.5 · 99 votes" with a 5 px gap; from 100 votes show just the number ("123").
 - Histogram: 6–7 bars, dashed marker at the setter grade.
 - Status bar (inverted) only when something needs attention: low battery, drift alert.
 - Pairing QR screen: QR centred and as large as possible (≥ 140 px), tag ID in text under it, countdown bar.

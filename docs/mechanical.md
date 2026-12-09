@@ -24,11 +24,11 @@ nav_order: 5
 | Alt. fixing | 3/8"‑16 socket cap bolt into an existing T‑nut | Zero drilling; uses the hold grid (P‑7) |
 | Retention | **Magnet only**: 4 disc magnets in the tag snap onto 4 discs in the base floor. No twist, no alignment. | Setter just slaps it on (Aaron's idea, D‑13; discs from D‑16) |
 | Magnet | 4 × Ø10 × 3 mm N52 discs (K&J D62‑N52) on a 20.5 mm pitch radius at N/E/S/W, in pockets open to the back. 1.8 mm wall to the battery‑door recess | Stock parts; a ring magnet is a rarer part and chips easily. At r = 19 mm (Onshape V4) the wall to the door recess was only 0.3 mm, so V5 moved them out |
-| Base discs | 4 × Ø10 × 3 mm discs flush in the base floor under the tag magnets. Proposed default: **steel**, with magnets only if the pull test is weak (awaiting Aaron) | Steel keeps magnets off the wall, where they would collect screws and chalk; magnet‑to‑magnet pulls harder and helps square the tag |
+| Base discs | 4 × Ø10 × 3 mm discs flush in the base floor under the tag magnets. **Steel** (Aaron, 12/09), with magnets as the fallback if the pull test is weak | Steel keeps magnets off the wall, where they would collect screws and chalk; magnet‑to‑magnet pulls harder and helps square the tag |
 | Side load | Base is a shallow **cup with a 2 mm lip**; the tag nests inside it | Kicks and brushes push against the lip instead of shearing the magnet. A magnet holds far less in shear (friction only) than in pull |
 | Rotation | 4 soft detents (bumps on the base, dimples on the tag) so the tag settles at a 90° step; a TPU friction ring stops it spinning | The screen rotates in 90° steps, so the tag only has to land roughly square |
 | Orientation | **Accelerometer** on the tag reads gravity and rotates the screen and button roles (see [On‑tag UI](tag-ui.html#orientation)) | No "UP" arrow, no twisting, any of 4 positions works |
-| Removal | Pull straight off, with a thumb notch in the lip | Needs a deliberate pull, not a sideways knock |
+| Removal | Grip the tag's side wall (10 mm proud of the lip) and pull straight off; twist against the detents if the pull is stiff. No thumb notch (Aaron, 12/09) | Needs a deliberate pull, not a sideways knock |
 | Theft deterrent | Optional M2.5 security‑Torx grub screw through the lip into the tag rim | For gyms that see tags walk off (P‑8). The accelerometer can also log "removed" events |
 
 {: .guess }

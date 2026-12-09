@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 CAD, OUT, TEX = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-VIEWS = sys.argv[4:] or ["front", "exploded", "buttons"]
+VIEWS = sys.argv[4:] or ["hero", "wide", "profile", "base", "studio_front", "studio_back", "lineup", "front", "exploded", "buttons"]
 sys.argv = [sys.argv[0], str(OUT), str(TEX)]
 sys.path.insert(0, str(Path(__file__).parent))
 import bpy  # noqa: E402
@@ -25,7 +25,7 @@ EXP = 0.085
 GROUPS = [  # (name prefix, material key, explode factor)
     ("Base", "base", 0.0),
     ("HW Wood screw", "zinc", 0.0),
-    ("HW Magnet or steel disc", "steel", 0.07),
+    ("HW Steel disc", "steel", 0.07),
     ("HW Magnet 10x3", "nickel", 0.17),
     ("HW M2x10", "zinc", 0.17),
     ("Tag back shell", "shell", 0.30),
@@ -57,14 +57,14 @@ def mats():
     return M
 
 
-def load(M, explode, lift):
+def load(M, explode, lift, tex="v4", bezel=None, skip=()):
     """Import every CAD part (metres, model coordinates) and move it up by its group's explode step."""
     man = json.loads((CAD / "parts.json").read_text())
     objs = {}
     for p in man["parts"]:
         g = group(p["name"])
-        if not g:
-            continue  # start chips
+        if not g or p["name"].startswith(skip):
+            continue  # start chips, or parts this view leaves out
         bpy.ops.wm.stl_import(filepath=str(CAD / p["file"]))
         o = rt.active()
         o.name = p["name"]
@@ -78,17 +78,108 @@ def load(M, explode, lift):
             bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
         except Exception:
             pass
-        rt.setmat(o, M[g[1]])
+        rt.setmat(o, rt.mat("bezel_" + bezel, rt.srgb(rt.BEZEL[bezel]), rough=0.35, coat=0.2) if bezel and g[1] == "bezel" else M[g[1]])
         o.location.z += explode * g[2] + lift
         objs[p["name"]] = o
     # e-paper image on the module's top face (1.54 in active area, 27.6 mm square)
-    epd = objs["HW E-paper 1.54in module (envelope)"]
+    epd = objs.get("HW E-paper 1.54in module (envelope)")
+    if epd is None:
+        return objs
     top = max((epd.matrix_world @ v.co).z for v in epd.data.vertices)
     bpy.ops.mesh.primitive_plane_add(size=0.0276, location=(0, 0, top + 0.00002))
     scr = rt.active()
     scr.name = "screen"
-    rt.setmat(scr, rt.screen_mat(TEX / "v4.png"))
+    rt.setmat(scr, rt.screen_mat(TEX / f"{tex}.png"))
+    objs["screen"] = scr
     return objs
+
+
+def group_under(objs, name, loc=(0, 0, 0), rot=(0, 0, 0)):
+    return rt.parent_all(list(objs.values()), name, loc=loc, rot=rot)
+
+
+def start_chip(at_xy=(0.095, 0.095)):
+    """CAD start chip S, moved from its spot in the Assembled layout to beside the first hold."""
+    man = json.loads((CAD / "parts.json").read_text())
+    p = next(q for q in man["parts"] if q["name"] == "Start chip S")
+    bpy.ops.wm.stl_import(filepath=str(CAD / p["file"]))
+    o = rt.active()
+    lo = [min((o.matrix_world @ v.co)[i] for v in o.data.vertices) for i in range(3)]
+    hi = [max((o.matrix_world @ v.co)[i] for v in o.data.vertices) for i in range(3)]
+    o.location = (at_xy[0] - (lo[0] + hi[0]) / 2, at_xy[1] - (lo[1] + hi[1]) / 2, -lo[2])
+    try:
+        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
+    except Exception:
+        pass
+    rt.setmat(o, rt.mat("chip_or", rt.srgb("#f07c1e"), rough=0.4))
+    return o
+
+
+def wall(version):
+    rt.reset(); M = mats(); rt.wall_scene(chip=False)
+    start_chip()
+    return M
+
+
+def v_hero(version):
+    M = wall(version)
+    load(M, 0, 0)
+    rt.camera((0.07, -0.19, 0.24), (0.025, 0.012, 0.008), lens=70, fstop=4.0, focus=0.32)
+    rt.render("hero-wall-v3")
+
+
+def v_wide(version):
+    M = wall(version)
+    load(M, 0, 0)
+    rt.camera((0.05, -0.38, 0.55), (0.08, 0.06, 0.0), lens=40, fstop=4.0,
+              focus=(Vector((0, 0, 0.01)) - Vector((0.05, -0.38, 0.55))).length)
+    rt.render("wall-context-v3")
+
+
+def v_profile(version):
+    M = wall(version)
+    load(M, 0, 0)
+    rt.camera((0.06, -0.24, 0.05), (0.0, 0.0, 0.008), lens=80, fstop=8.0)
+    rt.render("profile-v3")
+
+
+def v_base(version):
+    M = wall(version)
+    load(M, 0, 0, skip=TAG_PARTS)
+    rt.camera((0.09, -0.11, 0.15), (0.0, 0.0, 0.002), lens=90, fstop=2.8)
+    rt.render("base-on-wall-v3")
+
+
+TAG_PARTS = ("HW Magnet 10x3", "HW M2x10", "Tag back shell", "Battery door", "HW CR2450", "HW PCB", "HW Metal snap dome",
+             "HW E-paper", "Lens", "Button cap", "Button mark", "Tag front shell", "Bezel ring")
+BASE_PARTS = ("Base", "HW Wood screw", "HW Steel disc")
+
+
+def v_studio_front(version):
+    rt.reset(); M = mats(); rt.studio_scene()
+    group_under(load(M, 0, 0, skip=BASE_PARTS), "tag", loc=(0, 0, -0.004))
+    rt.camera((0.0, -0.12, 0.30), (0.0, 0.0, 0.0), lens=85, fstop=6.0, focus=0.32)
+    rt.render("studio-front-v3")
+
+
+def v_studio_back(version):
+    rt.reset(); M = mats(); rt.studio_scene()
+    objs = load(M, 0, 0, skip=BASE_PARTS)
+    top = max((o.matrix_world @ v.co).z for o in objs.values() for v in o.data.vertices)
+    group_under(objs, "tag", loc=(0, 0, top), rot=(math.pi, 0, math.radians(20)))
+    rt.camera((0.10, -0.18, 0.22), (0.0, 0.0, 0.004), lens=85, fstop=3.0)
+    rt.render("studio-back-v3")
+
+
+def v_lineup(version):
+    rt.reset(); M = mats(); rt.studio_scene()
+    specs = [("yellow", "v0"), ("green", "v2"), ("orange", "v4"), ("blue", "v6"), ("purple", "v8")]
+    for i, (col, tex) in enumerate(specs):
+        x = (i - 2) * 0.085
+        group_under(load(M, 0, 0, tex=tex, bezel=col, skip=BASE_PARTS), f"tag{i}",
+                    loc=(x, 0.012 * abs(i - 2), -0.004 - 0.003), rot=(0, 0, math.radians((i - 2) * -6)))
+    rt.camera((0.0, -0.50, 0.40), (0.0, 0.01, 0.0), lens=50, fstop=5.6)
+    rt.render("lineup-v3")
 
 
 def at(x, y, z, name, explode, lift):
@@ -149,7 +240,7 @@ def v_exploded(version):
     pts = [
         ("Detent bump (4): tag clicks in at 90° steps", at(24 * c45, -24 * c45, 4.8, "Base", E, L), "L"),
         ("Wood screw, countersunk", at(0, -4.4, 3.3, "HW Wood screw", E, L), "L"),
-        ("Base disc (4): steel, or a magnet", at(20.5, 0, 3.9, "HW Magnet or steel disc", E, L), "R"),
+        ("Steel disc (4) in the base", at(20.5, 0, 3.9, "HW Steel disc", E, L), "R"),
         ("Disc magnet (4), Ø10×3 N52", at(20.5, 0, 7.0, "HW Magnet 10x3", E, L), "R"),
         ("M2 screw (4) from the back", at(-21.35, -21.35, 6.0, "HW M2x10", E, L), "L"),
         ("Back shell", at(35, 0, 9.0, "Tag back shell", E, L), "R"),
@@ -186,7 +277,6 @@ def v_buttons(version):
         m.object = c
         rt.bake(o)
         bpy.data.objects.remove(c, do_unlink=True)
-    bpy.data.objects.remove(bpy.data.objects["screen"], do_unlink=True)
     y = -25.5
     zc = 0.044
     rt.area("cut", (0.25, -0.12, zc + 0.12), (0.0, -0.03, zc), 0.25, 2.5)
@@ -226,4 +316,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     ver = json.loads((CAD / "parts.json").read_text())["version"]
     for v in VIEWS:
-        {"front": v_front, "exploded": v_exploded, "buttons": v_buttons}[v](ver)
+        {"front": v_front, "exploded": v_exploded, "buttons": v_buttons, "hero": v_hero, "wide": v_wide, "profile": v_profile,
+         "base": v_base, "studio_front": v_studio_front, "studio_back": v_studio_back, "lineup": v_lineup}[v](ver)

@@ -12,4 +12,4 @@ LOADSW,E-paper rail switch,1,TPS22916 class,TI,GPIO-driven P-FET,0.30,guess,,,0.
 BULK,Bulk cap ~220 uF,1,polymer/tantalum 220 uF 6.3 V,various,two 100 uF MLCC,0.25,guess,,,0.15,guess,,Size set by refresh + radio peak on a sagging cell
 PASSIVES,Other passives + 32.768 kHz crystal + test pads,1,misc,various,,0.30,guess,,,0.15,guess,,
 MAG_TAG,Disc magnet 10 x 3 mm N52 (tag),4,10x3 mm N52 disc,generic,K&J D101-N52 class,0.12,guess,,,0.06,guess,,D-16: four per tag
-MAG_BASE,Steel disc or magnet 10 x 3 mm (base),4,10x3 mm steel disc or N52 disc,generic,,0.12,guess,,,0.06,guess,,D-16: four per base; one base per tag assumed
+MAG_BASE,Steel disc 10 x 3 mm (base),4,10x3 mm low-carbon steel disc zinc plated,generic,N52 disc (same as MAG_TAG) if the pull test is weak,0.04,guess,,,0.02,guess,,D-16 + Aaron 12/09: steel by default; four per base; one base per tag assumed
