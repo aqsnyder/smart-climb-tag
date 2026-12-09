@@ -41,7 +41,7 @@ Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDi
 
 ## Phase 1C: mechanical
 
-- [ ] `mechanical/` CadQuery models for base, tag shells, battery door, start chip. **Done when** STEP + STL export from one script.
+- [x] `mechanical/` CadQuery models for base, tag shells, battery door, bezel ring, TPU buttons, start chips. **Done when** STEP + STL export from one script.
 - [ ] Print in PETG/ASA, iterate lip height, magnet size and detents. **Done when** setters say it is easy to mount and it passes the kick test.
 
 ## Phase 2: custom PCB and pilot (5 → 30 tags)

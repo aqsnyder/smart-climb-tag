@@ -78,6 +78,10 @@ Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red
 4. Chalk test: buttons pressed 1,000 times with chalky fingers, then check for dust inside.
 5. Pull test: straight pull‑off force (target ≥ 30 N, guess) and sideways force to pop it over the lip (target ≥ 50 N).
 
+## Printable prototype
+
+First printable parts (CadQuery, STL + STEP) are in [`mechanical/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/mechanical), with a parts and hardware list. The print version uses 4 × Ø10 × 3 mm disc magnets in place of the ring magnet, because those are easy to buy.
+
 ## CAD next steps
 
 - Model in Fusion 360, Onshape, or CadQuery. CadQuery keeps the CAD in the repo as code, which suits a Claude Code session (see [Roadmap](roadmap.html)).
