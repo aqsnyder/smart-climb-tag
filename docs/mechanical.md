@@ -9,7 +9,7 @@ nav_order: 4
 1. TOC
 {:toc}
 
-![Exploded side section of base and tag](assets/img/mount-exploded.svg)
+![Side section of the magnet snap mount, with a numbered legend and a front view of the base](assets/img/mount-section.svg)
 
 ## Two‑piece concept
 
@@ -18,7 +18,7 @@ nav_order: 4
 | Part | Proposal | Why |
 |---|---|---|
 | Base material | Glass‑filled nylon or PC, injection moulded; 3D‑printed PETG/ASA for prototypes | Tough, cheap, takes a screw load |
-| Base size | Ø64 × 5 mm | Fits between holds; thin so the tag sits low |
+| Base size | Ø≈76 mm cup: 3 mm floor + 2 mm lip; the Ø70 tag nests inside | Fits between holds; the lip adds no height because the tag sits inside it |
 | Fixing | One countersunk #10 / 5 mm wood screw through the centre | Setters already carry these and an impact driver (P‑1) |
 | Anti‑rotation | Two small spurs on the back bite the plywood | One screw alone would let the base spin |
 | Alt. fixing | 3/8"‑16 socket cap bolt into an existing T‑nut | Zero drilling; uses the hold grid (P‑7) |
@@ -44,12 +44,12 @@ Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q�
 | PC lens, recessed 1 mm behind the bezel so a brush or shoe does not scrape it | 1.0 |
 | E‑paper panel | 1.0 |
 | Foam spacer | 0.5 |
-| PCB with module, driver passives, switches | 1.0 + 2.5 |
+| PCB with module, accelerometer, driver passives, switches | 1.0 + 2.5 |
 | CR2450 in holder | 5.5 |
 | Back shell with twist battery door + O‑ring | 1.5 |
 | **Tag total** | **≈ 13** |
-| Base | 5 |
-| **Proud of wall** | **≈ 18** (P‑5 target ≤ 20) |
+| Base floor (the lip overlaps the tag) | 3 |
+| **Proud of wall** | **≈ 16** (P‑5 target ≤ 20) |
 
 The battery door faces the base, so nobody on the mat can open it. Pulling the tag off the wall is the only way in.
 
