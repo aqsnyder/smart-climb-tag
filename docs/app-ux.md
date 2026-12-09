@@ -23,6 +23,21 @@ nav_order: 9
 {: .decision }
 Flutter for the setter app: one codebase for iOS and Android, a mature BLE plugin, and good offline storage (SQLite/Drift). React Native + `react-native-ble-plx` is a fine alternative if Aaron prefers TypeScript.
 
+## Visual style
+
+Dark theme by default: setters work under bright gym lights but often in caves and corners, and a dark UI keeps glare down and battery use low on OLED phones.
+
+| Token | Value | Use |
+|---|---|---|
+| Background | `#0b0d10` → `#14171c` gradient | Screens |
+| Surface | `#171a20` | Cards, rows |
+| Text | `#f5f5f4` / `#8b93a1` | Primary / secondary |
+| Accent | `#ff8a2a` → `#f05d0e` | One action per screen, crowd grade, progress (matches the tag's orange bezel) |
+| Good / warn / bad | `#3ddc84` / `#fbbf24` / `#ff6b6d` | Battery, low battery, grade drift |
+| Hold colours | Ring around the grade badge | Same colours as the bezel rings |
+
+Rules: grades are set in a heavy display weight and are the biggest thing on every screen. Each screen has one orange primary action, and the orange scan button sits in thumb reach.
+
 ## Setter app screens
 
 1. **Scan tag** (primary): a big button opens the camera; scanning the tag's pairing QR connects straight to it. **Nearby tags** (fallback and inventory): built from passive advert scans, sorted by signal strength. Badges: pairing, low battery, drift alert, unassigned. Doubles as a wall inventory.
