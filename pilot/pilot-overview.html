@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Smart Route Tags: pilot overview</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.65in 0.65in; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2328; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.5px; }
+h2 { font-size: 17pt; margin: 0 0 10px; color: #1f2328; border-bottom: 3px solid #f07d1f; padding-bottom: 4px; display: inline-block; }
+h3 { font-size: 11.5pt; margin: 14px 0 4px; }
+p { margin: 0 0 8px; }
+ul { margin: 0 0 8px; padding-left: 18px; } li { margin-bottom: 3px; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.kicker { color: #f07d1f; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 9pt; margin-bottom: 6px; }
+.lede { font-size: 13pt; color: #444c56; margin-bottom: 16px; }
+img { width: 100%; display: block; border-radius: 6px; }
+.cap { font-size: 8.5pt; color: #6e7781; margin: 4px 0 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.card { background: #f6f8fa; border-radius: 8px; padding: 10px 12px; }
+.card b { display: block; margin-bottom: 3px; }
+.num { font-size: 20pt; font-weight: 800; color: #f07d1f; line-height: 1; }
+.meta { margin-top: 18px; font-size: 9.5pt; color: #6e7781; }
+.note { font-size: 8.5pt; color: #6e7781; border-left: 3px solid #d0d7de; padding-left: 8px; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4px 0 8px; }
+td, th { text-align: left; padding: 5px 7px; border-bottom: 1px solid #d0d7de; vertical-align: top; }
+th { background: #f6f8fa; }
+ol.q li { margin-bottom: 6px; }
+.svgbox { break-inside: avoid;  background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px; }
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="page">
+  <div class="kicker">Pilot proposal · concept stage</div>
+  <h1>Smart Route Tags</h1>
+  <p class="lede">A small e‑ink tag next to each boulder problem that shows the setter's grade <i>and</i> what climbers think it is. One button press to vote, no phones on the mat.</p>
+  <img src="../docs/assets/renders/hero-wall.jpg" alt="Tag on a wall next to a hold">
+  <p class="cap">Concept render. The tag snaps onto a small screwed‑in base with magnets.</p>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card"><b>For climbers</b>See the setter grade and the crowd grade on the wall. Vote harder or softer with one press.</div>
+    <div class="card"><b>For setters</b>Label a new problem from a phone in under 30 seconds. Find out if the grade landed.</div>
+    <div class="card"><b>For the gym</b>Live community feedback on every set, a talking point on the floor, and no paper tags.</div>
+  </div>
+  <div class="meta">Prepared by Aaron · December 2026 · Nothing has been built yet. This document is for feedback before any hardware is made.</div>
+</section>
+
+<!-- 2 what it is -->
+<section class="page">
+  <h2>What the climber sees</h2>
+  <div class="grid2">
+    <div>
+      <img src="../docs/assets/renders/studio-front.jpg" alt="Front of the tag">
+      <p class="cap">The screen: hold colour and wall zone, the setter's grade large, then the crowd grade, the number of votes and a small vote histogram.</p>
+    </div>
+    <div>
+      <img src="../docs/assets/renders/wall-context.jpg" alt="Tag among holds">
+      <p class="cap">About the size of a large hold (70 mm across), mounted beside the start.</p>
+    </div>
+  </div>
+  <h3>How voting works</h3>
+  <ul>
+    <li>After an attempt, the climber presses up (harder) or down (softer), then the check button to submit. Doing nothing cancels after 5 seconds.</li>
+    <li>The crowd grade is the <b>median</b> of the votes, so a few joke votes don't move it. It stays hidden until 5 votes are in.</li>
+    <li>A short pause between votes and a loose hourly cap stop button mashing, while a group can still vote one after another. Setters can clear votes from the app, for example after a hold spins.</li>
+    <li>The colour ring around the screen matches the hold colour, and the colour name is also written on screen for colour‑blind climbers.</li>
+  </ul>
+  <h3>Why not a QR code and an app?</h3>
+  <p>Most climbers don't have a phone on the mat, and we would rather keep it that way. The point is that the community grade is <b>visible on the wall</b> and voting takes one press. Climbers who want to look routes up can use a climber app off the mat, searching by name, colour, grade or zone.</p>
+  <img src="../docs/assets/renders/lineup.jpg" alt="Tags in five colours" style="margin-top:10px;height:2.1in;object-fit:cover">
+  <p class="cap">Swappable colour rings match each circuit.</p>
+</section>
+
+<!-- 3 screens + setters -->
+<section class="page">
+  <h2>For setters</h2>
+  <div class="svgbox" style="width:46%;margin:0 auto"><img src="../docs/assets/img/tag-screens.svg" alt="Tag screen states" style="border-radius:0"></div>
+  <p class="cap" style="text-align:center">Planned screen states, including the pairing QR that the setter app scans.</p>
+  <h3>Setting a new problem (target: under 30 seconds)</h3>
+  <ol>
+    <li>Screw a base next to the start holds, or reuse one already on the panel. Snap the tag on: any rotation works, and the screen turns itself upright.</li>
+    <li>Hold the check button for 2 seconds. The tag shows a QR code; scan it with the setter app, so it connects to exactly that tag even with dozens nearby.</li>
+    <li>Pick grade, hold colour, zone and setter, and tap <b>Write</b>. The tag updates.</li>
+  </ol>
+  <h3>Reset night</h3>
+  <p>The setter app walks through each tag in the zone being stripped: retire the route, archive its votes, reuse the tag. Tags with low batteries are flagged in the same list.</p>
+  <div class="svgbox" style="width:88%;margin:0 auto"><img src="../docs/assets/img/app-mockups.svg" alt="Setter app mockups" style="border-radius:0"></div>
+  <p class="cap">Setter app mockups: wall view, scan to pair, assign a route, route detail with votes, reset.</p>
+</section>
+
+<!-- 4 hardware -->
+<section class="page">
+  <h2>The hardware</h2>
+  <div class="grid2">
+    <div><img src="../docs/assets/renders/exploded.jpg" alt="Exploded view"><p class="cap">Inside: e‑ink screen, circuit board, coin cell, magnets, two‑part shell.</p></div>
+    <div><img src="../docs/assets/renders/base-on-wall.jpg" alt="Base on the wall"><p class="cap">The base: one countersunk wood screw, the same kind setters already carry.</p></div>
+  </div>
+  <div class="grid3" style="margin:10px 0">
+    <div class="card"><div class="num">~3–4 yrs</div>Estimated battery life on one coin cell. Nothing to charge; swap the cell at reset if the app flags it.</div>
+    <div class="card"><div class="num">0</div>Power used to keep the image on screen. E‑ink is what shelf labels in shops use for the same job.</div>
+    <div class="card"><div class="num">1 screw</div>per base. Tags snap on and off with magnets, so a tag can move between problems in seconds.</div>
+  </div>
+  <ul>
+    <li><b>Screen:</b> 1.54" black and white e‑ink, readable at any angle under gym lighting.</li>
+    <li><b>Buttons:</b> four soft rubber buttons with a metal snap dome under each, for a clear click that works with chalky hands.</li>
+    <li><b>Radio:</b> Bluetooth Low Energy to the setter app. Changes to a tag are signed with a gym key, so only the gym's setters can write to it.</li>
+    <li><b>Robustness goals:</b> survives drops onto pads and concrete, kicks, chalk, and wipe‑downs.</li>
+  </ul>
+  <p class="note">Renders show an earlier concept; button placement and some details have changed in the current CAD. Battery life is an estimate until a prototype is measured.</p>
+</section>
+
+<!-- 5 pilot -->
+<section class="page">
+  <h2>The pilot</h2>
+  <p>I'd build and install the tags for your gym <b>free of charge</b> as a trial. Running it in a real gym is the most important step before this goes anywhere else, and your setters' and members' feedback would shape the design.</p>
+  <table>
+    <tr><th style="width:24%">Step</th><th>What happens</th><th style="width:22%">From the gym</th></tr>
+    <tr><td><b>0. Feedback</b></td><td>Walk through this document with you and 2–3 setters. Change the plan based on what you say.</td><td>About an hour of conversation</td></tr>
+    <tr><td><b>1. First tags</b></td><td>About 5 hand‑built tags on one wall section for one reset cycle. Setters use the app; climbers vote.</td><td>Permission to screw small bases into one section</td></tr>
+    <tr><td><b>2. Wider trial</b></td><td>If step 1 goes well, around 30 tags across a whole zone.</td><td>Setter time to label problems as usual</td></tr>
+    <tr><td><b>3. Review</b></td><td>Share what we learned: vote counts, how grades shifted, breakages, battery use, and what setters and members said.</td><td>A short debrief</td></tr>
+  </table>
+  <p class="note">Tag counts and timing are a starting suggestion, not fixed. Tags and bases come off cleanly at any time, leaving one screw hole like a hold.</p>
+  <h3>What we'd measure</h3>
+  <ul>
+    <li>How many climbers vote, and on which problems.</li>
+    <li>How far crowd grades drift from setter grades, and whether setters find that useful.</li>
+    <li>Setter time per problem, and whether the mount survives kicks, drops and chalk.</li>
+    <li>Whether anything about it gets in the way on a busy night.</li>
+  </ul>
+</section>
+
+<!-- 6 questions -->
+<section class="page">
+  <h2>Questions for you</h2>
+  <p>These are the open questions where your answer changes the design. Rough answers are fine.</p>
+  <ol class="q">
+    <li>Do you grade on the V‑scale, your own circuit system, or both? How many hold colours are on the wall at once?</li>
+    <li>How often is each section reset, and how many problems are up at a time?</li>
+    <li>Would members actually press a button to vote? Would the crowd grade on the wall be welcome, or could it cause friction with setters?</li>
+    <li>Do your setters want the crowd grade visible to everyone, or only in the setter app?</li>
+    <li>Where would tags sit best: next to the start holds, at the bottom of the panel, or somewhere else?</li>
+    <li>Do tags or small items walk off the wall at your gym? (We can add a hidden security screw if so.)</li>
+    <li>How do setters label problems today, and what bugs them about it?</li>
+    <li>Would members want a climber app to look up routes and see crowd grades from home?</li>
+    <li>Is there a wall section that would suit a first trial of about 5 tags?</li>
+    <li>Anything you'd want on the screen that isn't there: setter name, date set, problem name, a "new" flag?</li>
+  </ol>
+  <div class="card" style="margin-top:16px"><b>Next step</b>If this sounds worth trying, I'll take your answers, adjust the design, and come back with a first set of 3D‑printed tags to hold and try on the wall before any electronics are built.</div>
+</section>
+</body></html>
