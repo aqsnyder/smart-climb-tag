@@ -23,9 +23,9 @@
     <rect x="108" y="413" width="14" height="9" rx="2"/>
     <path d="M100 150 l-8 4 l8 4 z M100 382 l-8 4 l8 4 z"/>
   </g>
-  <!-- steel ring -->
-  <rect x="106" y="198" width="6" height="16" fill="#cbd5e0" stroke="#4a5568"/>
-  <rect x="106" y="326" width="6" height="16" fill="#cbd5e0" stroke="#4a5568"/>
+  <!-- 4 steel discs (2 in section) -->
+  <rect x="104" y="174" width="8" height="40" fill="#cbd5e0" stroke="#4a5568"/>
+  <rect x="104" y="326" width="8" height="40" fill="#cbd5e0" stroke="#4a5568"/>
   <!-- screw -->
   <path d="M112 256 L101 266 L101 274 L112 284 Z" fill="#a0aec0" stroke="#4a5568"/>
   <rect x="48" y="266" width="53" height="8" fill="#a0aec0" stroke="#4a5568"/>
@@ -35,8 +35,8 @@
   <rect x="220" y="130" width="54" height="280" rx="16" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/>
   <rect x="220" y="218" width="6" height="104" fill="#4a5568"/>
   <rect x="228" y="221" width="20" height="98" rx="2" fill="#e2e8f0" stroke="#4a5568"/>
-  <rect x="222" y="202" width="10" height="12" fill="#e53e3e"/>
-  <rect x="222" y="326" width="10" height="12" fill="#e53e3e"/>
+  <rect x="222" y="174" width="10" height="40" fill="#e53e3e"/>
+  <rect x="222" y="326" width="10" height="40" fill="#e53e3e"/>
   <rect x="251" y="150" width="4" height="240" fill="#2f855a"/>
   <rect x="246" y="158" width="5" height="26" fill="#1a202c"/>
   <rect x="246" y="352" width="5" height="10" fill="#805ad5"/>
@@ -62,9 +62,9 @@
     <use href="#c" x="142" y="112"/><text x="142" y="116">1</text>
     <use href="#c" x="72" y="246"/><text x="72" y="250">2</text>
     <use href="#c" x="72" y="138"/><text x="72" y="142">3</text>
-    <use href="#c" x="140" y="206"/><text x="140" y="210">4</text>
+    <use href="#c" x="140" y="160"/><text x="140" y="164">4</text>
     <use href="#c" x="142" y="428"/><text x="142" y="432">5</text>
-    <use href="#c" x="198" y="206"/><text x="198" y="210">6</text>
+    <use href="#c" x="198" y="160"/><text x="198" y="164">6</text>
     <use href="#c" x="198" y="270"/><text x="198" y="274">7</text>
     <use href="#c" x="250" y="118"/><text x="250" y="122">8</text>
     <use href="#c" x="198" y="356"/><text x="198" y="360">9</text>
@@ -84,8 +84,8 @@
     </g>
     <text x="412" y="122"><tspan font-weight="700">Cup</tspan>, Ø≈76 mm</text>
     <text x="412" y="150"><tspan font-weight="700">One countersunk wood screw</tspan> (setter's own)</text>
-    <text x="412" y="178"><tspan font-weight="700">Spurs</tspan> bite the plywood so the base can't spin</text>
-    <text x="412" y="206"><tspan font-weight="700">Steel ring</tspan>, Ø≈32 mm, pressed into the floor</text>
+    <text x="412" y="178"><tspan font-weight="700">Small spurs</tspan> keep the base from spinning</text>
+    <text x="412" y="206"><tspan font-weight="700">4 steel discs</tspan> (or magnets), Ø10 mm, in the floor</text>
     <text x="412" y="234"><tspan font-weight="700">2 mm lip</tspan> takes side kicks; magnet only pulls</text>
 
     <text x="380" y="282" font-size="15" font-weight="700">Tag (moves between problems)</text>
@@ -97,8 +97,8 @@
       <use href="#c" x="392" y="420"/><text x="392" y="424">10</text>
       <use href="#c" x="392" y="448"/><text x="392" y="452">11</text>
     </g>
-    <text x="412" y="312"><tspan font-weight="700">Ring magnet</tspan>, Ø≈30 × 3 mm, around the battery</text>
-    <text x="412" y="340"><tspan font-weight="700">CR2450</tspan> behind a twist door on the wall side</text>
+    <text x="412" y="312"><tspan font-weight="700">4 disc magnets</tspan>, Ø10 × 3 mm, around the battery</text>
+    <text x="412" y="340"><tspan font-weight="700">CR2450</tspan> behind a door on the wall side</text>
     <text x="412" y="368"><tspan font-weight="700">PCB</tspan> with BLE module</text>
     <text x="412" y="396"><tspan font-weight="700" fill="#805ad5">Accelerometer</tspan>: turns screen to gravity</text>
     <text x="412" y="424"><tspan font-weight="700">E‑paper</tspan> behind a recessed PC lens</text>
@@ -111,14 +111,14 @@
     <circle r="152" fill="#4a5568"/>
     <circle r="146" fill="none" stroke="#2d3748" stroke-width="12"/>
     <path d="M-22 146 A22 22 0 0 1 22 146" fill="#fff" transform="translate(0 6)"/>
-    <circle r="64" fill="none" stroke="#cbd5e0" stroke-width="16"/>
+    <g fill="#cbd5e0" stroke="#2d3748" stroke-width="1.5"><circle cx="0" cy="-76" r="20"/><circle cx="76" cy="0" r="20"/><circle cx="0" cy="76" r="20"/><circle cx="-76" cy="0" r="20"/></g>
     <g fill="#a0aec0"><circle cx="0" cy="-104" r="6"/><circle cx="104" cy="0" r="6"/><circle cx="0" cy="104" r="6"/><circle cx="-104" cy="0" r="6"/></g>
     <circle r="22" fill="#2d3748"/>
     <circle r="15" fill="#a0aec0" stroke="#4a5568"/>
     <path d="M-6 -2.5 h12 v5 h-12 z M-2.5 -6 h5 v12 h-5z" fill="#4a5568"/>
     <g font-size="12" font-weight="700" text-anchor="middle">
       <use href="#c" x="-104" y="-104"/><text x="-104" y="-100">5</text>
-      <use href="#c" x="40" y="-40"/><text x="40" y="-36">4</text>
+      <use href="#c" x="44" y="-44"/><text x="44" y="-40">4</text>
       <use href="#c" x="-36" y="20"/><text x="-36" y="24">2</text>
     </g>
     <text x="0" y="182" text-anchor="middle" fill="#4a5568" font-size="12">grey dots: 4 detents · notch at bottom: thumb pull</text>

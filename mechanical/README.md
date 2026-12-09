@@ -52,8 +52,5 @@ The Onshape model's Assembled layout also shows the hardware as grey "HW" parts 
 
 ## Differences from the concept renders
 
-- **Buttons:** at the middle of each screen edge (D‑16). The renders and mockups still show them at the corners.
-
-- **Magnets:** 4 disc magnets instead of one ring magnet, because a ring magnet big enough to clear a CR2450 is hard to buy. Four magnets at 90° still work at any of the 4 rotations (D‑13).
 - **Battery door:** a press fit instead of a twist lock.
 - **No anti‑rotation spurs** on the base back, since they would need supports. Add double‑sided tape or a second screw if the base spins.

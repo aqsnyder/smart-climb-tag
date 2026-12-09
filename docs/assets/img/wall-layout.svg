@@ -39,9 +39,9 @@
   <g transform="translate(110 450)">
     <circle r="34" fill="#ed8936"/>
     <circle r="30" fill="#2d3748"/>
-    <rect x="-17" y="-22" width="34" height="30" fill="#f1efe9"/>
-    <text x="0" y="-2" font-size="15" font-weight="800" text-anchor="middle">V4</text>
-    <circle cx="-10" cy="17" r="4" fill="#a0aec0"/><circle cx="0" cy="19" r="4" fill="#a0aec0"/><circle cx="10" cy="17" r="4" fill="#a0aec0"/>
+    <rect x="-15" y="-15" width="30" height="30" fill="#f1efe9"/>
+    <text x="0" y="5" font-size="14" font-weight="800" text-anchor="middle">V4</text>
+    <circle cx="0" cy="-23" r="3.5" fill="#a0aec0"/><circle cx="23" cy="0" r="3.5" fill="#a0aec0"/><circle cx="0" cy="23" r="3.5" fill="#a0aec0"/><circle cx="-23" cy="0" r="3.5" fill="#a0aec0"/>
   </g>
   <g fill="#1a202c" stroke="#1a202c">
     <path d="M110 412 L110 380 L60 360" fill="none"/>

@@ -22,15 +22,15 @@ def screen(grade, colour, zone, init, crowd, votes, hist, setter_idx):
     sx = 16 + setter_idx * 29 + 11.5
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" font-family="DejaVu Sans, sans-serif" fill="#1b1b1b">
 <rect width="200" height="200" fill="#e8e5dd"/>
-<text x="100" y="19" font-size="11" font-weight="bold" text-anchor="middle">{colour} · {zone}</text>
+<text x="100" y="21" font-size="11" font-weight="bold" text-anchor="middle">{colour} · {zone}</text>
 <text x="100" y="98" font-size="72" font-weight="bold" text-anchor="middle" letter-spacing="-3">{grade}</text>
 <text x="100" y="114" font-size="10" text-anchor="middle">setter · {init}</text>
 <line x1="14" y1="122" x2="186" y2="122" stroke="#1b1b1b" stroke-width="1.2"/>
 <text x="16" y="139" font-size="13" font-weight="bold">Crowd {crowd}</text>
 <text x="184" y="139" font-size="10" text-anchor="end">{votes} votes</text>
 {bars}<path d="M{sx} 146 v42" stroke="#1b1b1b" stroke-dasharray="2 2"/>{labels}
-<path d="M4 190 h9 l-4.5 6 z"/><path d="M187 196 h9 l-4.5 -6 z"/>
-<path d="M4 8 l3 3 l6 -7" stroke="#1b1b1b" stroke-width="1.8" fill="none"/><path d="M187 8 l3 3 l6 -7" stroke="#1b1b1b" stroke-width="1.8" fill="none"/>
+<path d="M2 96 h8 l-4 7 z"/><path d="M190 103 h8 l-4 -7 z"/>
+<path d="M94 5 l3 3 l6 -7" stroke="#1b1b1b" stroke-width="1.8" fill="none"/>
 </svg>'''
 
 

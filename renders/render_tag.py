@@ -233,7 +233,7 @@ def parent_all(objs, name, loc=(0, 0, 0), rot=(0, 0, 0)):
 
 
 def make_base(M, explode=0.0):
-    """Cup base: Ø76, 3 mm floor + 2 mm lip, steel ring, screw, detents, thumb notch."""
+    """Cup base: Ø76, 3 mm floor + 2 mm lip, 4 steel discs, screw, detents, thumb notch."""
     b = cyl(0.038, 0.0, 0.005, name="base")
     cutters = [cyl(0.0355, 0.003, 0.007), cyl(0.0074, 0.003, 0.0075, y=-0.0385)]
     bpy.ops.mesh.primitive_cone_add(vertices=96, radius1=0.0022, radius2=0.0048, depth=0.0027,
@@ -252,12 +252,14 @@ def make_base(M, explode=0.0):
         smooth(d, 2)
         setmat(d, M["base"])
         parts.append(d)
-    # steel ring (pressed into floor, flush)
-    r = tube(0.0135, 0.0165, 0.0026, 0.0031, name="steel_ring")
-    smooth(r)
-    setmat(r, M["steel"])
-    r.location.z += explode * 0.35
-    parts.append(r)
+    # 4 steel discs (or magnets) pressed into the floor, flush, matching the tag's 4 magnets
+    for a in range(4):
+        x, y = 0.019 * math.cos(a * math.pi / 2), 0.019 * math.sin(a * math.pi / 2)
+        r = cyl(0.005, 0.0000, 0.0031, x=x, y=y, name="steel_disc")
+        bevel(r, 0.0003, 2)
+        setmat(r, M["steel"])
+        r.location.z += explode * 0.35
+        parts.append(r)
     # screw head with cross recess
     bpy.ops.mesh.primitive_cone_add(vertices=96, radius1=0.0021, radius2=0.0046, depth=0.0026,
                                     location=(0, 0, 0.0017))
@@ -276,7 +278,8 @@ def make_tag(M, png, bezel="orange", explode=0.0):
     parts = []
     # back shell 3..9 mm, hollow, battery door groove + coin slot on the back
     bk = cyl(0.035, 0.003, 0.0095, name="back_shell")
-    cut(bk, cyl(0.0335, 0.0045, 0.010), tube(0.0136, 0.0142, 0.0025, 0.0036))
+    cut(bk, cyl(0.0335, 0.0045, 0.010), tube(0.0136, 0.0142, 0.0025, 0.0036),
+        *[cyl(0.0051, 0.0025, 0.0062, x=0.019 * math.cos(a * math.pi / 2), y=0.019 * math.sin(a * math.pi / 2)) for a in range(4)])  # magnet pockets, open to the back
     bevel(bk, 0.0012, 5)
     setmat(bk, M["shell"])
     bk.location.z += E * 0.30
@@ -287,7 +290,7 @@ def make_tag(M, png, bezel="orange", explode=0.0):
     setmat(door, M["shell"])
     door.location.z += E * 0.30
     parts.append(door)
-    for body, size, y in (("CR2450", 0.0028, -0.0075), ("SMART CLIMB TAG", 0.0026, -0.022), ("PROTO A", 0.002, 0.0215)):
+    for body, size, y in (("CR2450", 0.0028, -0.0075), ("SMART CLIMB TAG", 0.0022, -0.0295), ("PROTO A", 0.0018, 0.0285)):
         bpy.ops.object.text_add(location=(0, y, 0.00295), rotation=(math.pi, 0, 0))
         t = active()
         t.data.body = body
@@ -298,11 +301,12 @@ def make_tag(M, png, bezel="orange", explode=0.0):
         t.location.z += E * 0.30
         parts.append(t)
     # internals
-    mag = tube(0.0128, 0.015, 0.0045, 0.0075, name="ring_magnet")
-    bevel(mag, 0.0002, 2)
-    setmat(mag, M["nickel"])
-    mag.location.z += E * 0.48
-    parts.append(mag)
+    for a in range(4):
+        mag = cyl(0.005, 0.00302, 0.0060, x=0.019 * math.cos(a * math.pi / 2), y=0.019 * math.sin(a * math.pi / 2), name="disc_magnet")
+        bevel(mag, 0.0002, 2)
+        setmat(mag, M["nickel"])
+        mag.location.z += E * 0.48
+        parts.append(mag)
     coin = cyl(0.01225, 0.0040, 0.0094, name="cr2450")
     bevel(coin, 0.0005, 3)
     setmat(coin, M["coin"])
@@ -341,7 +345,7 @@ def make_tag(M, png, bezel="orange", explode=0.0):
     parts.append(lens)
     # front shell 9.5..15.5 mm with window
     fr = cyl(0.035, 0.0095, 0.0155, name="front_shell")
-    btn_xy = [(sx * 0.0187, sy * 0.0187) for sx in (-1, 1) for sy in (-1, 1)]
+    btn_xy = [(0, 0.0255), (0.0255, 0), (0, -0.0255), (-0.0255, 0)]  # edge midpoints (D-16)
     holes = [cyl(0.0046, 0.014, 0.017, x=x, y=y) for x, y in btn_xy]
     cut(fr, cyl(0.0335, 0.009, 0.0125), box(0.0302, 0.0302, 0.0125, 0.017), *holes)
     bevel(fr, 0.0006, 3)

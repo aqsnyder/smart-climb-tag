@@ -25,21 +25,21 @@ About 16 mm proud of the wall: the base is a shallow cup and the tag nests insid
 
 ## Front and back
 
-![Front of the tag: e-paper grade screen, four corner buttons, orange bezel ring](assets/renders/studio-front.jpg)
+![Front of the tag: e-paper grade screen, four edge buttons, orange bezel ring](assets/renders/studio-front.jpg)
 
-The back faces the base. The CR2450 sits behind a coin-slot twist door, inside the ring magnet.
+The back faces the base. Four disc magnets sit flush in the back, around the coin-slot door over the CR2450.
 
 ![Back of the tag with the battery door](assets/renders/studio-back.jpg)
 
 ## Exploded
 
-From the bottom: base cup with screw, steel ring, back shell and battery door, ring magnet, CR2450, PCB (BLE module and accelerometer underneath), e‑paper with its FPC tail, lens, front shell with bezel ring and buttons.
+From the bottom: base cup with screw and 4 steel discs, back shell and battery door, 4 disc magnets, CR2450, PCB (BLE module and accelerometer underneath), e‑paper with its FPC tail, lens, front shell with bezel ring and buttons.
 
 ![Exploded view of every part](assets/renders/exploded.jpg)
 
 ## The base on its own
 
-One countersunk screw, a pressed-in steel ring, four detent bumps and a thumb notch in the lip.
+One countersunk screw, four steel discs flush in the floor, four detent bumps and a thumb notch in the lip.
 
 ![Empty base screwed to the wall](assets/renders/base-on-wall.jpg)
 
