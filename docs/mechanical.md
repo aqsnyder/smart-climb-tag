@@ -22,17 +22,17 @@ nav_order: 5
 | Fixing | One countersunk #10 / 5 mm wood screw through the centre | Setters already carry these and an impact driver (P‑1) |
 | Anti‑rotation | Two small spurs on the back bite the plywood | One screw alone would let the base spin |
 | Alt. fixing | 3/8"‑16 socket cap bolt into an existing T‑nut | Zero drilling; uses the hold grid (P‑7) |
-| Retention | **Magnet only**: one ring magnet in the tag snaps onto a steel ring in the base. No twist, no alignment. | Setter just slaps it on (Aaron's idea, D‑13) |
-| Magnet | N42/N52 ring magnet, about Ø30 OD × Ø25 ID × 3 mm, sitting **around** the coin cell door | Pull force lands on the centre line; the coin cell fits inside the ring |
-| Steel | Stamped steel ring/washer (about Ø32 × 1 mm) moulded or pressed into the base, screw head inside it | ~$0.10 part; no magnets on the wall to collect screws and chalk |
+| Retention | **Magnet only**: 4 disc magnets in the tag snap onto 4 discs in the base floor. No twist, no alignment. | Setter just slaps it on (Aaron's idea, D‑13; discs from D‑16) |
+| Magnet | 4 × Ø10 × 3 mm N52 discs (K&J D62‑N52) on a 20.5 mm pitch radius at N/E/S/W, in pockets open to the back. 1.8 mm wall to the battery‑door recess | Stock parts; a ring magnet is a rarer part and chips easily. At r = 19 mm (Onshape V4) the wall to the door recess was only 0.3 mm, so V5 moved them out |
+| Base discs | 4 × Ø10 × 3 mm discs flush in the base floor under the tag magnets. **Steel** (Aaron, 12/09), with magnets as the fallback if the pull test is weak | Steel keeps magnets off the wall, where they would collect screws and chalk; magnet‑to‑magnet pulls harder and helps square the tag |
 | Side load | Base is a shallow **cup with a 2 mm lip**; the tag nests inside it | Kicks and brushes push against the lip instead of shearing the magnet. A magnet holds far less in shear (friction only) than in pull |
 | Rotation | 4 soft detents (bumps on the base, dimples on the tag) so the tag settles at a 90° step; a TPU friction ring stops it spinning | The screen rotates in 90° steps, so the tag only has to land roughly square |
 | Orientation | **Accelerometer** on the tag reads gravity and rotates the screen and button roles (see [On‑tag UI](tag-ui.html#orientation)) | No "UP" arrow, no twisting, any of 4 positions works |
-| Removal | Pull straight off, with a thumb notch in the lip | Needs a deliberate pull, not a sideways knock |
+| Removal | Grip the tag's side wall (10 mm proud of the lip) and pull straight off; twist against the detents if the pull is stiff. No thumb notch (Aaron, 12/09) | Needs a deliberate pull, not a sideways knock |
 | Theft deterrent | Optional M2.5 security‑Torx grub screw through the lip into the tag rim | For gyms that see tags walk off (P‑8). The accelerometer can also log "removed" events |
 
 {: .guess }
-Magnet size, lip height and pull force are first guesses. Target pull‑off ≥ 30 N (guess) so a fall onto it does not knock it off but a setter can still pull it. Prototype step: buy 3 ring magnet sizes, print bases with 1.5/2/3 mm lips, and let setters try to kick them off.
+Magnet size, lip height and pull force are first guesses. Target pull‑off ≥ 30 N (guess) so a fall onto it does not knock it off but a setter can still pull it. Prototype step: compare steel and magnet discs in the base, print bases with 1.5/2/3 mm lips, and let setters try to kick them off.
 
 {: .question }
 Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q‑7), keep the optional security grub screw through the lip.
@@ -85,7 +85,13 @@ Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red
 
 ## Printable prototype
 
-First printable parts (CadQuery, STL + STEP) are in [`mechanical/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/mechanical), with a parts and hardware list. The print version uses 4 × Ø10 × 3 mm disc magnets in place of the ring magnet, because those are easy to buy.
+First printable parts (CadQuery, STL + STEP) are in [`mechanical/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/mechanical), with a parts and hardware list. The print version uses 4 × Ø10 × 3 mm disc magnets (D‑16), which replaced the ring magnet first proposed in D‑13.
+
+## Design rules for the CAD
+
+- **Soft edges.** Outer edges a climber could step or land on are rounded (base lip R1.5, bezel crown R1.2), and so are the screen window corners (R2). Aaron, 12/09.
+- **Design for injection moulding from now on.** Prototypes are printed, but every new feature should be mouldable without a redesign: 1–2° draft on walls parallel to the pull direction (more on textured faces), even wall thickness of about 1.5–2 mm with ribs instead of thick sections, no undercuts except the bezel snap bead and its groove (a bump‑off or a side action in the tool), radiused inside corners (≥ 0.5 × wall), and bosses tied to walls with gussets. The current Onshape parts have no draft yet. *Guess:* adding draft will move the shell walls by about 0.1–0.2 mm, so keep 0.3 mm clearance around the e‑paper and PCB.
+- **Walls for printing.** Keep at least 1.2 mm (3 perimeters at 0.4 mm) between any two cut features. V4 had 0.3 mm between the magnet pockets and the battery‑door recess; V5 fixed it.
 
 ## CAD next steps
 

@@ -8,15 +8,15 @@
     <g id="c"><circle r="11" fill="#fff" stroke="#1a202c" stroke-width="1.5"/></g>
   </defs>
   <rect width="1080" height="560" fill="#fff"/>
-  <text x="20" y="30" font-size="18" font-weight="700" fill="#1a202c">Side view: how the tag snaps onto the base</text>
-  <text x="20" y="50" fill="#718096">Exploded side section. Dimensions are approximate.</text>
+  <text x="20" y="30" font-size="18" font-weight="700" fill="#1a202c">Magnet snap mount (D‑13, D‑16): side section, exploded</text>
+  <text x="20" y="50" fill="#718096">≈4 px/mm · all dimensions are first guesses</text>
 
   <!-- ============ SECTION ============ -->
   <!-- wall -->
   <rect x="40" y="70" width="60" height="420" fill="url(#wood)"/>
   <text x="40" y="510" fill="#7b5a2e" font-size="12">plywood wall</text>
 
-  <!-- base cup: floor 3 mm, lip 2 mm, Ø76 -->
+  <!-- base cup: floor 4 mm, lip 2 mm, Ø76 (Onshape V8) -->
   <g fill="#4a5568">
     <rect x="100" y="118" width="12" height="304" rx="2"/>
     <rect x="108" y="118" width="14" height="9" rx="2"/>
@@ -42,8 +42,8 @@
   <rect x="246" y="352" width="5" height="10" fill="#805ad5"/>
   <rect x="258" y="206" width="4" height="128" fill="#fff" stroke="#4a5568"/>
   <rect x="265" y="196" width="4" height="148" fill="#90cdf4"/>
-  <rect x="274" y="160" width="6" height="16" rx="2" fill="#4a5568"/>
-  <rect x="274" y="364" width="6" height="16" rx="2" fill="#4a5568"/>
+  <rect x="268" y="160" width="5.5" height="16" rx="2" fill="#4a5568"/>
+  <rect x="268" y="364" width="5.5" height="16" rx="2" fill="#4a5568"/>
 
   <!-- push arrow -->
   <path d="M214 462 L130 462" stroke="#4a5568" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
@@ -85,7 +85,7 @@
     <text x="412" y="122"><tspan font-weight="700">Cup</tspan>, Ø≈76 mm</text>
     <text x="412" y="150"><tspan font-weight="700">One countersunk wood screw</tspan> (setter's own)</text>
     <text x="412" y="178"><tspan font-weight="700">Small spurs</tspan> keep the base from spinning</text>
-    <text x="412" y="206"><tspan font-weight="700">4 steel discs</tspan> (or magnets), Ø10 mm, in the floor</text>
+    <text x="412" y="206"><tspan font-weight="700">4 steel discs</tspan>, Ø10 × 3 mm, flush in the floor</text>
     <text x="412" y="234"><tspan font-weight="700">2 mm lip</tspan> takes side kicks; magnet only pulls</text>
 
     <text x="380" y="282" font-size="15" font-weight="700">Tag (moves between problems)</text>
@@ -102,7 +102,7 @@
     <text x="412" y="368"><tspan font-weight="700">PCB</tspan> with BLE module</text>
     <text x="412" y="396"><tspan font-weight="700" fill="#805ad5">Accelerometer</tspan>: turns screen to gravity</text>
     <text x="412" y="424"><tspan font-weight="700">E‑paper</tspan> behind a recessed PC lens</text>
-    <text x="412" y="452"><tspan font-weight="700">4 buttons</tspan> under soft rubber caps</text>
+    <text x="412" y="452"><tspan font-weight="700">4 buttons</tspan>: recessed TPU caps over snap domes</text>
   </g>
 
   <!-- ============ BASE FRONT VIEW ============ -->
@@ -110,17 +110,16 @@
     <text x="0" y="-168" font-size="15" font-weight="700" text-anchor="middle" fill="#1a202c">Base, front view</text>
     <circle r="152" fill="#4a5568"/>
     <circle r="146" fill="none" stroke="#2d3748" stroke-width="12"/>
-    <path d="M-22 146 A22 22 0 0 1 22 146" fill="#fff" transform="translate(0 6)"/>
-    <g fill="#cbd5e0" stroke="#2d3748" stroke-width="1.5"><circle cx="0" cy="-76" r="20"/><circle cx="76" cy="0" r="20"/><circle cx="0" cy="76" r="20"/><circle cx="-76" cy="0" r="20"/></g>
-    <g fill="#a0aec0"><circle cx="0" cy="-104" r="6"/><circle cx="104" cy="0" r="6"/><circle cx="0" cy="104" r="6"/><circle cx="-104" cy="0" r="6"/></g>
+        <g fill="#cbd5e0" stroke="#2d3748" stroke-width="1.5"><circle cx="0" cy="-82" r="20"/><circle cx="82" cy="0" r="20"/><circle cx="0" cy="82" r="20"/><circle cx="-82" cy="0" r="20"/></g>
+    <g fill="#a0aec0"><circle cx="68" cy="-68" r="6"/><circle cx="68" cy="68" r="6"/><circle cx="-68" cy="68" r="6"/><circle cx="-68" cy="-68" r="6"/></g>
     <circle r="22" fill="#2d3748"/>
     <circle r="15" fill="#a0aec0" stroke="#4a5568"/>
     <path d="M-6 -2.5 h12 v5 h-12 z M-2.5 -6 h5 v12 h-5z" fill="#4a5568"/>
     <g font-size="12" font-weight="700" text-anchor="middle">
       <use href="#c" x="-104" y="-104"/><text x="-104" y="-100">5</text>
-      <use href="#c" x="44" y="-44"/><text x="44" y="-40">4</text>
+      <use href="#c" x="40" y="-34"/><text x="40" y="-30">4</text>
       <use href="#c" x="-36" y="20"/><text x="-36" y="24">2</text>
     </g>
-    <text x="0" y="182" text-anchor="middle" fill="#4a5568" font-size="12">grey dots: 4 detents · notch at bottom: thumb pull</text>
+    <text x="0" y="182" text-anchor="middle" fill="#4a5568" font-size="12">grey dots: 4 detents at 45° · no thumb notch</text>
   </g>
 </svg>

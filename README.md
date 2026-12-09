@@ -1,8 +1,8 @@
 # Smart Climb Tag
 
-An e‑paper, BLE route tag for bouldering gyms. It shows **the setter's grade** and **the crowd's grade** side by side, takes climber votes with four buttons, and is programmed by setters from a phone app. It snaps magnetically onto a base that is screwed to the wall with one countersunk screw, and an accelerometer turns the screen upright.
+An e‑paper, BLE route tag for bouldering gyms. It shows **the setter's grade** and **the community's grade** side by side, takes climber votes with four buttons, and is programmed by setters from a phone app. It snaps magnetically onto a base that is screwed to the wall with one countersunk screw, and an accelerometer turns the screen upright.
 
-![Concept render: the tag on its base on a plywood wall](docs/assets/renders/hero-wall-v2.jpg)
+![Concept render: the tag on its base on a plywood wall](docs/assets/renders/hero-wall-v3.jpg)
 
 More views: [docs/renders.md](docs/renders.md)
 

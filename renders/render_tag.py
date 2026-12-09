@@ -423,7 +423,7 @@ def camera(loc, target, lens=85, fstop=None, focus=None, up=None):
     return o
 
 
-def wall_scene():
+def wall_scene(chip=True):
     global UP
     UP = (0, 1, 0)
     """Plywood wall in the XY plane (surface at z=0), T-nut grid, chalky holds, start chip."""
@@ -469,17 +469,18 @@ def wall_scene():
         setmat(h, hold_mat(col))
         bolt = cyl(0.007, sc[2] * 0.75, sc[2] * 0.75 + 0.004, x=x, y=y, verts=6)
         setmat(bolt, mat(f"bolt{k}", srgb("#222222"), rough=0.4, metal=1))
-    # start chip by the first hold
-    chip = cyl(0.0125, 0.0, 0.003, x=0.095, y=0.095, verts=96)
-    bevel(chip, 0.0008, 3)
-    setmat(chip, mat("chip_or", srgb("#f07c1e"), rough=0.4))
-    bpy.ops.object.text_add(location=(0.095, 0.0905, 0.0031))
-    t = active()
-    t.data.body = "S"
-    t.data.size = 0.013
-    t.data.align_x = "CENTER"
-    t.data.extrude = 0.0002
-    setmat(t, mat("ink", srgb("#14161a"), rough=0.5))
+    if chip:
+        # start chip by the first hold
+        chip = cyl(0.0125, 0.0, 0.003, x=0.095, y=0.095, verts=96)
+        bevel(chip, 0.0008, 3)
+        setmat(chip, mat("chip_or", srgb("#f07c1e"), rough=0.4))
+        bpy.ops.object.text_add(location=(0.095, 0.0905, 0.0031))
+        t = active()
+        t.data.body = "S"
+        t.data.size = 0.013
+        t.data.align_x = "CENTER"
+        t.data.extrude = 0.0002
+        setmat(t, mat("ink", srgb("#14161a"), rough=0.5))
     area("key", (-0.5, 0.9, 0.9), (0, 0, 0), 0.8, 30, srgb("#fff3e2"))
     area("fill", (0.8, -0.3, 0.6), (0, 0, 0), 1.0, 8, srgb("#dfe8ff"))
 
