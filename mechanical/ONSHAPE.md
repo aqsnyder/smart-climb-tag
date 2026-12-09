@@ -1,4 +1,8 @@
-# Onshape handoff
+# Onshape model
+
+**Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). Part Studio 1 has one feature, "Smart Climb Tag parts", that builds all 11 parts. Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
+
+## Original handoff
 
 Goal: rebuild the printable parts from `tag_parts.py` as a **parametric Part Studio** in Aaron's Onshape document, so he can edit it with a feature tree.
 
