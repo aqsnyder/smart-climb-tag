@@ -26,3 +26,26 @@ Notes
 - **Domes:** ship from Snaptron in about 14 days. 100 is the smallest price break and also covers the 25‑tag pilot.
 - **Adhesive:** one 12 × 12 in sheet gives ~60 lens frames; cut whole frames with a knife or a Cricut instead of slitting strips. Uline's 468MP rolls have a 6‑roll minimum.
 - **Stock not shown:** Zoro pages hide stock without sign‑in, and CS Hyde lists no stock (3‑day lead time). Snaptron (7,000), K&J (in stock), Amazing Magnets (299) and Waveshare (add to cart) showed stock.
+
+## Ordered 2026‑12‑10
+
+Aaron placed these orders on 12/10. Totals include shipping and tax.
+
+| Vendor | Order no. | Items | Qty | Items $ | Total $ | Expected |
+|---|---|---|---|---|---|---|
+| Waveshare | Proforma 261210‑211405‑E0 | 1.54" raw panel (SKU 12561), e‑Paper Driver HAT (SKU 13512) | 3 + 1 | 27.96 | 37.96 | Registered air mail from China |
+| K&J Magnetics | 1614296 | D62‑N52 magnets | 24 | 22.08 | 29.76 | USPS |
+| Amazing Magnets | 228308 | ZNSD063C steel discs | 100 | 13.00 | 25.21 | – |
+| DigiKey Marketplace (Snaptron) | Web ID 380588765 / SO 103491589 | GX05300 snap domes | 100 | 37.99 | 56.16 | Ships in ~14 days |
+| Zoro | WB2918997698 | M2 × 10 screws 25‑pack, PORON 1/32" sheet, PC film 0.030" | 2 + 1 + 1 | 40.76 | 46.50 | Dec 14; foam Dec 28 |
+| CS Hyde | (online order, 12/10) | 3M 468MP 12 × 12 in sheet | 1 | 6.12 | 28.27 (shipping is an estimate) | 3 business days |
+| Amazon | – | CR2450 cells | ? | ? | ? | – |
+| **Total** | | | | **147.91** | **223.86** + cells | |
+
+Differences from the list above:
+- **E‑paper panels: 3 ordered, list says 7.** That covers 3 tags with no spares; order 2–4 more for 5 tags.
+- **Magnets: 24 ordered, list says 30.** That is 20 for the tags plus 4 spares, but not enough to swap magnets into the bases if the steel‑disc pull test is weak.
+- **Screws:** 2 packs (50). Inferred from the Zoro subtotal ($9.59 × 2 + $9.19 + $12.39 = $40.76); the confirmation doesn't itemise.
+- **3M 468MP:** 1 sheet, not 2. One sheet still gives ~60 frames.
+- **CR2450:** bought on Amazon; no confirmation in the repo.
+- **Wall screws:** not ordered; use the gym's stock.
