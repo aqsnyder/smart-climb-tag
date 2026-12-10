@@ -30,13 +30,14 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 | Qty | Part | Part number / source | Notes |
 |---|---|---|---|
 | 4 | Tag magnets | [K&J D62‑N52](https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet), 3/8 × 1/8 in (9.5 × 3.2 mm) N52 | Glue in |
-| 4 | Base magnets or steel discs | Same magnet, polarity **attracting** the tag's; or 3/8 × 1/8 in steel discs for a weaker hold | |
+| 4 | Base steel discs | 10 × 3 mm (or 3/8 × 1/8 in) zinc‑plated steel discs. Fallback if the pull test is weak: the same magnet, polarity **attracting** the tag's | Press in flush |
 | 1 | Wood screw | #10 × 1‑1/4 in flat head (82°), any hardware store | Base to wall |
-| 4 | Shell screws | M2 × 10 thread‑forming screws for plastic, pan head, from [McMaster PT‑style screws](https://www.mcmaster.com/pt-style-screws) | Join the shells from the back, at 45° |
+| 3 | Shell screws | Black‑oxide M2 × 10 thread‑forming screws for plastic, pan head, from [McMaster PT‑style screws](https://www.mcmaster.com/pt-style-screws) | Join the shells from the back, at 45° |
 | 4 | Snap domes | [Snaptron GX05300](https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493) (5 mm, 4‑leg), *guess* at the force: check the datasheet | Button click. Low‑profile SMD tact switches as a fallback |
 | 1 | Coin cell | CR2450 (Panasonic, Renata, Energizer) | |
-| 1 | Lens | 0.030 in (0.76 mm) clear polycarbonate sheet, [McMaster](https://www.mcmaster.com/products/polycarbonate-sheets/), cut to 32.8 × 32.8 mm | |
+| 1 | Lens | 0.030 in (0.76 mm) clear polycarbonate sheet, [McMaster](https://www.mcmaster.com/products/polycarbonate-sheets/), cut to 33.8 × 33.8 mm with R1.5 corners | Stick to the shell with a 3M 468MP adhesive frame (0.13 mm) |
 | 1 | E‑paper (candidate, Q‑11 open) | [Waveshare 1.54" raw panel](https://www.waveshare.com/1.54inch-e-paper.htm), 200 × 200, SSD1681 | |
+| 1 | Foam pad | 1.0 mm PORON (e.g. 4701‑30), 26 × 30 mm, *guess* | Presses the e‑paper up to the lens |
 | – | Glue | Superglue or 2‑part epoxy for the magnets | |
 
 ## Fit checks for the first print

@@ -1,6 +1,8 @@
 # Onshape model
 
-**V10 `454ca7e744bd23c7a07ef06c` (12/09, latest):** e‑paper mounting: 4 L locating ribs under the front‑shell ceiling (0.15 mm clearance), PORON foam pad (0.6 mm compressed) on the PCB, 13 × 1.4 mm FPC slot in the PCB, FPC tail and a 24p connector envelope on the PCB back.
+**V11 `ccd8ee39dcae8782b104f5bb` (12/09, latest):** 3 shell screws (45/165/285°, r 28.5) instead of 4, bosses r 2.3, full PCB holes (1.9 mm web to the edge); PCB clamped by 3 front pads + 3 back posts (r 30 at 105/225/345°) and located by a pin in a round hole (135°) and one in a slot (315°); cap flange r 5.0; detents moved in to r 22.5; wall screw modelled with threads, point and Phillips recess.
+
+**V10 `454ca7e744bd23c7a07ef06c` (12/09):** e‑paper mounting: 4 L locating ribs under the front‑shell ceiling (0.15 mm clearance), PORON foam pad (0.6 mm compressed) on the PCB, 13 × 1.4 mm FPC slot in the PCB, FPC tail and a 24p connector envelope on the PCB back.
 
 **V9 `fb19f1b4ffabebbecff54794` (12/09):** no thumb notch in the base lip (Aaron).
 
@@ -28,6 +30,10 @@ Goal: rebuild the printable parts from `tag_parts.py` as a **parametric Part Stu
   3. Order: base → back shell → battery door → front shell → bezel ring → button cap → start chips. One Part Studio per part keeps the trees short.
   4. If feature-by-feature gets too costly, fall back to importing `step/*.step` with `POST /api/v10/blobelements/d/{did}/w/{wid}` (translate on), then build variables later.
 - Done when: every part in Onshape matches the STL bounding boxes printed by `tag_parts.py`, and changing `#TAG_D` updates the shells.
+
+## After every version
+
+Re‑export the STLs (below), the ECAD interface (`python3 mechanical/ecad/export_interface.py <vid>`, see [`ecad/README.md`](ecad/README.md)) and the renders (`renders/fetch_cad.py` + `renders/render_cad.py`), all in one commit.
 
 ## Exporting STLs
 

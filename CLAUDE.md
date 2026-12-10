@@ -15,6 +15,7 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 | `docs/requirements.md` | Numbered requirements (F‑, P‑, E‑, C‑, S‑). Cite IDs in commits and tests. |
 | `docs/decisions.md` | Proposed decisions D‑1…D‑12. Don't silently contradict one; add a superseding entry. |
 | `docs/ble-protocol.md` | Advert payload, GATT table, state machine, security model. This is the firmware/app contract. |
+| `mechanical/ecad/` | Generated MCAD→ECAD handoff: board outline DXF + interface JSON from the Onshape version. Read before any KiCad work. |
 | `docs/power.md` | Part candidates, power budget, PCB notes for KiCad. |
 | `docs/mechanical.md` | Base + tag mechanics, stack‑up, robustness tests. |
 | `docs/tag-ui.md`, `docs/app-ux.md` | Screen states and app flows, with SVG mockups in `docs/assets/img/`. |
@@ -47,6 +48,15 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 ## BOM and cost files are placeholders
 
 `bom/` and `docs/cost.md` price each function with an **example part** so we can track rough cost. They are not a part selection. When you do schematic or layout, choose parts on engineering merit (and check Q‑11/Q‑18 with Aaron), then update `bom/parts.csv` to match what you chose. Don't pick a part just because it is in the BOM file.
+
+## CAD, renders and the board stay in step
+
+Onshape is the source of truth for mechanics (`mechanical/ONSHAPE.md`). After every new Onshape version, in the same commit:
+1. `python3 mechanical/onshape/export_stl.py <vid>` (printable STLs)
+2. `python3 mechanical/ecad/export_interface.py <vid>` (board outline DXF + interface JSON for KiCad; see `mechanical/ecad/README.md`)
+3. `python3 renders/fetch_cad.py <vid> /tmp/cad` then `renders/render_cad.py` (every site image comes from the CAD)
+
+A KiCad change goes back the other way: export a STEP, check it against the shells in Onshape, and record both version ids (`mechanical/ecad/README.md`).
 
 ## Things to check with Aaron before doing
 

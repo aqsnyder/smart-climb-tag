@@ -244,11 +244,11 @@ def v_exploded(version):
     rt.render("exploded-v3")
     c45 = math.cos(math.radians(45))
     pts = [
-        ("Detent bump (4): tag clicks in at 90° steps", at(24 * c45, -24 * c45, 4.8, "Base", E, L), "L"),
+        ("Detent bump (4): tag clicks in at 90° steps", at(22.5 * c45, -22.5 * c45, 4.8, "Base", E, L), "L"),
         ("Wood screw, countersunk", at(0, -4.4, 3.3, "HW Wood screw", E, L), "L"),
         ("Steel disc (4) in the base", at(20.5, 0, 3.9, "HW Steel disc", E, L), "R"),
         ("Disc magnet (4), Ø10×3 N52", at(20.5, 0, 7.0, "HW Magnet 10x3", E, L), "R"),
-        ("M2 screw (4), black oxide, from the back", at(-21.35, -21.35, 6.0, "HW M2x10", E, L), "L"),
+        ("M2 screw (3), black oxide, from the back", at(-27.53, 7.38, 6.0, "HW M2x10", E, L), "L"),
         ("Back shell", at(35, 0, 9.0, "Tag back shell", E, L), "R"),
         ("CR2450 coin cell", at(-12.25, 0, 9.0, "HW CR2450", E, L), "L"),
         ("PCB (envelope)", at(-31, -8, 12.5, "HW PCB", E, L), "L"),
