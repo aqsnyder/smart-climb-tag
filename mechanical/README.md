@@ -48,6 +48,7 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 4. The lens sits flush in its pocket, and the 1.54" e‑paper active area is centred in the window.
 5. Button caps move freely and click the domes on your PCB or perfboard.
 6. The bezel ring snaps on, stays on when shaken, and pries off with a fingernail.
+7. (V13) The back-shell lip slides into the front shell by hand and the halves sit centred with no rock before the screws go in.
 
 The Onshape model's Assembled layout also shows the hardware as grey "HW" parts (magnets, screws, CR2450, PCB envelope, snap domes and an e‑paper envelope), so you can check clearances. An interference check in V3 finds only the M2 screws in their pilot holes, which is intended.
 

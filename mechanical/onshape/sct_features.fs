@@ -42,16 +42,19 @@ const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module c
 const BTN_ANG = [0, 90, 180, 270];
 const SCREW_ANG = [45, 165, 285];   // 3 shell screws (Aaron 12/09): 15 deg off the nearest button
 const SCREW_R = 28.5;       // PCB is sandwiched at each screw: front boss above, back post below; only an M2 clearance hole in the board
-const BOSS_R = 2.3;
+const BOSS_R = 2.5;          // 1.3 mm wall around the Ø2.4 screw hole (1.2 mm print minimum, 12/10)
 const CLAMP_ANG = [105, 225, 345]; // PCB clamp pads (front) and posts (back), between the screws
 const CLAMP_R = 30.0;
 const PIN_R = 27.0;          // PCB locating pins: round hole at 135 deg, slot at 315 deg
 const PIN_ANG = [135, 315];
+const PIN_RAD = 1.0;         // Ø2 pins (were Ø1.5, too thin to print reliably, Aaron 12/10)
+const PIN_HOLE = 1.1;        // PCB hole / slot radius: 0.1 mm radial clearance on the pin
+const MIN_FEAT = 1.2;        // minimum printed feature: 3 perimeters of a 0.4 mm nozzle (Aaron 12/10)
 const EPD_W = 31.8;         // e-paper module outline (1.54" class), guess
 const EPD_L = 37.3;
 const EPD_T = 1.0;
 const EPD_CLR = 0.15;        // glass-to-rib clearance
-const RIB_W = 0.8;           // locating rib wall
+const RIB_W = MIN_FEAT;      // locating rib wall (was 0.8)
 const FOAM_T = 0.6;          // foam pad between PCB and panel, as compressed (1.0 mm PORON, 40 %)
 const FPC_Y = -19.5;         // FPC slot centre in the PCB, just past the panel's FPC edge (guess: tail exits at -y)
 const PCB_T = 1.0;
@@ -66,7 +69,10 @@ const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
 const LIP_W = 2.5;
 const DETENT_R = 22.5;       // moved in from 24 so the 45 deg screw counterbore keeps a 2.3 mm wall
-const DETENT_RAD = 1.2;
+const DETENT_RAD = 2.0;      // detent bump base radius: wide rounded bump, was a Ø2.4 spike (Aaron 12/10)
+const DETENT_H = 0.8;        // bump height above the base floor
+const LIP_T = 0.8;           // shell alignment lip: height of the back-shell spigot into the front shell
+const LIP_CLR = 0.15;        // radial clearance between the lip and the front-shell wall
 const SCREW_HOLE = 5.2;
 const CSK_D = 10.5;
 
@@ -151,8 +157,13 @@ function buildBase(context is Context, o is Vector, pid is Id, baseR is number, 
     cutNs(context, pid, "c1");
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
-        fCone(context, pid + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR - 0.1), "topCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR + DETENT_RAD * 0.7), "bottomRadius" : mm(DETENT_RAD), "topRadius" : mm(DETENT_RAD * 0.45) });
+        fCone(context, pid + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR - 0.1), "topCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR + DETENT_H), "bottomRadius" : mm(DETENT_RAD), "topRadius" : mm(DETENT_RAD - DETENT_H) });
     joinAll(context, pid, "a");
+    // round the bump crowns so they click instead of catching
+    var dt = [];
+    for (var d in det)
+        dt = append(dt, [d[0] + DETENT_RAD - DETENT_H, d[1], BASE_FLOOR + DETENT_H]);
+    filletAt(context, o, pid, "Det", dt, 0.5);
     // soft lip: less of a ledge to step on (Aaron 12/09); 1.5 + 0.7 fits the 2.5 mm lip
     const zt = BASE_FLOOR + LIP_H;
     filletAt(context, o, pid, "Out", [[baseR, 0, zt]], 1.5);
@@ -162,14 +173,16 @@ function buildBase(context is Context, o is Vector, pid is Id, baseR is number, 
 function buildBack(context is Context, o is Vector, pid is Id, tagR is number, magPts is array, magR is number, magT is number, fit is number)
 {
     cyl(context, o, pid + "main", 0, 0, tagR, 0, BACK_H);
-    cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, BACK_FLOOR, BACK_H + 1);
+    // inner wall face sits under the alignment lip (below), so the back wall is WALL + LIP_CLR + MIN_FEAT thick
+    cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL - LIP_CLR - MIN_FEAT, BACK_FLOOR, BACK_H + 1);
     cyl(context, o, pid + "c1" + "cell", 0, 0, (CELL_D + 0.6) / 2, -1, BACK_H + 1);
     cyl(context, o, pid + "c1" + "door", 0, 0, (DOOR_D + fit) / 2, -1, DOOR_T);
     for (var i = 0; i < size(magPts); i += 1)
         cyl(context, o, pid + "c1" + ("mag" ~ i), magPts[i][0], magPts[i][1], magR, -1, magT + 0.1);
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
-        cyl(context, o, pid + "c1" + ("det" ~ i), det[i][0], det[i][1], DETENT_RAD + 0.25, -1, DETENT_RAD);
+        fCone(context, pid + "c1" + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], -0.5), "topCenter" : o + p3(det[i][0], det[i][1], DETENT_H + 0.2),
+                    "bottomRadius" : mm(DETENT_RAD + 0.3 + 0.5), "topRadius" : mm(DETENT_RAD + 0.3 - DETENT_H - 0.2) });   // 45 deg walls print without support
     const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
@@ -188,8 +201,17 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     const cl = polar(CLAMP_R, CLAMP_ANG);
     for (var i = 0; i < size(CLAMP_ANG); i += 1)
         cyl(context, o, pid + ("post" ~ i), cl[i][0], cl[i][1], 1.8, BACK_FLOOR - 0.1, BACK_H + PCB_TOP - PCB_T);
+    // alignment lip (Aaron 12/10): the inner MIN_FEAT of the back wall stands LIP_T proud of the rim, just inside the
+    // front-shell wall, so the halves self-centre and the screws only clamp. The 1.6 mm front wall is too thin to
+    // split into a lip and a groove, so the back wall is thickened inward instead (interior is empty out there).
+    const lo = tagR - WALL - LIP_CLR;
+    cyl(context, o, pid + "lipO", 0, 0, lo, BACK_H - 0.1, BACK_H + LIP_T);
+    cyl(context, o, pid + "lipI" + "c", 0, 0, lo - MIN_FEAT, BACK_H - 0.2, BACK_H + LIP_T + 1);
+    opBoolean(context, pid + "lipSub", { "tools" : qCreatedBy(pid + "lipI", EntityType.BODY), "targets" : qCreatedBy(pid + "lipO", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION });
     joinAll(context, pid, "p");
     filletAt(context, o, pid, "Back", [[tagR, 0, 0]], 1.0);
+    filletAt(context, o, pid, "Lip", [[lo, 0, BACK_H + LIP_T]], 0.4);   // lead-in
 }
 
 function buildFront(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
@@ -228,14 +250,16 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, PCB_TOP - 1, ceil0 + 1.4);   // 0.6 mm skin left under the face
     cutNs(context, pid, "c2");
-    // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass
+    // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass.
+    // The x legs stop at the lens pocket edge (|y| = LENS/2): under the pocket they had nothing above them and
+    // printed as a floating overhang (Aaron 12/10). Each still grips 1.65 mm of the glass edge near its corner.
     const ex = EPD_W / 2;
     const ey = EPD_L / 2;
     for (var sx in [-1, 1])
         for (var sy in [-1, 1])
         {
             const tg = (sx > 0 ? "p" : "m") ~ (sy > 0 ? "p" : "m");
-            cuboid(context, o, pid + ("ribA" ~ tg), sx * (ex + EPD_CLR), sy * (ey - 4), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
+            cuboid(context, o, pid + ("ribA" ~ tg), sx * (ex + EPD_CLR), sy * (LENS / 2), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
             cuboid(context, o, pid + ("ribB" ~ tg), sx * (ex - 4), sy * (ey + EPD_CLR), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
         }
     const cl = polar(CLAMP_R, CLAMP_ANG);
@@ -244,8 +268,8 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     const pn = polar(PIN_R, PIN_ANG);
     for (var i = 0; i < size(PIN_ANG); i += 1)
     {
-        cyl(context, o, pid + ("pin" ~ i), pn[i][0], pn[i][1], 0.75, PCB_TOP - PCB_T - 0.4, ceil0 + 0.3);
-        cyl(context, o, pid + ("pinCol" ~ i), pn[i][0], pn[i][1], 1.6, PCB_TOP, ceil0 + 0.3);
+        cyl(context, o, pid + ("pin" ~ i), pn[i][0], pn[i][1], PIN_RAD, PCB_TOP - PCB_T - 0.4, ceil0 + 0.3);
+        cyl(context, o, pid + ("pinCol" ~ i), pn[i][0], pn[i][1], 2.0, PCB_TOP, ceil0 + 0.3);
     }
     joinAll(context, pid, "r");
     // keep the lens pocket clear of the rib tops
@@ -261,6 +285,7 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var b in polar(BTN_R + BTN_D / 2, BTN_ANG))
         bh = append(bh, [b[0], b[1], bodyH]);
     filletAt(context, o, pid, "Btn", bh, 1.0);   // finger lead-in to the recessed cap
+    filletAt(context, o, pid, "LipIn", [[tagR - WALL, 0, 0]], 0.3);   // lead-in for the back-shell alignment lip
 }
 
 function buildDoor(context is Context, o is Vector, pid is Id)
@@ -268,7 +293,7 @@ function buildDoor(context is Context, o is Vector, pid is Id)
     cyl(context, o, pid + "main", 0, 0, DOOR_D / 2, 0, DOOR_T);
     cyl(context, o, pid + "ring", 0, 0, (CELL_D + 0.2) / 2, DOOR_T - 0.01, DOOR_T + 0.8);
     joinAll(context, pid, "a");
-    cyl(context, o, pid + "c1" + "in", 0, 0, (CELL_D - 1.6) / 2, DOOR_T, DOOR_T + 1);
+    cyl(context, o, pid + "c1" + "in", 0, 0, (CELL_D + 0.2) / 2 - MIN_FEAT, DOOR_T, DOOR_T + 1);
     cuboid(context, o, pid + "c1" + "slot", -6, -0.7, -1, 6, 0.7, 0.6);
     cutNs(context, pid, "c1");
 }
@@ -370,10 +395,10 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], 1.25, zf, zf + PCB_TOP + 1);
     const pn = polar(PIN_R, PIN_ANG);
-    cyl(context, o0, id + "pcb" + "c1" + "pinHole", pn[0][0], pn[0][1], 0.85, zf, zf + PCB_TOP + 1);
+    cyl(context, o0, id + "pcb" + "c1" + "pinHole", pn[0][0], pn[0][1], PIN_HOLE, zf, zf + PCB_TOP + 1);
     const u = [cos(PIN_ANG[1] * degree), sin(PIN_ANG[1] * degree)];
     for (var t in [-0.5, 0, 0.5])
-        cyl(context, o0, id + "pcb" + "c1" + ("pinSlot" ~ (t + 1) * 2), pn[1][0] + t * u[0], pn[1][1] + t * u[1], 0.85, zf, zf + PCB_TOP + 1);
+        cyl(context, o0, id + "pcb" + "c1" + ("pinSlot" ~ (t + 1) * 2), pn[1][0] + t * u[0], pn[1][1] + t * u[1], PIN_HOLE, zf, zf + PCB_TOP + 1);
     cuboid(context, o0, id + "pcb" + "c1" + "slot", -6.5, FPC_Y - 0.7, zf, 6.5, FPC_Y + 0.7, zf + PCB_TOP + 1);
     cutNs(context, id + "pcb", "c1");
     // foam pad: PCB presses the panel up against the lens, so screw torque never loads the glass

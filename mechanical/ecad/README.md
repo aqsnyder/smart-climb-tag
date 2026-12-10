@@ -9,7 +9,7 @@ The board's shape and everything around it come from the Onshape model. This fol
 | `board_interface.png` | Picture of the same data |
 | `export_interface.py` | Makes the three files above from an Onshape version |
 
-Current source: Onshape **V11** `ccd8ee39dcae8782b104f5bb`.
+Current source: Onshape **V13** `4c583fb4d69c3aa4109c9361` (see `board_interface.json`).
 
 ## Who owns what
 
