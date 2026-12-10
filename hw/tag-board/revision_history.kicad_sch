@@ -1,0 +1,224 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f407a9e5-a277-5647-9976-4eb8924fc9bf")
+	(paper "A4")
+	(title_block
+		(title "Revision History")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
+		(comment 1 "Drawn by hw/tools/frontpages.py")
+		(comment 2 "from frontpages.json")
+	)
+	(lib_symbols)
+	(text_box "[${#}] ${TITLE}"
+		(exclude_from_sim no)
+		(at 83.095 12.7 0)
+		(size 130.81 12.7)
+		(margins 5.9999 5.9999 5.9999 5.9999)
+		(stroke
+			(width -0.0001)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 6 6)
+				(thickness 1.2)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+		)
+		(uuid "f407a9e5-7f32-592e-ae0a-6896803b9d0a")
+	)
+	(text_box "Oldest first. The rows are the revisions list in frontpages.json beside the project: add one per revision, then run python3 hw/tools/frontpages.py on the board folder. The newest row may use the text variables REVISION, RELEASE_DATE and FAB (File > Schematic Setup > Project > Text Variables); write their values out when the next revision starts."
+		(exclude_from_sim no)
+		(at 57.15 55.88 0)
+		(size 181.61 12.7)
+		(margins 0 0 0 0)
+		(stroke
+			(width -0.0001)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-8439-5341-a3ee-6d404282247d")
+	)
+	(table
+		(column_count 4)
+		(border
+			(external yes)
+			(header yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(separators
+			(rows yes)
+			(cols yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(column_widths 26.67 83.82 26.67 44.45)
+		(row_heights 3.81 3.81)
+		(uuid "f407a9e5-5ccf-57d7-8cb2-96a9210f0dbf")
+		(cells
+			(table_cell "Rev"
+				(exclude_from_sim no)
+				(at 57.15 45.72 0)
+				(size 26.67 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-1c9b-5947-8129-933bc5305a14")
+			)
+			(table_cell "Changes"
+				(exclude_from_sim no)
+				(at 83.82 45.72 0)
+				(size 83.82 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-7e52-5806-9c80-7810f8c6621b")
+			)
+			(table_cell "Date"
+				(exclude_from_sim no)
+				(at 167.64 45.72 0)
+				(size 26.67 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-876e-5e32-bc3d-df52b73c49e7")
+			)
+			(table_cell "Fab / status"
+				(exclude_from_sim no)
+				(at 194.31 45.72 0)
+				(size 44.45 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-7c09-5eb1-92eb-ad44d094db13")
+			)
+			(table_cell "${REVISION}"
+				(exclude_from_sim no)
+				(at 57.15 49.53 0)
+				(size 26.67 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-b29c-5f64-8fe9-4d13223a6a5b")
+			)
+			(table_cell "First draft."
+				(exclude_from_sim no)
+				(at 83.82 49.53 0)
+				(size 83.82 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-dc62-5ce9-9fee-ace8c8cd5a53")
+			)
+			(table_cell "${RELEASE_DATE}"
+				(exclude_from_sim no)
+				(at 167.64 49.53 0)
+				(size 26.67 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-87bd-5da2-acb3-b6a3decd4dce")
+			)
+			(table_cell "${FAB}; draft"
+				(exclude_from_sim no)
+				(at 194.31 49.53 0)
+				(size 44.45 3.81)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-7528-5b73-874f-3a03190feeaa")
+			)
+		)
+	)
+)

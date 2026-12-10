@@ -19,17 +19,17 @@ Current source: Onshape **V18** `90b6fd7911ca8c35f01effd2` (see `board_interface
 | Component choice, placement inside the limits, routing, copper keep‑outs | ECAD (KiCad) | KiCad, then the return path below |
 | Anything ECAD needs that breaks a limit (taller part, moved connector) | Both | Write it in `docs/open-questions.md` or a PR comment; MCAD makes a new version first, ECAD follows |
 
-Component choices stay open (Q‑11 display, Q‑18 module): the connector, foam and FPC here are envelopes, not parts.
+The module is chosen (D‑18, Raytac AN54LV‑15). The display part stays open (Q‑11): the connector, foam and FPC here are envelopes, not parts.
 
 ## MCAD → ECAD
 
 1. Change the CAD in Onshape and save a version (see [`../ONSHAPE.md`](../ONSHAPE.md)).
 2. `python3 mechanical/ecad/export_interface.py <version id>` and commit the outputs in the same commit as the STLs.
-3. In KiCad: import `board_outline.dxf` onto Edge.Cuts (File → Import → Graphics, origin at the board centre), put the footprints for the domes, pin holes and connector at the JSON coordinates, add rule areas for the clamp pads and the foam pad, and write the Onshape version into a text field on the User.Comments layer. A KiCad session should check that this version matches `board_interface.json` before it routes anything.
+3. In KiCad: run `apply_to_kicad.py hw/tag-board/tag-board.kicad_pcb` in KiCad's Python (close the board first). It puts `board_outline.dxf` on Edge.Cuts, sets the thickness, adds rule areas for the clamp pads, bosses, posts, foam pad and shell key, outlines every height limit on User.1 (top) and User.2 (bottom), puts the grid and drill origin at the tag centre, and writes the Onshape version on User.Comments. It replaces only what it drew before. With `--place` it also moves and locks SW1–SW4 (domes E, N, W, S) and J1 (FPC connector, bottom). A KiCad session should check that the version on User.Comments matches `board_interface.json` before it routes anything. KiCad DRC can't check heights: the STEP check below does.
 
 ## ECAD → MCAD (return path)
 
-1. Export the board from KiCad with its 3D models: `kicad-cli pcb export step --subst-models -o hardware/export/board.step hardware/<board>.kicad_pcb`.
+1. Export the board from KiCad with its 3D models: `kicad-cli pcb export step --subst-models --grid-origin -o hw/export/tag-board.step hw/tag-board/tag-board.kicad_pcb` (the grid origin is the tag centre).
 2. Import the STEP into the Onshape document (blob element, translated into its own Part Studio). Place it with its bottom face at `board.z_bottom` from the JSON, in the same frame (tag centre, front view).
 3. Interference check: every component must sit inside the JSON height limits and clear the shells, pads, posts, pins, foam and caps. Run it in an Onshape Assembly (or by script once a board exists), and record the result and both version ids in the PR.
 4. If the check fails, either move the part in KiCad, or make a new Onshape version that makes room and re‑run step MCAD → ECAD.

@@ -1,0 +1,19 @@
+{
+  "comment": "Files copied from kicad-project-template, each with the sha256 of its text. Do not edit them here: change the template and run its kicad_template.py update-repo on this repository. hw/tools/check_copies.py checks them against this list.",
+  "template": "85717b2",
+  "files": {
+    "fab.py": "64a73b3ad0e130ffb5072fafd7bf3ec1f5b3474228e95cc8f638897e6cd5ccd3",
+    "theme.py": "03d8e2a75045396585548b39e29f73af774509b6a46c340246176768dbf492b1",
+    "fabs/jlcpcb-2layer.kicad_dru": "80dcc735ff1fa877b41786b728d83e8cb9ce9132a36dbf4ae250b42a868b33ad",
+    "fabs/jlcpcb-multilayer.kicad_dru": "eeaf3974b501aeb25d8302c4decdbe4f5fd36555f8f71401841510036bfd61cf",
+    "fabs/pcbway-standard.kicad_dru": "9e8857c1d8474e94a07509636ae03c4f7d86f0bfcd2f6718e007a544daa1ce10",
+    "tools/archdiagram.py": "afb43683943d5ead65ed67ff5daf6a3fd05ece07e5df8012a7f5a861a79ecced",
+    "tools/boardgeom.py": "b314f01d98a667daedd3774d45f77ab1c3543fd475a7047d85a6b4dee4a4f512",
+    "tools/check_copies.py": "2df2c45bf05dc7e6994446ce24d6d245601982aa4ea2774201ffb31141f7d60c",
+    "tools/example_architecture.py": "667ac7aad02924b14ab6202d86cd935ab5996981e3d068430ebab486bce5327e",
+    "tools/frontpages.py": "36d2e74a138f83ba63c078cb0a505307bbf4c88f3f674c7cc4a2ec32e52c6135",
+    "tools/schdraw.py": "0dc660482f9ff6c45bdf01184f27b6c3ffa8918a8f3cec858ced69390e1287c3",
+    "tools/svg2png.py": "6b99d8e3c176b2b490e69e9f0b2a0ca15f50ca01c169a1a08acdfe441563271c",
+    "tools/titleblock.py": "f1cc00010a8ef9907732b5a38f4b928b1c08714ca097f68528c19bbc9cb99952"
+  }
+}
