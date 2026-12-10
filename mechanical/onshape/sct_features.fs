@@ -28,10 +28,21 @@ const FRONT_H = 6.5;
 const WALL = 1.6;
 const BACK_FLOOR = 4.0;
 const TOP = 2.0;
-const STEP = 1.0;
 const CELL_D = 24.5;
-const DOOR_D = 27.0;
-const DOOR_T = 1.2;
+const DOOR_R = 13.0;         // battery door (V14): quarter-turn bayonet, outer face flush with the tag back
+const DOOR_T = 2.0;          // door thickness; the coin cell sits on its inner face
+const DOOR_CLR = 0.15;       // radial clearance door-to-bore
+const LUG_R = 14.05;         // lug outer radius (groove 14.2: 1.2 mm of wall left to the magnet pockets)
+const LUG_W = 30;            // lug width, degrees (2 lugs at 180)
+const LUG_T = 0.75;          // lug height, flush with the door's inner face
+const LUG_LOCK = [90, 270];  // lug centres when locked; they go in at 0 / 180 and turn 90 deg
+const DOOR_LIP = 1.2;        // shell material between the back face and the lug groove (retains the door)
+const DOOR_PLAY = 0.15;      // axial play of the lug in its groove
+const BZ_UNDER = 0.5;        // bezel snap (V14): undercut under the face lip, so 0.4 mm of tab engagement
+const BZ_LIP = 0.3;          // face lip thickness above the undercut
+const BZ_TAB_ANG = [45, 135, 225, 315];
+const BZ_TAB_W = 20;         // snap tab width, degrees
+const ZC = 2.55;             // front shell: inner wall turns 45 deg inward above here (PCB top is 2.5)
 const WIN = 30.5;
 const LENS = 34.0;           // lens pocket; lens is 0.2 smaller, 1.65 mm glue land each side of the 30.5 window
 const LENS_T = 0.8;
@@ -42,23 +53,25 @@ const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module c
 const BTN_ANG = [0, 90, 180, 270];
 const SCREW_ANG = [45, 165, 285];   // 3 shell screws (Aaron 12/09): 15 deg off the nearest button
 const SCREW_R = 28.5;       // PCB is sandwiched at each screw: front boss above, back post below; only an M2 clearance hole in the board
-const BOSS_R = 2.3;
+const BOSS_R = 2.5;          // 1.3 mm wall around the Ø2.4 screw hole (1.2 mm print minimum, 12/10)
 const CLAMP_ANG = [105, 225, 345]; // PCB clamp pads (front) and posts (back), between the screws
 const CLAMP_R = 30.0;
 const PIN_R = 27.0;          // PCB locating pins: round hole at 135 deg, slot at 315 deg
 const PIN_ANG = [135, 315];
+const PIN_RAD = 1.0;         // Ø2 pins (were Ø1.5, too thin to print reliably, Aaron 12/10)
+const PIN_HOLE = 1.1;        // PCB hole / slot radius: 0.1 mm radial clearance on the pin
+const MIN_FEAT = 1.2;        // minimum printed feature: 3 perimeters of a 0.4 mm nozzle (Aaron 12/10)
 const EPD_W = 31.8;         // e-paper module outline (1.54" class), guess
 const EPD_L = 37.3;
 const EPD_T = 1.0;
 const EPD_CLR = 0.15;        // glass-to-rib clearance
-const RIB_W = 0.8;           // locating rib wall
+const RIB_W = MIN_FEAT;      // locating rib wall (was 0.8)
 const FOAM_T = 0.6;          // foam pad between PCB and panel, as compressed (1.0 mm PORON, 40 %)
 const FPC_Y = -19.5;         // FPC slot centre in the PCB, just past the panel's FPC edge (guess: tail exits at -y)
 const PCB_T = 1.0;
 const PCB_TOP = 2.5;        // PCB top face, front-shell local z
 const DOME_H = 0.35;        // 5 mm metal snap dome on the PCB under each button
 const PLUNGER_GAP = 0.1;
-const SNAP = 0.3;
 const MARK_R = 1.4;         // button tip inlay
 const MARK_T = 0.6;           // bezel snap bead / groove depth
 const BTN_D = 8.0;
@@ -66,7 +79,10 @@ const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
 const LIP_W = 2.5;
 const DETENT_R = 22.5;       // moved in from 24 so the 45 deg screw counterbore keeps a 2.3 mm wall
-const DETENT_RAD = 1.2;
+const DETENT_RAD = 2.0;      // detent bump base radius: wide rounded bump, was a Ø2.4 spike (Aaron 12/10)
+const DETENT_H = 0.8;        // bump height above the base floor
+const LIP_T = 0.8;           // shell alignment lip: height of the back-shell spigot into the front shell
+const LIP_CLR = 0.15;        // radial clearance between the lip and the front-shell wall
 const SCREW_HOLE = 5.2;
 const CSK_D = 10.5;
 
@@ -84,6 +100,33 @@ function cyl(context is Context, o is Vector, id is Id, x is number, y is number
 function cuboid(context is Context, o is Vector, id is Id, x0 is number, y0 is number, z0 is number, x1 is number, y1 is number, z1 is number)
 {
     fCuboid(context, id, { "corner1" : o + p3(x0, y0, z0), "corner2" : o + p3(x1, y1, z1) });
+}
+
+// annular sector prism: radii r0..r1, angles a0..a1 (deg, CCW from +x), z0..z1
+function sector(context is Context, o is Vector, id is Id, r0 is number, r1 is number, a0 is number, a1 is number, z0 is number, z1 is number)
+{
+    const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(o + p3(0, 0, z0), vector(0, 0, 1), vector(1, 0, 0)) });
+    const am = (a0 + a1) / 2;
+    const pt = function(r, a) { return vector(r * cos(a * degree), r * sin(a * degree)) * millimeter; };
+    skArc(sk, "ao", { "start" : pt(r1, a0), "mid" : pt(r1, am), "end" : pt(r1, a1) });
+    skLineSegment(sk, "l1", { "start" : pt(r1, a1), "end" : pt(r0, a1) });
+    skArc(sk, "ai", { "start" : pt(r0, a1), "mid" : pt(r0, am), "end" : pt(r0, a0) });
+    skLineSegment(sk, "l0", { "start" : pt(r0, a0), "end" : pt(r1, a0) });
+    skSolve(sk);
+    opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk", false), "direction" : vector(0, 0, 1),
+                "endBound" : BoundingType.BLIND, "endDepth" : mm(z1 - z0) });
+    opDeleteBodies(context, id + "del", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+}
+
+// bezel snap geometry (front-shell local z). The shell's outer edge is a 45 deg cone from the side wall up to a thin
+// face lip, so the face-down print needs no support; the ring sits on the cone and 4 tabs hook under the lip.
+function bezelGeom(tagR is number, bezelId is number) returns map
+{
+    const bodyH = FRONT_H - 0.4;
+    const rs = (bezelId - 0.2) / 2;              // face lip radius
+    const zg = bodyH - BZ_LIP;                   // underside of the lip (tabs hook here)
+    const k = rs - BZ_UNDER + zg;                // shell cone: r + z = k
+    return { "rs" : rs, "zg" : zg, "k" : k, "z1" : k - tagR, "ringZ" : k + 0.1 - (tagR - MIN_FEAT), "ringTop" : bodyH + 0.4 };
 }
 
 function polar(r is number, angles is array) returns array
@@ -151,25 +194,42 @@ function buildBase(context is Context, o is Vector, pid is Id, baseR is number, 
     cutNs(context, pid, "c1");
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
-        fCone(context, pid + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR - 0.1), "topCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR + DETENT_RAD * 0.7), "bottomRadius" : mm(DETENT_RAD), "topRadius" : mm(DETENT_RAD * 0.45) });
+        fCone(context, pid + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR - 0.1), "topCenter" : o + p3(det[i][0], det[i][1], BASE_FLOOR + DETENT_H), "bottomRadius" : mm(DETENT_RAD), "topRadius" : mm(DETENT_RAD - DETENT_H) });
     joinAll(context, pid, "a");
+    // round the bump crowns so they click instead of catching
+    var dt = [];
+    for (var d in det)
+        dt = append(dt, [d[0] + DETENT_RAD - DETENT_H, d[1], BASE_FLOOR + DETENT_H]);
+    filletAt(context, o, pid, "Det", dt, 0.5);
     // soft lip: less of a ledge to step on (Aaron 12/09); 1.5 + 0.7 fits the 2.5 mm lip
     const zt = BASE_FLOOR + LIP_H;
     filletAt(context, o, pid, "Out", [[baseR, 0, zt]], 1.5);
     filletAt(context, o, pid, "In", [[baseR - LIP_W, 0, zt]], 0.7);
+    // up mark (V14): a notch across the lip at +y (tag reference "up"). Rough-align it before tightening the screw;
+    // the tag's install mode then shows the live tilt for the final level (docs/tag-ui.md)
+    cuboid(context, o, pid + "c9" + "up", -0.6, baseR - LIP_W - 0.5, zt - 0.5, 0.6, baseR + 1, zt + 1);
+    cutNs(context, pid, "c9");
 }
 
 function buildBack(context is Context, o is Vector, pid is Id, tagR is number, magPts is array, magR is number, magT is number, fit is number)
 {
     cyl(context, o, pid + "main", 0, 0, tagR, 0, BACK_H);
-    cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, BACK_FLOOR, BACK_H + 1);
+    // inner wall face sits under the alignment lip (below), so the back wall is WALL + LIP_CLR + MIN_FEAT thick
+    cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL - LIP_CLR - MIN_FEAT, BACK_FLOOR, BACK_H + 1);
     cyl(context, o, pid + "c1" + "cell", 0, 0, (CELL_D + 0.6) / 2, -1, BACK_H + 1);
-    cyl(context, o, pid + "c1" + "door", 0, 0, (DOOR_D + fit) / 2, -1, DOOR_T);
+    // bayonet door: bore, 2 entry notches through the lip, 2 lug grooves (90 deg of travel + the lug width) behind it
+    cyl(context, o, pid + "c1" + "door", 0, 0, DOOR_R + DOOR_CLR, -1, DOOR_T + 0.1);
+    for (var a in LUG_LOCK)
+    {
+        sector(context, o, pid + "c1" + ("notch" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 1, a - 90 + LUG_W / 2 + 1, -1, DOOR_LIP + 0.01);
+        sector(context, o, pid + "c1" + ("gv" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 1, a + LUG_W / 2 + 1, DOOR_LIP, DOOR_LIP + LUG_T + DOOR_PLAY);
+    }
     for (var i = 0; i < size(magPts); i += 1)
         cyl(context, o, pid + "c1" + ("mag" ~ i), magPts[i][0], magPts[i][1], magR, -1, magT + 0.1);
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
-        cyl(context, o, pid + "c1" + ("det" ~ i), det[i][0], det[i][1], DETENT_RAD + 0.25, -1, DETENT_RAD);
+        fCone(context, pid + "c1" + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], -0.5), "topCenter" : o + p3(det[i][0], det[i][1], DETENT_H + 0.2),
+                    "bottomRadius" : mm(DETENT_RAD + 0.3 + 0.5), "topRadius" : mm(DETENT_RAD + 0.3 - DETENT_H - 0.2) });   // 45 deg walls print without support
     const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
@@ -177,6 +237,14 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
         cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 1.8);
     }
     cutNs(context, pid, "c1");
+    // door detent: a rounded ridge on the groove floor just before the locked position; the lug rides over it
+    // (the cell's spring contact pushes the door outward, so it clicks and stays shut)
+    for (var a in LUG_LOCK)
+    {
+        const ad = a - LUG_W / 2 - 4;
+        fCylinder(context, pid + ("dd" ~ a), { "bottomCenter" : o + p3((DOOR_R + 0.2) * cos(ad * degree), (DOOR_R + 0.2) * sin(ad * degree), DOOR_LIP),
+                    "topCenter" : o + p3(LUG_R * cos(ad * degree), LUG_R * sin(ad * degree), DOOR_LIP), "radius" : mm(0.35) });
+    }
     // screw posts: hold the PCB from below at each screw, so the board is clamped boss-to-post by the screw
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + ("spost" ~ i), scr[i][0], scr[i][1], BOSS_R, BACK_FLOOR - 0.1, BACK_H + PCB_TOP - PCB_T);
@@ -188,36 +256,44 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     const cl = polar(CLAMP_R, CLAMP_ANG);
     for (var i = 0; i < size(CLAMP_ANG); i += 1)
         cyl(context, o, pid + ("post" ~ i), cl[i][0], cl[i][1], 1.8, BACK_FLOOR - 0.1, BACK_H + PCB_TOP - PCB_T);
+    // alignment lip (Aaron 12/10): the inner MIN_FEAT of the back wall stands LIP_T proud of the rim, just inside the
+    // front-shell wall, so the halves self-centre and the screws only clamp. The 1.6 mm front wall is too thin to
+    // split into a lip and a groove, so the back wall is thickened inward instead (interior is empty out there).
+    const lo = tagR - WALL - LIP_CLR;
+    cyl(context, o, pid + "lipO", 0, 0, lo, BACK_H - 0.1, BACK_H + LIP_T);
+    cyl(context, o, pid + "lipI" + "c", 0, 0, lo - MIN_FEAT, BACK_H - 0.2, BACK_H + LIP_T + 1);
+    opBoolean(context, pid + "lipSub", { "tools" : qCreatedBy(pid + "lipI", EntityType.BODY), "targets" : qCreatedBy(pid + "lipO", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION });
     joinAll(context, pid, "p");
     filletAt(context, o, pid, "Back", [[tagR, 0, 0]], 1.0);
+    filletAt(context, o, pid, "Lip", [[lo, 0, BACK_H + LIP_T]], 0.4);   // lead-in
 }
 
 function buildFront(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
 {
     const bodyH = FRONT_H - 0.4;
     const ceil0 = bodyH - TOP;
-    cyl(context, o, pid + "main", 0, 0, tagR, 0, bodyH - STEP);
-    cyl(context, o, pid + "step", 0, 0, (bezelId - 0.2) / 2, bodyH - STEP - 0.01, bodyH);
+    const bg = bezelGeom(tagR, bezelId);
+    cyl(context, o, pid + "main", 0, 0, tagR, 0, bg.z1);
+    fCone(context, pid + "cone", { "bottomCenter" : o + p3(0, 0, bg.z1 - 0.01), "topCenter" : o + p3(0, 0, bg.zg),
+                "bottomRadius" : mm(tagR + 0.01), "topRadius" : mm(bg.rs - BZ_UNDER) });
+    cyl(context, o, pid + "step", 0, 0, bg.rs, bg.zg - 0.01, bodyH);
     joinAll(context, pid, "a");
-    cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, -1, ceil0);
+    // hollow: straight wall past the PCB, then 45 deg inward to the ceiling, parallel to the outer cone (~1.2 mm wall)
+    cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, -1, ZC);
+    fCone(context, pid + "c1" + "hollowC", { "bottomCenter" : o + p3(0, 0, ZC - 0.01), "topCenter" : o + p3(0, 0, ceil0),
+                "bottomRadius" : mm(tagR - WALL + 0.01), "topRadius" : mm(tagR - WALL - (ceil0 - ZC)) });
     cuboid(context, o, pid + "c1" + "win", -WIN / 2, -WIN / 2, -1, WIN / 2, WIN / 2, bodyH + 1);
     cuboid(context, o, pid + "c1" + "lens", -LENS / 2, -LENS / 2, ceil0 - 0.01, LENS / 2, LENS / 2, ceil0 + LENS_T + GLUE_T);
     const btn = polar(BTN_R, BTN_ANG);
     for (var k = 0; k < 4; k += 1)
         cyl(context, o, pid + "c1" + ("btn" ~ k), btn[k][0], btn[k][1], BTN_D / 2, -1, bodyH + 1);
-    // snap groove around the bezel step
     cutNs(context, pid, "c1");
-    // snap groove: annular cut 0.3 mm deep x 0.4 mm tall in the step wall
-    cyl(context, o, pid + "gr" + "o", 0, 0, (bezelId - 0.2) / 2 + 1, bodyH - STEP + 0.3, bodyH - STEP + 0.7);
-    cyl(context, o, pid + "gr" + "i", 0, 0, (bezelId - 0.2) / 2 - SNAP, bodyH - STEP + 0.29, bodyH - STEP + 0.71);
-    opBoolean(context, pid + "gr" + "sub", { "tools" : qCreatedBy(pid + "gr" + "i", EntityType.BODY),
-                "targets" : qCreatedBy(pid + "gr" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
-    cutNs(context, pid, "gr");
-    // 0.4 mm lead-in chamfer on the step's top outer edge so the bezel bead rides up onto it
-    const rs = (bezelId - 0.2) / 2;
-    cyl(context, o, pid + "ch" + "o", 0, 0, rs + 1, bodyH - 0.4, bodyH + 1);
-    fCone(context, pid + "ch" + "i", { "bottomCenter" : o + p3(0, 0, bodyH - 0.41), "topCenter" : o + p3(0, 0, bodyH + 0.01),
-                "bottomRadius" : mm(rs + 0.01), "topRadius" : mm(rs - 0.41) });
+    // 0.2 mm lead-in chamfer on the face lip so the bezel tabs ride over it
+    const rs = bg.rs;
+    cyl(context, o, pid + "ch" + "o", 0, 0, rs + 1, bodyH - 0.2, bodyH + 1);
+    fCone(context, pid + "ch" + "i", { "bottomCenter" : o + p3(0, 0, bodyH - 0.21), "topCenter" : o + p3(0, 0, bodyH + 0.01),
+                "bottomRadius" : mm(rs + 0.01), "topRadius" : mm(rs - 0.21) });
     opBoolean(context, pid + "ch" + "sub", { "tools" : qCreatedBy(pid + "ch" + "i", EntityType.BODY),
                 "targets" : qCreatedBy(pid + "ch" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
     cutNs(context, pid, "ch");
@@ -228,14 +304,16 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, PCB_TOP - 1, ceil0 + 1.4);   // 0.6 mm skin left under the face
     cutNs(context, pid, "c2");
-    // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass
+    // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass.
+    // The x legs stop at the lens pocket edge (|y| = LENS/2): under the pocket they had nothing above them and
+    // printed as a floating overhang (Aaron 12/10). Each still grips 1.65 mm of the glass edge near its corner.
     const ex = EPD_W / 2;
     const ey = EPD_L / 2;
     for (var sx in [-1, 1])
         for (var sy in [-1, 1])
         {
             const tg = (sx > 0 ? "p" : "m") ~ (sy > 0 ? "p" : "m");
-            cuboid(context, o, pid + ("ribA" ~ tg), sx * (ex + EPD_CLR), sy * (ey - 4), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
+            cuboid(context, o, pid + ("ribA" ~ tg), sx * (ex + EPD_CLR), sy * (LENS / 2), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
             cuboid(context, o, pid + ("ribB" ~ tg), sx * (ex - 4), sy * (ey + EPD_CLR), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
         }
     const cl = polar(CLAMP_R, CLAMP_ANG);
@@ -244,8 +322,8 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     const pn = polar(PIN_R, PIN_ANG);
     for (var i = 0; i < size(PIN_ANG); i += 1)
     {
-        cyl(context, o, pid + ("pin" ~ i), pn[i][0], pn[i][1], 0.75, PCB_TOP - PCB_T - 0.4, ceil0 + 0.3);
-        cyl(context, o, pid + ("pinCol" ~ i), pn[i][0], pn[i][1], 1.6, PCB_TOP, ceil0 + 0.3);
+        cyl(context, o, pid + ("pin" ~ i), pn[i][0], pn[i][1], PIN_RAD, PCB_TOP - PCB_T - 0.4, ceil0 + 0.3);
+        cyl(context, o, pid + ("pinCol" ~ i), pn[i][0], pn[i][1], 2.0, PCB_TOP, ceil0 + 0.3);
     }
     joinAll(context, pid, "r");
     // keep the lens pocket clear of the rib tops
@@ -261,16 +339,21 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var b in polar(BTN_R + BTN_D / 2, BTN_ANG))
         bh = append(bh, [b[0], b[1], bodyH]);
     filletAt(context, o, pid, "Btn", bh, 1.0);   // finger lead-in to the recessed cap
+    filletAt(context, o, pid, "LipIn", [[tagR - WALL, 0, 0]], 0.3);   // lead-in for the back-shell alignment lip
 }
 
 function buildDoor(context is Context, o is Vector, pid is Id)
 {
-    cyl(context, o, pid + "main", 0, 0, DOOR_D / 2, 0, DOOR_T);
-    cyl(context, o, pid + "ring", 0, 0, (CELL_D + 0.2) / 2, DOOR_T - 0.01, DOOR_T + 0.8);
+    // quarter-turn bayonet (Aaron 12/10): flat disc, outer face flush with the tag back, 2 lugs on its inner edge.
+    // Insert with the lugs at 0/180 deg, push in, turn 90 deg with a coin until it clicks past the detent.
+    // Prints inner face down (lugs on the plate), so nothing overhangs.
+    cyl(context, o, pid + "main", 0, 0, DOOR_R, 0, DOOR_T);
+    for (var a in LUG_LOCK)
+        sector(context, o, pid + ("lug" ~ a), DOOR_R - 0.1, LUG_R, a - LUG_W / 2, a + LUG_W / 2, DOOR_T - LUG_T, DOOR_T);
     joinAll(context, pid, "a");
-    cyl(context, o, pid + "c1" + "in", 0, 0, (CELL_D - 1.6) / 2, DOOR_T, DOOR_T + 1);
     cuboid(context, o, pid + "c1" + "slot", -6, -0.7, -1, 6, 0.7, 0.6);
     cutNs(context, pid, "c1");
+    filletAt(context, o, pid, "Edge", [[DOOR_R * cos(45 * degree), DOOR_R * sin(45 * degree), 0]], 0.4);   // soft outer edge
 }
 
 function buildLens(context is Context, o is Vector, pid is Id)
@@ -283,19 +366,33 @@ function buildLens(context is Context, o is Vector, pid is Id)
 
 function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
 {
-    cyl(context, o, pid + "main", 0, 0, tagR, 0, STEP + 0.4);
-    cyl(context, o, pid + "c1" + "in", 0, 0, bezelId / 2, -1, STEP + 1.4);
+    // V14 (Aaron 12/10): sits on the front shell's 45 deg cone; 4 snap tabs hook under the face lip. The 1.2 mm flat
+    // under the outer edge floats over the cone, leaving a shadow gap for a fingernail to pry it off.
+    // Prints bottom down: the underside is a 45 deg cone, so no supports.
+    const bg = bezelGeom(tagR, bezelId);
+    const z0 = bg.ringZ;
+    const h = bg.ringTop - z0;
+    const ku = bg.k + 0.1 - z0;                  // ring underside: r + z = ku (ring local)
+    cyl(context, o, pid + "main", 0, 0, tagR, 0, h);
+    cyl(context, o, pid + "c1" + "in", 0, 0, bezelId / 2, -1, h + 1);
+    fCone(context, pid + "c1" + "under", { "bottomCenter" : o + p3(0, 0, -1), "topCenter" : o + p3(0, 0, ku - bezelId / 2 + 0.5),
+                "bottomRadius" : mm(ku + 1), "topRadius" : mm(bezelId / 2 - 0.5) });
     cutNs(context, pid, "c1");
-    // snap bead: 0.3 mm inward ridge that clicks into the step groove
-    // underside is a 45 deg ramp (lead-in going on); top is square so it holds, and pries off with a nail
-    cyl(context, o, pid + "bead", 0, 0, bezelId / 2 + 0.01, 0.2, 0.65);
-    fCone(context, pid + "c2" + "ramp", { "bottomCenter" : o + p3(0, 0, 0.19), "topCenter" : o + p3(0, 0, 0.41),
-                "bottomRadius" : mm(bezelId / 2 + 0.01), "topRadius" : mm(bezelId / 2 - SNAP + 0.1) });
-    cyl(context, o, pid + "c2" + "beadIn", 0, 0, bezelId / 2 - SNAP + 0.1, 0.4, 0.8);
-    cutNs(context, pid, "c2");
+    // tabs: 0.5 mm deep teeth, square top (holds), 45 deg underside (lead-in, and prints)
+    const zt = bg.zg - 0.05 - z0;
+    const kt = ku - 0.05;
+    for (var a in BZ_TAB_ANG)
+        sector(context, o, pid + ("tab" ~ a), bg.rs - BZ_UNDER + 0.1, bezelId / 2 + 0.05, a - BZ_TAB_W / 2, a + BZ_TAB_W / 2, kt - bezelId / 2 - 0.1, zt);
+    fCone(context, pid + "c2" + "tabU", { "bottomCenter" : o + p3(0, 0, -1), "topCenter" : o + p3(0, 0, zt + 0.01),
+                "bottomRadius" : mm(kt + 1), "topRadius" : mm(kt - zt - 0.01) });
+    var tabs = qNothing();
+    for (var a in BZ_TAB_ANG)
+        tabs = qUnion([tabs, qCreatedBy(pid + ("tab" ~ a), EntityType.BODY)]);
+    opBoolean(context, pid + "c2" + "bool", { "tools" : qCreatedBy(pid + "c2" + "tabU", EntityType.BODY),
+                "targets" : tabs, "operationType" : BooleanOperationType.SUBTRACTION });
     joinAll(context, pid, "b");
     // rounded crown on the bezel's top outer edge
-    filletAt(context, o, pid, "Top", [[tagR, 0, STEP + 0.4]], 1.2);
+    filletAt(context, o, pid, "Top", [[tagR, 0, h]], 1.2);
 }
 
 function buildButton(context is Context, o is Vector, pid is Id)
@@ -364,16 +461,16 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
         joinAll(context, id + ("m2_" ~ i), "j");
     }
     // CR2450 resting on the battery door ring
-    cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T + 0.8, zb + DOOR_T + 5.8);
+    cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T, zb + DOOR_T + 5.0);
     // PCB (M2 clearance holes, clamped boss-to-post) + 4 snap domes
     cyl(context, o0, id + "pcb" + "main", 0, 0, tagR - WALL - 0.4, zf + PCB_TOP - PCB_T, zf + PCB_TOP);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], 1.25, zf, zf + PCB_TOP + 1);
     const pn = polar(PIN_R, PIN_ANG);
-    cyl(context, o0, id + "pcb" + "c1" + "pinHole", pn[0][0], pn[0][1], 0.85, zf, zf + PCB_TOP + 1);
+    cyl(context, o0, id + "pcb" + "c1" + "pinHole", pn[0][0], pn[0][1], PIN_HOLE, zf, zf + PCB_TOP + 1);
     const u = [cos(PIN_ANG[1] * degree), sin(PIN_ANG[1] * degree)];
     for (var t in [-0.5, 0, 0.5])
-        cyl(context, o0, id + "pcb" + "c1" + ("pinSlot" ~ (t + 1) * 2), pn[1][0] + t * u[0], pn[1][1] + t * u[1], 0.85, zf, zf + PCB_TOP + 1);
+        cyl(context, o0, id + "pcb" + "c1" + ("pinSlot" ~ (t + 1) * 2), pn[1][0] + t * u[0], pn[1][1] + t * u[1], PIN_HOLE, zf, zf + PCB_TOP + 1);
     cuboid(context, o0, id + "pcb" + "c1" + "slot", -6.5, FPC_Y - 0.7, zf, 6.5, FPC_Y + 0.7, zf + PCB_TOP + 1);
     cutNs(context, id + "pcb", "c1");
     // foam pad: PCB presses the panel up against the lens, so screw torque never loads the glass
@@ -459,7 +556,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         {
             const zf = BASE_FLOOR + BACK_H;
             off = { "base" : [0, 0, 0], "back" : [0, 0, BASE_FLOOR], "door" : [0, 0, BASE_FLOOR], "front" : [0, 0, zf],
-                    "bezel" : [0, 0, zf + bodyH - STEP], "lens" : [0, 0, zf + bodyH - TOP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
+                    "bezel" : [0, 0, zf + bezelGeom(tagR, bezelId).ringZ], "lens" : [0, 0, zf + bodyH - TOP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
             const btn = polar(BTN_R, BTN_ANG);
             for (var k = 0; k < 4; k += 1)
                 off["button" ~ k] = [btn[k][0], btn[k][1], zf + bodyH - TOP - 0.8];

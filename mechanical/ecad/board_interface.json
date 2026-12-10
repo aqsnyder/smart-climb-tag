@@ -2,7 +2,7 @@
  "source": {
   "onshape_document": "d04091a63351f1b3ff3ee3be",
   "element": "15bdec0e9a38072be9418483",
-  "version": "8da0325e68dabc0a496ce1a9",
+  "version": "9dfb54c6e178e38fd91a9160",
   "generated_by": "mechanical/ecad/export_interface.py",
   "units": "mm",
   "frame": "front view (display side), tag centre = 0,0; z = height above the wall in the Assembled layout"
@@ -42,17 +42,17 @@
    {
     "x": -19.092,
     "y": 19.092,
-    "r": 0.85,
+    "r": 1.1,
     "note": "round datum hole for the front-shell pin"
    }
   ],
   "locating_pin_slot": [
    {
     "bbox": [
-     18.137,
-     -20.046,
-     20.046,
-     -18.137
+     17.961,
+     -20.223,
+     20.223,
+     -17.961
     ],
     "note": "slot along the radius, second pin"
    }
@@ -91,7 +91,7 @@
    {
     "x": -27.529,
     "y": 7.376,
-    "r": 2.3
+    "r": 2.5
    },
    {
     "x": -21.213,
@@ -106,12 +106,12 @@
    {
     "x": 7.376,
     "y": -27.529,
-    "r": 2.3
+    "r": 2.5
    },
    {
     "x": 20.153,
     "y": 20.153,
-    "r": 2.3
+    "r": 2.5
    },
    {
     "x": 28.978,
@@ -123,29 +123,29 @@
    {
     "x": -27.529,
     "y": 7.376,
-    "r": 2.3
+    "r": 2.5
    },
    {
     "x": 7.376,
     "y": -27.529,
-    "r": 2.3
+    "r": 2.5
    },
    {
     "x": 20.153,
     "y": 20.153,
-    "r": 2.3
+    "r": 2.5
    }
   ],
   "pins": [
    {
     "x": -19.092,
     "y": 19.092,
-    "r": 0.75
+    "r": 1.0
    },
    {
     "x": 19.092,
     "y": -19.092,
-    "r": 0.75
+    "r": 1.0
    }
   ],
   "rule": "bare board (no copper, no parts) under each pad, boss and post, radius + 0.5 mm"
@@ -292,6 +292,16 @@
     ],
     "max_height": 0.45,
     "note": "only the dome itself inside the cap radius"
+   },
+   {
+    "region": "board edge under the front shell's 45 deg inner wall",
+    "annulus": {
+     "x": 0.0,
+     "y": 0.0,
+     "r_inner": 31.85
+    },
+    "max_height": "33.45 - r (mm, r = distance from the tag centre)",
+    "at_board_edge": 0.45
    }
   ],
   "bottom": [
@@ -307,6 +317,15 @@
      "r": 12.75
     },
     "max_depth": 1.0
+   },
+   {
+    "region": "shell alignment lip (back shell, under the board edge)",
+    "annulus": {
+     "x": 0.0,
+     "y": 0.0,
+     "r_inner": 32.05
+    },
+    "max_depth": 0.7
    },
    {
     "region": "M2 screw shanks",

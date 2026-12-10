@@ -109,8 +109,8 @@ for lp in top:
     if rc and abs(rc[0][0]) < 1e-3 and abs(rc[0][1]) < 1e-3 and rc[0][2] > 20:
         outline_r = rc[0][2]
 holes = [c for c in round_circles(top) if c[2] < 5]
-pin_hole = [c for c in holes if c[2] < 1.0]
-screw_holes = [c for c in holes if c[2] >= 1.0]
+pin_hole = [c for c in holes if c[2] < 1.2]  # pin hole r1.1, screw holes r1.25
+screw_holes = [c for c in holes if c[2] >= 1.2]
 
 
 def loop_bbox(lp):
@@ -122,16 +122,30 @@ def loop_bbox(lp):
 
 other = [loop_bbox(lp) for lp in top if not round_circles([lp])]
 slots = [b for b in other if (b[2] - b[0]) < 30]  # pin slot (small) and FPC slot (wide)
-pin_slot = [b for b in slots if (b[2] - b[0]) < 3]
-fpc_slot = [b for b in slots if (b[2] - b[0]) >= 3]
+pin_slot = [b for b in slots if (b[2] - b[0]) < 5]
+fpc_slot = [b for b in slots if (b[2] - b[0]) >= 5]
 
 # ---- shells: clamp pads (front, at PCB top), posts (back, at PCB bottom), pins (front)
 front = details(pid("Tag front shell")[0])
 back = details(pid("Tag back shell")[0])
 _top = round_circles([lp for f in planar_faces(front, -1, pcb_top) for lp in f])
 pads = sorted(c for c in _top if abs(c[2] - 1.8) < 0.05)
-bosses = sorted(c for c in _top if c[2] > 2.0)
+bosses = sorted(c for c in _top if c[2] > 2.2)  # pin collars are r2.0
 posts = sorted(c for c in round_circles([lp for f in planar_faces(back, 1, pcb_bot) for lp in f]) if c[2] > 1.5)
+# shell alignment lip (V13+): annular +z face on the back shell, below the board, centred on the tag
+lip = None
+for f in back["faces"]:
+    sf = f.get("surface", {})
+    if sf.get("type") != "PLANE" or sf["normal"]["z"] < 0.999:
+        continue
+    z = sf["origin"]["z"] * 1000
+    if not (pcb_bot - 3 < z < pcb_bot - 0.01):
+        continue
+    edges = {e["id"]: e for e in back["edges"]}
+    rs = round_circles([[edges[c["edgeId"]] for c in lp["coedges"]] for lp in f["loops"]])
+    rs = [r for x, y, r in rs if abs(x) < 1e-3 and abs(y) < 1e-3]
+    if len(rs) == 2 and max(rs) - min(rs) < 2:
+        lip = {"r_inner": min(rs), "z_top": round(z, 3)}
 pin_tips = sorted(round_circles([lp for f in planar_faces(front, -1, pcb_bot - 0.4) for lp in f]))
 
 # ---- hardware around the board
@@ -149,6 +163,13 @@ cell = bboxes("HW CR2450")[0]
 lens = bboxes("Lens")[0]
 m2 = bboxes("HW M2x10")
 ceiling = epd["highZ"]  # the panel sits against the lens, at the shell ceiling
+# front shell inner wall turns 45 deg inward above the PCB (V14+): cone whose top circle is on the ceiling
+chamfer = None
+for f in front["faces"]:
+    sf = f.get("surface", {})
+    if sf.get("type") == "CONE" and abs(sf["origin"]["z"] * 1000 - ceiling) < 0.01:
+        chamfer = (round(sf["radius"] * 1000, 3), round(sf["origin"]["z"] * 1000, 3))   # (r at the ceiling, ceiling z)
+
 _bz = sorted({round(f["surface"]["origin"]["z"] * 1000, 3) for f in back["faces"]
               if f.get("surface", {}).get("type") == "PLANE" and abs(f["surface"]["normal"]["z"]) > 0.99})
 _rim = max(z for z in _bz if z < pcb_bot - 1)        # back shell top rim
@@ -188,10 +209,15 @@ data = {
                 {"region": "foam pad", "bbox": rect(foam), "max_height": 0.0},
                 {"region": "e-paper panel outside the foam", "bbox": rect(epd), "max_height": round(epd["lowZ"] - pcb_top, 3)},
                 {"region": "button caps (plunger + flange)", "circles": [{"x": ctr(c)[0], "y": ctr(c)[1], "r": round((c["highX"] - c["lowX"]) / 2, 3)} for c in caps],
-                 "max_height": round(min(c["lowZ"] for c in caps) - pcb_top, 3), "note": "only the dome itself inside the cap radius"}],
+                 "max_height": round(min(c["lowZ"] for c in caps) - pcb_top, 3), "note": "only the dome itself inside the cap radius"},
+                *([{"region": "board edge under the front shell's 45 deg inner wall", "annulus": {"x": 0.0, "y": 0.0, "r_inner": chamfer[0]},
+                    "max_height": f"{round(chamfer[1] + chamfer[0] - pcb_top, 3)} - r (mm, r = distance from the tag centre)",
+                    "at_board_edge": round(chamfer[1] + chamfer[0] - pcb_top - outline_r, 3)}] if chamfer else [])],
         "bottom": [{"region": "general", "max_depth": round(pcb_bot - back_floor, 3)},
                    {"region": "over the coin cell", "circle": {"x": ctr(cell)[0], "y": ctr(cell)[1], "r": round((cell["highX"] - cell["lowX"]) / 2 + 0.5, 3)},
                     "max_depth": round(pcb_bot - cell["highZ"], 3)},
+                   *([{"region": "shell alignment lip (back shell, under the board edge)", "annulus": {"x": 0.0, "y": 0.0, "r_inner": lip["r_inner"]},
+                       "max_depth": round(pcb_bot - lip["z_top"], 3)}] if lip else []),
                    {"region": "M2 screw shanks", "circles": [{"x": ctr(b)[0], "y": ctr(b)[1], "r": 1.5} for b in m2], "max_depth": 0.0}],
     },
 }

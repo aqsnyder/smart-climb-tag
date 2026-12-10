@@ -31,6 +31,25 @@ The tag snaps on magnetically at any of four 90° positions (D‑13). An acceler
 {: .guess }
 The 1 s settle time and the overhang threshold (keep the last rotation if the in‑plane gravity is under ~0.3 g) are first guesses to tune on the prototype.
 
+### Install mode: level the base (firmware note)
+
+The screen can only turn in 90° steps, so it is only square if the **base** is square. The detents fix the tag to the base, so a base screwed on 8° crooked gives a tag that sits 8° crooked at every rotation, and no screen rotation can fix that (Aaron, 12/10). Finer detents don't fix it either: with 24 positions a tag can still be 7.5° off. So the base gets levelled once, at install, using the tag's own accelerometer:
+
+1. Drive the base screw until it is snug but the base still turns by hand (one centred screw, so it always can). Point the notch on the base lip roughly up.
+2. Snap a tag on and enter install mode: **hold ▲ + ▼ for 3 s**, or tap **Level base** in the setter app.
+3. The tag shows the live tilt: a large signed angle (`+3.5°`), a bubble‑level bar, and an arrow saying which way to turn the base. It reads **LEVEL ✓** inside ±1°.
+4. Turn the base until it reads LEVEL, tighten the screw, and check it still reads LEVEL. Press ✓ (or wait 60 s) to leave.
+
+Firmware:
+
+- Angle = `atan2` of the in‑plane gravity components, taken modulo 90° to the nearest detent step, so any of the 4 tag rotations works. Low‑pass the samples (about 0.5 s) and refresh with partial updates about twice a second; install mode is short, so the power cost doesn't matter.
+- Ignore the reading and say "too flat to level" when the in‑plane gravity is under ~0.3 g (roofs), the same threshold as the orientation logic above.
+- Each tag stores a mounting offset (the accelerometer is never perfectly square on the PCB, or the PCB in the shell): measured once at assembly by placing the tag face up on a jig edge or a known‑level base, and saved in NVS.
+- Outside install mode, report the tilt in the advert or a GATT read, so the setter app can flag a base that has slipped ("Base 6° off, re‑level").
+
+{: .guess }
+The ±1° band, the 3 s ▲ + ▼ hold and the mounting‑offset calibration step are first guesses. A one‑screw base may creep when the screw is torqued; if it does, a second short screw or a dab of double‑sided tape under the base holds it (see [Mechanical](mechanical.html)).
+
 ## Button map
 
 Roles below are by position after orientation (see above).
@@ -42,6 +61,7 @@ Roles below are by position after orientation (see above).
 | Hold ✓ 2 s | Show pairing QR (60 s) | – | Show pairing QR |
 | Hold ✓ 5 s (Could) | Log ascent ("I sent it") | – | – |
 | Hold ✓ + ▲ 10 s | Factory reset request (needs power cycle to confirm) | | |
+| Hold ▲ + ▼ 3 s | [Install mode](#install-mode-level-the-base-firmware-note): live tilt to level the base | – | Install mode |
 | No input 5 s | – | Cancel, back to Live | – |
 
 ## Abuse handling

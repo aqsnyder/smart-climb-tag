@@ -84,7 +84,7 @@ Notes:
 
 | Option | Setter effort | Cost | Verdict |
 |---|---|---|---|
-| **A. Primary CR2450, twist door** | Swap a cell every ~2–4 years per tag, 30 s each | Lowest | **Recommended**: "easy to charge" becomes "never charge" |
+| **A. Primary CR2450, quarter‑turn door** | Swap a cell every ~2–4 years per tag, 30 s each | Lowest | **Recommended**: "easy to charge" becomes "never charge" |
 | B. LiPo + pogo pins, 10‑slot charging dock | Dock tags during reset, about once a year | + ~$2/tag, + dock | Good if the gym dislikes buying coin cells |
 | C. Qi wireless | Same as B | + ~$3–4/tag, thicker | Not worth it for this duty cycle |
 | D. USB‑C port | Cable per tag | + ~$0.5, seal problem | Ports collect chalk; avoid |

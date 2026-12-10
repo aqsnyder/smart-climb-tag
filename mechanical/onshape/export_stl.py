@@ -19,7 +19,7 @@ def xf(ref, flip):
     g=lambda v:(v[0]-cx,(-(v[1]-cy)) if flip else v[1]-cy,-v[2] if flip else v[2])
     z0=min(g(v)[2] for v in P)
     return lambda v:(g(v)[0],g(v)[1],g(v)[2]-z0)
-T={f:xf(f, f in ('tag_front_shell','button_cap_tpu')) for f in mesh}
+T={f:xf(f, f in ('tag_front_shell','button_cap_tpu','battery_door')) for f in mesh}  # door prints lug face down
 T['button_mark_tpu']=T['button_cap_tpu']
 for f,ts in mesh.items():
     with open(OUT+f+'.stl','wb') as o:

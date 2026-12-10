@@ -26,7 +26,7 @@ nav_order: 5
 | Magnet | 4 × Ø10 × 3 mm N52 discs (K&J D62‑N52) on a 20.5 mm pitch radius at N/E/S/W, in pockets open to the back. 1.8 mm wall to the battery‑door recess | Stock parts; a ring magnet is a rarer part and chips easily. At r = 19 mm (Onshape V4) the wall to the door recess was only 0.3 mm, so V5 moved them out |
 | Base discs | 4 × Ø10 × 3 mm discs flush in the base floor under the tag magnets. **Steel** (Aaron, 12/09), with magnets as the fallback if the pull test is weak | Steel keeps magnets off the wall, where they would collect screws and chalk; magnet‑to‑magnet pulls harder and helps square the tag |
 | Side load | Base is a shallow **cup with a 2 mm lip**; the tag nests inside it | Kicks and brushes push against the lip instead of shearing the magnet. A magnet holds far less in shear (friction only) than in pull |
-| Rotation | 4 soft detents (bumps on the base, dimples on the tag) so the tag settles at a 90° step; a TPU friction ring stops it spinning | The screen rotates in 90° steps, so the tag only has to land roughly square |
+| Rotation | 4 soft detents (bumps on the base, dimples on the tag) so the tag settles at a 90° step; a TPU friction ring stops it spinning. V13: each bump is a Ø4 × 0.8 mm rounded frustum (was a Ø2.4 spike), each dimple a 45° cone with 0.3 mm clearance | The screen rotates in 90° steps, so the tag only has to land roughly square |
 | Orientation | **Accelerometer** on the tag reads gravity and rotates the screen and button roles (see [On‑tag UI](tag-ui.html#orientation)) | No "UP" arrow, no twisting, any of 4 positions works |
 | Removal | Grip the tag's side wall (10 mm proud of the lip) and pull straight off; twist against the detents if the pull is stiff. No thumb notch (Aaron, 12/09) | Needs a deliberate pull, not a sideways knock |
 | Theft deterrent | Optional M2.5 security‑Torx grub screw through the lip into the tag rim | For gyms that see tags walk off (P‑8). The accelerometer can also log "removed" events |
@@ -44,7 +44,7 @@ Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q�
 | PC lens on a 0.13 mm adhesive frame, 1.2 mm below the shell face so a brush or shoe does not scrape it | 0.8 + 0.15 |
 | E‑paper panel, located by 4 ribs in the front shell | 1.0 |
 | PORON foam pad, 1.0 mm compressed to 0.6 | 0.6 |
-| PCB (FPC slot, connector on the back). Clamped, never threaded into: 3 pads in the front shell and 3 posts in the back shell, plus a boss‑to‑post sandwich at each of the 3 M2 shell screws (45/165/285°, r 28.5 mm), which pass through Ø2.5 mm clearance holes with 3.25 mm of board outside them (V12). Located by a round pin and a slotted pin | 1.0 |
+| PCB (FPC slot, connector on the back). Clamped, never threaded into: 3 pads in the front shell and 3 posts in the back shell, plus a boss‑to‑post sandwich at each of the 3 M2 shell screws (45/165/285°, r 28.5 mm), which pass through Ø2.5 mm clearance holes with 3.25 mm of board outside them (V12). Located by a round Ø2 mm pin and a slotted pin in Ø2.2 mm board holes (V13; were Ø1.5 pins) | 1.0 |
 | CR2450 on the battery door, negative face up, 1.0 mm below the PCB; spring contacts on the PCB bottom (centre spring on the negative face, side finger on the can) | 5.0 |
 | Back shell floor with magnets | 4.0 |
 | **Tag total** (back shell 6.5 + front shell 6.1 + bezel 0.4) | **13.0** |
@@ -52,6 +52,8 @@ Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q�
 | **Proud of wall** | **17.0** (P‑5 target ≤ 20) |
 
 The battery door faces the base, so nobody on the mat can open it. Pulling the tag off the wall is the only way in.
+
+**Battery door (V14, Aaron 12/10):** a quarter‑turn bayonet, since a printed press fit wears out after a few swaps. The door is a flat Ø26 × 2 mm disc, flush with the tag back, with two lugs (30° wide, 1 mm radial, 0.75 mm tall) on its inner edge. Drop it in with the lugs in the two notches, push, and turn 90° with a coin in the slot. The lugs run in a groove behind a 1.2 mm lip of the back shell and stop against the end of the groove; just before the stop they ride over a small rounded ridge (0.35 mm), which clicks and keeps the door shut. The coin cell's spring contact pushes the door outward, which loads the lug against the lip and the ridge. No O‑ring: the tag lives indoors (Aaron). It's a set of lugs, not a helical thread, so it prints cleanly at this size: the door prints inner face down (lugs on the plate), and the groove in the back shell is a 1 mm bridge. *Guess:* lug size and ridge height need a test print and 50 or so open/close cycles.
 
 ## Buttons and sealing
 
@@ -73,7 +75,9 @@ v1: one smart tag per problem, placed by the start, plus optional **passive star
 
 Gyms with colour circuits want the tag to match the holds. Colour e‑paper (red/yellow, or the 6‑colour panels) is slower to refresh and costs more. A snap‑in coloured bezel ring is a cheaper fix: setters keep a bin of rings in the 8–10 hold colours and swap them at reset.
 
-**How it stays on (D‑16):** the ring has a 0.2–0.3 mm bead on its inside edge that clicks into a groove around the front‑shell step. Pushing it on takes a firm press, and it pries off with a fingernail or a guitar pick. The ring sits inside the base lip when the tag is mounted, so nothing can catch its edge. Print it in PETG, which flexes enough for the snap; PLA may crack. If a ring still comes loose on the prototype, add a drop of removable glue. The bead has a 45° ramp underneath and the step edge has a 0.4 mm chamfer, so it presses on without a tool; the square top of the bead holds it. *Guess:* the bead size needs a test print. The app also writes the colour name on screen, for colour‑blind climbers.
+**How it stays on (D‑16, reworked in V14 after Aaron's v2 print):** the front shell's outer edge is a 45° cone running from the side wall up to a thin lip at the face, and the ring sits on that cone. Four snap tabs (20° wide, at 45/135/225/315°) on the ring's inside edge hook 0.4 mm under the face lip. Tabs instead of a continuous bead let the ring flex between them, so it presses on with less force and is less fussy about the exact diameter. The tabs have a 45° ramp underneath and the lip a 0.2 mm chamfer, so it presses on without a tool; their square tops hold it. The ring's outer bottom edge floats 0–1.3 mm over the cone, which leaves a shadow line where a fingernail or a guitar pick pries it off, so colours swap without opening the tag. The ring sits inside the base lip when the tag is mounted, so nothing can catch its edge. Print it in PETG, which flexes enough for the snap; PLA may crack.
+
+Why the cone: the old flat step under the ring was a 2.7 mm ledge hanging 1 mm above the plate when the front shell prints face down, so it needed supports. A 45° cone prints without them, the ring prints bottom down on its own 45° underside, and the coloured band is now 2.6 mm tall, so the route colour reads better from the side. The front shell's inner wall turns inward at 45° too, above the PCB, to keep the wall about 1.2 mm thick (even walls for moulding); the board's top side loses some height at its edge (`board_interface.json`). *Guess:* tab size needs a test print. The app also writes the colour name on screen, for colour‑blind climbers.
 
 ## Robustness checks for the prototype
 
@@ -89,9 +93,12 @@ First printable parts (CadQuery, STL + STEP) are in [`mechanical/`](https://gith
 
 ## Design rules for the CAD
 
+- **Base goes on level (V14).** The tag's 90° detents and screen steps only look square if the base is. The base turns on its single screw until it is tight, so it is levelled at install with the tag's live tilt reading ([install mode](tag-ui.html#install-mode-level-the-base-firmware-note)). A notch across the base lip marks "up" for a rough start.
 - **Soft edges.** Outer edges a climber could step or land on are rounded (base lip R1.5, bezel crown R1.2), and so are the screen window corners (R2). Aaron, 12/09.
 - **Design for injection moulding from now on.** Prototypes are printed, but every new feature should be mouldable without a redesign: 1–2° draft on walls parallel to the pull direction (more on textured faces), even wall thickness of about 1.5–2 mm with ribs instead of thick sections, no undercuts except the bezel snap bead and its groove (a bump‑off or a side action in the tool), radiused inside corners (≥ 0.5 × wall), and bosses tied to walls with gussets. The current Onshape parts have no draft yet. *Guess:* adding draft will move the shell walls by about 0.1–0.2 mm, so keep 0.3 mm clearance around the e‑paper and PCB.
 - **Walls for printing.** Keep at least 1.2 mm (3 perimeters at 0.4 mm) between any two cut features. V4 had 0.3 mm between the magnet pockets and the battery‑door recess; V5 fixed it.
+- **Minimum printed feature 1.2 mm, and no floating overhangs (V13, after Aaron's first test print, 12/10).** Every rib, pin, post wall and bump is at least 1.2 mm across (`MIN_FEAT` in the .fs). Nothing may hang in the air in the print orientation: the e‑paper corner ribs used to run under the lens pocket and printed as a floating overhang, so their x‑legs now stop at the pocket edge (each still grips 1.65 mm of glass near its corner). Overhangs that remain are 45° or steeper (detent dimples, the bezel cone, the bezel tabs). From V14 no printed part needs supports.
+- **Shells locate on a lip, not on the screws (V13).** The inner 1.2 mm of the back‑shell wall stands 0.8 mm proud of the rim and fits inside the front‑shell wall with 0.15 mm radial clearance (0.4 mm lead‑in on the lip, 0.3 mm on the wall). The screws only clamp. The 1.6 mm front wall is too thin to split into a lip and a groove, so the back wall is thickened inward to 2.95 mm instead; the board's bottom side has 0.7 mm of room over that ring (`board_interface.json`). *Guess:* for moulding, core that thick ring out from the inside with ribs.
 
 ## CAD next steps
 

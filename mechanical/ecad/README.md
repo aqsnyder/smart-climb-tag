@@ -9,7 +9,7 @@ The board's shape and everything around it come from the Onshape model. This fol
 | `board_interface.png` | Picture of the same data |
 | `export_interface.py` | Makes the three files above from an Onshape version |
 
-Current source: Onshape **V11** `ccd8ee39dcae8782b104f5bb`.
+Current source: Onshape **V14** `9dfb54c6e178e38fd91a9160` (see `board_interface.json`). V14 added a top‑side height limit at the board edge, under the front shell's 45° inner wall (0.45 mm at the edge).
 
 ## Who owns what
 

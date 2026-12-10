@@ -24,6 +24,7 @@ Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDi
 - [ ] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf52840dk/nrf52840` succeeds in CI.
 - [ ] E‑paper driver + renderer for screens 1–6. **Done when** all six screens render and partial refresh is < 0.6 s.
 - [ ] Pairing QR screen (QR encoder, e.g. a small C QR library) with one‑time nonce.
+- [ ] Accelerometer orientation (90° screen steps) and [install mode](tag-ui.html#install-mode-level-the-base-firmware-note) with a live tilt reading for levelling the base. **Done when** the tag shows the base angle to within ±1° of a digital level at all 4 rotations.
 - [ ] Button state machine per [BLE protocol](ble-protocol.html#tag-state-machine), with cooldown. **Done when** unit tests (ztest, native_sim) cover the state machine.
 - [ ] Advertising payload per spec. **Done when** nRF Connect mobile decodes the fields as expected.
 - [ ] GATT service with HMAC‑signed writes. **Done when** a Python `bleak` test script can claim, assign, read votes, retire, and a bad signature is rejected.
