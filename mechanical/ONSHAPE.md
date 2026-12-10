@@ -1,6 +1,14 @@
 # Onshape model
 
-**V7 `e375961b6b74a756b1d5f1a2` (12/09, latest):** low‑profile buttons: flat cap top 0.3 mm below the shell face, R1 lead‑in on the holes (Aaron). Lens 33.8 mm square with R1.5 corners in a 34 mm R1.6 pocket, 1.65 mm glue land around the 30.5 mm window, 0.15 mm gap for a 3M 468MP adhesive frame.
+**V11 `ccd8ee39dcae8782b104f5bb` (12/09, latest):** 3 shell screws (45/165/285°, r 28.5) instead of 4, bosses r 2.3, full PCB holes (1.9 mm web to the edge); PCB clamped by 3 front pads + 3 back posts (r 30 at 105/225/345°) and located by a pin in a round hole (135°) and one in a slot (315°); cap flange r 5.0; detents moved in to r 22.5; wall screw modelled with threads, point and Phillips recess.
+
+**V10 `454ca7e744bd23c7a07ef06c` (12/09):** e‑paper mounting: 4 L locating ribs under the front‑shell ceiling (0.15 mm clearance), PORON foam pad (0.6 mm compressed) on the PCB, 13 × 1.4 mm FPC slot in the PCB, FPC tail and a 24p connector envelope on the PCB back.
+
+**V9 `fb19f1b4ffabebbecff54794` (12/09):** no thumb notch in the base lip (Aaron).
+
+**V8 `6907bb7d961537796c0fa1d6` (12/09):** base discs are steel (Aaron); magnets only if the pull test is weak.
+
+**V7 `e375961b6b74a756b1d5f1a2` (12/09):** low‑profile buttons: flat cap top 0.3 mm below the shell face, R1 lead‑in on the holes (Aaron). Lens 33.8 mm square with R1.5 corners in a 34 mm R1.6 pocket, 1.65 mm glue land around the 30.5 mm window, 0.15 mm gap for a 3M 468MP adhesive frame.
 
 **V6 `7923da80a36a62a73b961f1f` (12/09):** rounded edges (Aaron): base lip R1.5 outside / R0.7 inside, bezel crown R1.2, screen window corners R2 with an R0.8 top edge, button holes R0.5, tag back edge R1. Fillets use `filletAt()` in the .fs, which picks edges by a point on them.
 
@@ -22,6 +30,10 @@ Goal: rebuild the printable parts from `tag_parts.py` as a **parametric Part Stu
   3. Order: base → back shell → battery door → front shell → bezel ring → button cap → start chips. One Part Studio per part keeps the trees short.
   4. If feature-by-feature gets too costly, fall back to importing `step/*.step` with `POST /api/v10/blobelements/d/{did}/w/{wid}` (translate on), then build variables later.
 - Done when: every part in Onshape matches the STL bounding boxes printed by `tag_parts.py`, and changing `#TAG_D` updates the shells.
+
+## After every version
+
+Re‑export the STLs (below), the ECAD interface (`python3 mechanical/ecad/export_interface.py <vid>`, see [`ecad/README.md`](ecad/README.md)) and the renders (`renders/fetch_cad.py` + `renders/render_cad.py`), all in one commit.
 
 ## Exporting STLs
 

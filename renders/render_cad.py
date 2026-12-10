@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 CAD, OUT, TEX = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-VIEWS = sys.argv[4:] or ["hero", "wide", "profile", "base", "studio_front", "studio_back", "lineup", "front", "exploded", "buttons"]
+VIEWS = sys.argv[4:] or ["hero", "wide", "profile", "base", "studio_front", "studio_back", "lineup", "front", "exploded", "buttons", "screen"]
 sys.argv = [sys.argv[0], str(OUT), str(TEX)]
 sys.path.insert(0, str(Path(__file__).parent))
 import bpy  # noqa: E402
@@ -27,12 +27,15 @@ GROUPS = [  # (name prefix, material key, explode factor)
     ("HW Wood screw", "zinc", 0.0),
     ("HW Steel disc", "steel", 0.07),
     ("HW Magnet 10x3", "nickel", 0.17),
-    ("HW M2x10", "zinc", 0.17),
+    ("HW M2x10", "blackox", 0.17),  # black-oxide, so they don't read as magnets from the back
     ("Tag back shell", "shell", 0.30),
     ("Battery door", "shell", 0.30),
     ("HW CR2450", "coin", 0.48),
     ("HW PCB", "pcb", 0.70),
     ("HW Metal snap dome", "dome", 0.80),
+    ("HW Foam pad", "dark", 0.83),
+    ("HW FPC connector", "chip", 0.70),
+    ("HW E-paper FPC", "fpc", 0.95),
     ("HW E-paper", "panel", 0.95),
     ("Lens", "glass", 1.07),
     ("Button cap", "rubber", 1.18),
@@ -51,6 +54,7 @@ def group(name):
 
 def mats():
     M = rt.mats()
+    M["blackox"] = rt.mat("blackox", rt.srgb("#2a2c30"), rough=0.45, metal=1.0)
     M["dot"] = rt.mat("dot", rt.srgb("#e9e6df"), rough=0.6)
     M["dome"] = rt.mat("dome", rt.srgb("#e3e5e8"), rough=0.15, metal=1.0)
     M["bezel"] = rt.mat("bezel", rt.srgb(rt.BEZEL["orange"]), rough=0.35, coat=0.2)
@@ -215,6 +219,8 @@ def annotate(path, cam, pts):
             ex = tx + tw + 12 if side == "L" else tx - 12
             d.line([(ex, ty), (px, py)], fill=(230, 230, 230), width=2)
             d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=(255, 255, 255))
+            bb = d.textbbox((tx, ty), text, font=f, anchor="lm")
+            d.rounded_rectangle([bb[0] - 6, bb[1] - 4, bb[2] + 6, bb[3] + 4], radius=6, fill=(28, 30, 35))
             d.text((tx, ty), text, font=f, fill=(242, 242, 242), anchor="lm")
     im.save(path, quality=92)
 
@@ -238,20 +244,21 @@ def v_exploded(version):
     rt.render("exploded-v3")
     c45 = math.cos(math.radians(45))
     pts = [
-        ("Detent bump (4): tag clicks in at 90° steps", at(24 * c45, -24 * c45, 4.8, "Base", E, L), "L"),
+        ("Detent bump (4): tag clicks in at 90° steps", at(22.5 * c45, -22.5 * c45, 4.8, "Base", E, L), "L"),
         ("Wood screw, countersunk", at(0, -4.4, 3.3, "HW Wood screw", E, L), "L"),
         ("Steel disc (4) in the base", at(20.5, 0, 3.9, "HW Steel disc", E, L), "R"),
         ("Disc magnet (4), Ø10×3 N52", at(20.5, 0, 7.0, "HW Magnet 10x3", E, L), "R"),
-        ("M2 screw (4) from the back", at(-21.35, -21.35, 6.0, "HW M2x10", E, L), "L"),
+        ("M2 screw (3), black oxide, from the back", at(-27.53, 7.38, 6.0, "HW M2x10", E, L), "L"),
         ("Back shell", at(35, 0, 9.0, "Tag back shell", E, L), "R"),
         ("CR2450 coin cell", at(-12.25, 0, 9.0, "HW CR2450", E, L), "L"),
         ("PCB (envelope)", at(-31, -8, 12.5, "HW PCB", E, L), "L"),
         ("Metal snap dome, 5 mm (4)", at(25.5, 0, 13.0, "HW Metal snap dome", E, L), "R"),
-        ("E-paper module", at(-15.9, 4, 14.6, "HW E-paper", E, L), "L"),
+        ("E-paper module (FPC folds down to the PCB)", at(-15.9, 4, 14.6, "HW E-paper", E, L), "L"),
+        ("Foam pad: holds the panel against the lens", at(-13, -6, 13.6, "HW Foam pad", E, L), "L"),
         ("Clear lens", at(-16.4, -8, 15.4, "Lens", E, L), "L"),
         ("TPU button cap + plunger nub", at(25.5 + 3.8, 0, 14.9, "Button cap", E, L), "R"),
         ("Contrast dot (second filament)", at(0, -25.5, 16.3, "Button mark", E, L), "R"),
-        ("Front shell: bezel step + snap groove", at(-32.3, 4, 16.0, "Tag front shell", E, L), "L"),
+        ("Front shell: bezel step, snap groove, panel ribs", at(-32.3, 4, 16.0, "Tag front shell", E, L), "L"),
         ("Snap-on colour bezel (PETG)", at(31, -17, 17.0, "Bezel ring", E, L), "R"),
     ]
     annotate(OUT / "exploded-v3.jpg", cam, pts)
@@ -298,6 +305,41 @@ def v_buttons(version):
     caption(OUT / "button-stack-v3.jpg", f"Section through one button, from Onshape version {version[:8]}")
 
 
+def v_screen(version):
+    """Section at x = 0 through the screen stack, slightly exploded: lens, panel, foam, PCB, FPC and connector."""
+    rt.reset(); M = mats(); rt.studio_scene()
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = rt.RES[0], int(rt.RES[0] * 0.62)
+    E, L = 0.012, 0.0
+    objs = load(M, E, L)
+    keep = ("HW PCB", "Tag front shell", "HW Foam pad", "HW FPC connector", "HW E-paper", "Lens", "screen")
+    for n, o in objs.items():
+        if not n.startswith(keep):
+            bpy.data.objects.remove(o, do_unlink=True)
+            continue
+        c = rt.box(0.1, 0.2, -0.1, 0.4, x=0.05)
+        m = o.modifiers.new("sec", "BOOLEAN")
+        m.operation = "DIFFERENCE"
+        m.solver = "EXACT"
+        m.object = c
+        rt.bake(o)
+        bpy.data.objects.remove(c, do_unlink=True)
+    zc = 0.025
+    cam = rt.camera((0.085, -0.020, zc + 0.014), (0.0, -0.013, zc + 0.001), lens=55, fstop=22.0)
+    rt.render("screen-stack-v3")
+    pts = [
+        ("Front shell", at(0, -27, 16.6, "Tag front shell", E, L), "L"),
+        ("Lens on a 0.13 mm adhesive frame", at(0, -10, 15.4, "Lens", E, L), "R"),
+        ("E-paper panel, pressed up to the lens", at(0, -7, 14.6, "HW E-paper", E, L), "R"),
+        ("Foam pad, 0.6 mm compressed", at(0, -4, 13.6, "HW Foam pad", E, L), "R"),
+        ("PCB", at(0, -2, 12.0, "HW PCB", E, L), "R"),
+        ("FPC tail folds down through a PCB slot", at(0, -19.5, 12.5, "HW E-paper FPC", E, L), "L"),
+        ("FPC connector on the PCB back", at(0, -16, 10.8, "HW FPC connector", E, L), "L"),
+    ]
+    annotate(OUT / "screen-stack-v3.jpg", cam, pts)
+    caption(OUT / "screen-stack-v3.jpg", f"Section through the screen stack, from Onshape version {version[:8]}")
+
+
 def v_front(version):
     """Assembled tag on its base, from the CAD."""
     rt.reset(); M = mats(); rt.studio_scene()
@@ -316,5 +358,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     ver = json.loads((CAD / "parts.json").read_text())["version"]
     for v in VIEWS:
-        {"front": v_front, "exploded": v_exploded, "buttons": v_buttons, "hero": v_hero, "wide": v_wide, "profile": v_profile,
+        {"front": v_front, "screen": v_screen, "exploded": v_exploded, "buttons": v_buttons, "hero": v_hero, "wide": v_wide, "profile": v_profile,
          "base": v_base, "studio_front": v_studio_front, "studio_back": v_studio_back, "lineup": v_lineup}[v](ver)

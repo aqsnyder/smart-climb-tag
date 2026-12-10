@@ -40,10 +40,20 @@ const GLUE_T = 0.15;         // double-sided adhesive frame between lens and she
 const BTN_RECESS = 0.3;      // button top sits this far below the shell top face
 const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module corners
 const BTN_ANG = [0, 90, 180, 270];
-const SCREW_ANG = [45, 135, 225, 315];
+const SCREW_ANG = [45, 165, 285];   // 3 shell screws (Aaron 12/09): 15 deg off the nearest button
+const SCREW_R = 28.5;       // full PCB holes with 1.9 mm of board outside them
+const BOSS_R = 2.3;
+const CLAMP_ANG = [105, 225, 345]; // PCB clamp pads (front) and posts (back), between the screws
+const CLAMP_R = 30.0;
+const PIN_R = 27.0;          // PCB locating pins: round hole at 135 deg, slot at 315 deg
+const PIN_ANG = [135, 315];
 const EPD_W = 31.8;         // e-paper module outline (1.54" class), guess
 const EPD_L = 37.3;
 const EPD_T = 1.0;
+const EPD_CLR = 0.15;        // glass-to-rib clearance
+const RIB_W = 0.8;           // locating rib wall
+const FOAM_T = 0.6;          // foam pad between PCB and panel, as compressed (1.0 mm PORON, 40 %)
+const FPC_Y = -19.5;         // FPC slot centre in the PCB, just past the panel's FPC edge (guess: tail exits at -y)
 const PCB_T = 1.0;
 const PCB_TOP = 2.5;        // PCB top face, front-shell local z
 const DOME_H = 0.35;        // 5 mm metal snap dome on the PCB under each button
@@ -55,7 +65,7 @@ const BTN_D = 8.0;
 const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
 const LIP_W = 2.5;
-const DETENT_R = 24.0;
+const DETENT_R = 22.5;       // moved in from 24 so the 45 deg screw counterbore keeps a 2.3 mm wall
 const DETENT_RAD = 1.2;
 const SCREW_HOLE = 5.2;
 const CSK_D = 10.5;
@@ -160,13 +170,18 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
         cyl(context, o, pid + "c1" + ("det" ~ i), det[i][0], det[i][1], DETENT_RAD + 0.25, -1, DETENT_RAD);
-    const scr = polar(tagR - 4.8, SCREW_ANG);
+    const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
         cyl(context, o, pid + "c1" + ("scr" ~ i), scr[i][0], scr[i][1], 1.2, -1, BACK_H + 1);
         cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 2.0);
     }
     cutNs(context, pid, "c1");
+    // PCB support posts: the PCB is clamped between these and the front-shell pads, no screws through it
+    const cl = polar(CLAMP_R, CLAMP_ANG);
+    for (var i = 0; i < size(CLAMP_ANG); i += 1)
+        cyl(context, o, pid + ("post" ~ i), cl[i][0], cl[i][1], 1.8, BACK_FLOOR - 0.1, BACK_H + PCB_TOP - PCB_T);
+    joinAll(context, pid, "p");
     filletAt(context, o, pid, "Back", [[tagR, 0, 0]], 1.0);
 }
 
@@ -200,13 +215,36 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
                 "targets" : qCreatedBy(pid + "ch" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
     cutNs(context, pid, "ch");
     const reach = BACK_H - BACK_FLOOR;
-    const scr = polar(tagR - 4.8, SCREW_ANG);
+    const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
-        cyl(context, o, pid + ("boss" ~ i), scr[i][0], scr[i][1], 2.5, -reach, ceil0 + 0.1);
+        cyl(context, o, pid + ("boss" ~ i), scr[i][0], scr[i][1], BOSS_R, -reach, ceil0 + 0.1);
     joinAll(context, pid, "b");
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, -reach - 1, ceil0 - 0.1);
     cutNs(context, pid, "c2");
+    // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass
+    const ex = EPD_W / 2;
+    const ey = EPD_L / 2;
+    for (var sx in [-1, 1])
+        for (var sy in [-1, 1])
+        {
+            const tg = (sx > 0 ? "p" : "m") ~ (sy > 0 ? "p" : "m");
+            cuboid(context, o, pid + ("ribA" ~ tg), sx * (ex + EPD_CLR), sy * (ey - 4), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
+            cuboid(context, o, pid + ("ribB" ~ tg), sx * (ex - 4), sy * (ey + EPD_CLR), ceil0 - EPD_T, sx * (ex + EPD_CLR + RIB_W), sy * (ey + EPD_CLR + RIB_W), ceil0 + 0.3);
+        }
+    const cl = polar(CLAMP_R, CLAMP_ANG);
+    for (var i = 0; i < size(CLAMP_ANG); i += 1)
+        cyl(context, o, pid + ("pad" ~ i), cl[i][0], cl[i][1], 1.8, PCB_TOP, ceil0 + 0.3);
+    const pn = polar(PIN_R, PIN_ANG);
+    for (var i = 0; i < size(PIN_ANG); i += 1)
+    {
+        cyl(context, o, pid + ("pin" ~ i), pn[i][0], pn[i][1], 0.75, PCB_TOP - PCB_T - 0.4, ceil0 + 0.3);
+        cyl(context, o, pid + ("pinCol" ~ i), pn[i][0], pn[i][1], 1.6, PCB_TOP, ceil0 + 0.3);
+    }
+    joinAll(context, pid, "r");
+    // keep the lens pocket clear of the rib tops
+    cuboid(context, o, pid + "c3" + "pk", -LENS / 2, -LENS / 2, ceil0, LENS / 2, LENS / 2, ceil0 + LENS_T + GLUE_T);
+    cutNs(context, pid, "c3");
     // rounded screen window (vertical corners, then the top edge loop) and button-hole edges
     const w = WIN / 2;
     const k = LENS / 2;
@@ -259,7 +297,7 @@ function buildButton(context is Context, o is Vector, pid is Id)
     const r = (BTN_D - 0.4) / 2;
     // low profile (Aaron 12/09): flat top BTN_RECESS below the shell face, so a foot can't snag or shear it
     const stemTop = 0.8 + TOP - BTN_RECESS;
-    cyl(context, o, pid + "flange", 0, 0, 5.4, 0, 0.8);
+    cyl(context, o, pid + "flange", 0, 0, 5.0, 0, 0.8);
     cyl(context, o, pid + "stem", 0, 0, r, 0.79, stemTop);
     const ceil0 = FRONT_H - 0.4 - TOP;
     const plungerLen = (ceil0 - 0.8) - (PCB_TOP + DOME_H + PLUNGER_GAP);
@@ -288,14 +326,31 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
         cyl(context, o0, id + ("magTag" ~ i), magPts[i][0], magPts[i][1], magD / 2, zb, zb + magT);
         cyl(context, o0, id + ("magBase" ~ i), magPts[i][0], magPts[i][1], magD / 2, BASE_FLOOR - magT - 0.1, BASE_FLOOR - 0.1);
     }
-    // wood screw: countersunk head flush with the floor, 30 mm into the wall
+    // wood screw #10 x 1-1/4 in: countersunk head flush with the floor, smooth neck, threads, gimlet point
     const cskH = (CSK_D - SCREW_HOLE) / 2;
+    const wTip = BASE_FLOOR - 31.75;
+    const wNeck = BASE_FLOOR - cskH - 6;
     fCone(context, id + "wood" + "head", { "bottomCenter" : p3(0, 0, BASE_FLOOR - cskH), "topCenter" : p3(0, 0, BASE_FLOOR),
                 "bottomRadius" : mm(SCREW_HOLE / 2 - 0.1), "topRadius" : mm(CSK_D / 2 - 0.1) });
-    cyl(context, o0, id + "wood" + "shank", 0, 0, 2.4, -30, BASE_FLOOR - cskH + 0.01);
+    cyl(context, o0, id + "wood" + "neck", 0, 0, 2.4, wNeck, BASE_FLOOR - cskH + 0.01);
+    cyl(context, o0, id + "wood" + "core", 0, 0, 1.7, wTip + 3.2, wNeck + 0.01);
+    fCone(context, id + "wood" + "tip", { "bottomCenter" : p3(0, 0, wTip), "topCenter" : p3(0, 0, wTip + 3.21),
+                "bottomRadius" : mm(0.3), "topRadius" : mm(1.7) });
+    var k = 0;
+    for (var z = wNeck - 2.1; z > wTip + 1.0; z -= 2.1)
+    {
+        const rb = z < wTip + 3.2 ? 0.6 + (z - wTip) * 0.35 : 1.7;
+        fCone(context, id + "wood" + ("tl" ~ k), { "bottomCenter" : p3(0, 0, z), "topCenter" : p3(0, 0, z + 1.05), "bottomRadius" : mm(rb), "topRadius" : mm(rb + 0.7) });
+        fCone(context, id + "wood" + ("tu" ~ k), { "bottomCenter" : p3(0, 0, z + 1.04), "topCenter" : p3(0, 0, z + 2.1), "bottomRadius" : mm(rb + 0.7), "topRadius" : mm(rb) });
+        k += 1;
+    }
     joinAll(context, id + "wood", "j");
+    // Phillips recess
+    cuboid(context, o0, id + "wood" + "c1" + "x", -2.6, -0.55, BASE_FLOOR - 2.0, 2.6, 0.55, BASE_FLOOR + 0.1);
+    cuboid(context, o0, id + "wood" + "c1" + "y", -0.55, -2.6, BASE_FLOOR - 2.0, 0.55, 2.6, BASE_FLOOR + 0.1);
+    cutNs(context, id + "wood", "c1");
     // M2 x 10 shell screws from the back
-    const scr = polar(tagR - 4.8, SCREW_ANG);
+    const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
         cyl(context, o0, id + ("m2_" ~ i) + "head", scr[i][0], scr[i][1], 1.9, zb + 0.5, zb + 2.0);
@@ -307,8 +362,22 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
     // PCB (notched for bosses) + 4 snap domes
     cyl(context, o0, id + "pcb" + "main", 0, 0, tagR - WALL - 0.4, zf + PCB_TOP - PCB_T, zf + PCB_TOP);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
-        cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], 2.9, zf, zf + PCB_TOP + 1);
+        cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], BOSS_R + 0.3, zf, zf + PCB_TOP + 1);
+    const pn = polar(PIN_R, PIN_ANG);
+    cyl(context, o0, id + "pcb" + "c1" + "pinHole", pn[0][0], pn[0][1], 0.85, zf, zf + PCB_TOP + 1);
+    const u = [cos(PIN_ANG[1] * degree), sin(PIN_ANG[1] * degree)];
+    for (var t in [-0.5, 0, 0.5])
+        cyl(context, o0, id + "pcb" + "c1" + ("pinSlot" ~ (t + 1) * 2), pn[1][0] + t * u[0], pn[1][1] + t * u[1], 0.85, zf, zf + PCB_TOP + 1);
+    cuboid(context, o0, id + "pcb" + "c1" + "slot", -6.5, FPC_Y - 0.7, zf, 6.5, FPC_Y + 0.7, zf + PCB_TOP + 1);
     cutNs(context, id + "pcb", "c1");
+    // foam pad: PCB presses the panel up against the lens, so screw torque never loads the glass
+    cuboid(context, o0, id + "foam", -13, -15, zf + PCB_TOP, 13, 15, zf + PCB_TOP + FOAM_T);
+    // FPC tail (envelope): down the panel edge, through the slot, under the PCB into a ZIF on its back
+    const zpb = zf + PCB_TOP - PCB_T;
+    cuboid(context, o0, id + "fpc" + "v", -6, FPC_Y - 0.08, zpb - 0.15, 6, FPC_Y + 0.08, zf + PCB_TOP + FOAM_T);
+    cuboid(context, o0, id + "fpc" + "h", -6, FPC_Y - 0.08, zpb - 0.15, 6, -16.5, zpb);
+    joinAll(context, id + "fpc", "j");
+    cuboid(context, o0, id + "zif", -8.5, -18.3, zpb - 1.2, 8.5, -13.8, zpb);
     const btn = polar(BTN_R, BTN_ANG);
     for (var k = 0; k < 4; k += 1)
         cyl(context, o0, id + ("dome" ~ k), btn[k][0], btn[k][1], 2.5, zf + PCB_TOP, zf + PCB_TOP + DOME_H);
@@ -454,6 +523,9 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var k = 0; k < 4; k += 1)
                 finish(context, id + "hw" + ("dome" ~ k), "HW Metal snap dome 5 mm " ~ (k + 1), metal, steel);
             finish(context, id + "hw" + "epd", "HW E-paper 1.54in module (envelope)", color(0.9, 0.89, 0.85), material("Glass", 2500 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "foam", "HW Foam pad 26x30 (PORON)", color(0.15, 0.15, 0.17), material("PU foam", 300 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "fpc", "HW E-paper FPC tail (envelope)", color(0.77, 0.48, 0.12), material("Polyimide", 1420 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "zif", "HW FPC connector 24p 0.5 mm (envelope)", color(0.2, 0.2, 0.22), material("LCP", 1600 * kilogram / meter ^ 3));
             for (var i = 0; i < size(magPts); i += 1)
             {
                 info(context, id + "hw" + ("magTag" ~ i), "D62-N52", "K&J Magnetics", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
@@ -466,6 +538,9 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             for (var k = 0; k < 4; k += 1)
                 info(context, id + "hw" + ("dome" ~ k), "GX05300", "Snaptron (Digi-Key)", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");
             info(context, id + "hw" + "epd", "1.54inch e-Paper (raw panel)", "Waveshare", "200x200 B/W, SSD1681. Candidate only, Q-11 is open. https://www.waveshare.com/1.54inch-e-paper.htm");
-            info(context, id + "hw" + "pcb", "Custom PCB (not designed yet)", "-", "Envelope only: 1.0 mm FR4, notched for the shell bosses");
+            info(context, id + "hw" + "pcb", "Custom PCB (not designed yet)", "-", "Envelope only: 1.0 mm FR4, notched for the shell bosses, 13 x 1.4 mm FPC slot");
+            info(context, id + "hw" + "foam", "PORON 4701-30, 1.0 mm (guess)", "Rogers (die-cut)", "26 x 30 mm, compressed to 0.6 mm between PCB and panel back; keep PCB top side clear under it");
+            info(context, id + "hw" + "fpc", "Part of the e-paper module", "-", "Envelope: 12 mm wide tail, exits the -y edge (guess until Q-11 picks the panel)");
+            info(context, id + "hw" + "zif", "24-pin 0.5 mm FPC connector, bottom contact, <= 1.2 mm tall (guess)", "TBD", "On the PCB back, outside the coin cell; envelope only");
         }
     }, { "layout" : SctLayout.PRINT });

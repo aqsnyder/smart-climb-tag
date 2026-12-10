@@ -1,0 +1,42 @@
+# MCAD ↔ ECAD interface
+
+The board's shape and everything around it come from the Onshape model. This folder is the handoff to KiCad, and it is **generated, never edited by hand**.
+
+| File | What it is |
+|---|---|
+| `board_outline.dxf` | Edge.Cuts: Ø66 mm outline, 3 shell‑screw clearance holes, locating pin hole + slot, FPC slot. mm, tag centre at 0,0, front view |
+| `board_interface.json` | Everything the board must respect: holes, clamp pads/posts (bare board), pins, button/dome centres, display + FPC + connector, foam pad, coin cell, top and bottom height keep‑outs. Tagged with the Onshape version |
+| `board_interface.png` | Picture of the same data |
+| `export_interface.py` | Makes the three files above from an Onshape version |
+
+Current source: Onshape **V11** `ccd8ee39dcae8782b104f5bb`.
+
+## Who owns what
+
+| Item | Owner | Change it by |
+|---|---|---|
+| Board outline, holes, slots, pin positions, dome centres, connector and coin‑cell positions, height limits | MCAD (Onshape) | New Onshape version → re‑run `export_interface.py` → commit |
+| Component choice, placement inside the limits, routing, copper keep‑outs | ECAD (KiCad) | KiCad, then the return path below |
+| Anything ECAD needs that breaks a limit (taller part, moved connector) | Both | Write it in `docs/open-questions.md` or a PR comment; MCAD makes a new version first, ECAD follows |
+
+Component choices stay open (Q‑11 display, Q‑18 module): the connector, foam and FPC here are envelopes, not parts.
+
+## MCAD → ECAD
+
+1. Change the CAD in Onshape and save a version (see [`../ONSHAPE.md`](../ONSHAPE.md)).
+2. `python3 mechanical/ecad/export_interface.py <version id>` and commit the outputs in the same commit as the STLs.
+3. In KiCad: import `board_outline.dxf` onto Edge.Cuts (File → Import → Graphics, origin at the board centre), put the footprints for the domes, pin holes and connector at the JSON coordinates, add rule areas for the clamp pads and the foam pad, and write the Onshape version into a text field on the User.Comments layer. A KiCad session should check that this version matches `board_interface.json` before it routes anything.
+
+## ECAD → MCAD (return path)
+
+1. Export the board from KiCad with its 3D models: `kicad-cli pcb export step --subst-models -o hardware/export/board.step hardware/<board>.kicad_pcb`.
+2. Import the STEP into the Onshape document (blob element, translated into its own Part Studio). Place it with its bottom face at `board.z_bottom` from the JSON, in the same frame (tag centre, front view).
+3. Interference check: every component must sit inside the JSON height limits and clear the shells, pads, posts, pins, foam and caps. Run it in an Onshape Assembly (or by script once a board exists), and record the result and both version ids in the PR.
+4. If the check fails, either move the part in KiCad, or make a new Onshape version that makes room and re‑run step MCAD → ECAD.
+
+*Guess:* the script for steps 2 and 3 gets written with the first real board; until then, a session does them by hand through the API.
+
+## Open items found while generating this
+
+- The CR2450 sits on the battery door with its top 1.0 mm below the PCB. A spring contact or a cell holder on the PCB bottom has to bridge that gap. The current BOM lists an SMD holder, which would change the back‑shell stack.
+- The FPC exit side and length are guesses until the panel is chosen (Q‑11).

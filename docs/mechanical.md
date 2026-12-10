@@ -39,17 +39,17 @@ Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q�
 
 ## Tag stack (front to back)
 
-| Layer | Thickness (mm, guess) |
+| Layer | Thickness (mm, Onshape V10) |
 |---|---|
-| PC lens, recessed 1 mm behind the bezel so a brush or shoe does not scrape it | 1.0 |
-| E‑paper panel | 1.0 |
-| Foam spacer | 0.5 |
-| PCB with module, accelerometer, driver passives, switches | 1.0 + 2.5 |
-| CR2450 in holder | 5.5 |
-| Back shell with twist battery door + O‑ring | 1.5 |
-| **Tag total** | **≈ 13** |
-| Base floor (the lip overlaps the tag) | 3 |
-| **Proud of wall** | **≈ 16** (P‑5 target ≤ 20) |
+| PC lens on a 0.13 mm adhesive frame, 1.2 mm below the shell face so a brush or shoe does not scrape it | 0.8 + 0.15 |
+| E‑paper panel, located by 4 ribs in the front shell | 1.0 |
+| PORON foam pad, 1.0 mm compressed to 0.6 | 0.6 |
+| PCB (FPC slot, connector on the back). Not screwed: clamped between 3 pads in the front shell and 3 posts in the back shell, located by a round pin and a slotted pin. 3 M2 shell screws at 45/165/285° on r 28.5 mm pass through full holes with 1.9 mm of board outside them | 1.0 |
+| CR2450 on the battery door | 5.0 |
+| Back shell floor with magnets | 4.0 |
+| **Tag total** (back shell 6.5 + front shell 6.1 + bezel 0.4) | **13.0** |
+| Base floor (the lip overlaps the tag) | 4 |
+| **Proud of wall** | **17.0** (P‑5 target ≤ 20) |
 
 The battery door faces the base, so nobody on the mat can open it. Pulling the tag off the wall is the only way in.
 
