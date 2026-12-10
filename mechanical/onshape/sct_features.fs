@@ -42,6 +42,9 @@ const BZ_UNDER = 0.5;        // bezel snap (V14): undercut under the face lip, s
 const BZ_LIP = 0.3;          // face lip thickness above the undercut
 const BZ_TAB_ANG = [45, 135, 225, 315];
 const BZ_TAB_W = 20;         // snap tab width, degrees
+const BZ_LEDGE = 1.0;        // V15 flush joint (Aaron 12/10): the cone stops 1 mm in from the side wall; the ring's flat
+                             // bottom sits on that ledge, flush with the wall (a 1 mm unsupported overhang, face-down print)
+const BZ_PRY_ANG = 45;       // pry notch in the ring's bottom edge, under a tab
 const ZC = 2.55;             // front shell: inner wall turns 45 deg inward above here (PCB top is 2.5)
 const WIN = 30.5;
 const LENS = 34.0;           // lens pocket; lens is 0.2 smaller, 1.65 mm glue land each side of the 30.5 window
@@ -126,7 +129,8 @@ function bezelGeom(tagR is number, bezelId is number) returns map
     const rs = (bezelId - 0.2) / 2;              // face lip radius
     const zg = bodyH - BZ_LIP;                   // underside of the lip (tabs hook here)
     const k = rs - BZ_UNDER + zg;                // shell cone: r + z = k
-    return { "rs" : rs, "zg" : zg, "k" : k, "z1" : k - tagR, "ringZ" : k + 0.1 - (tagR - MIN_FEAT), "ringTop" : bodyH + 0.4 };
+    const z1 = k - (tagR - BZ_LEDGE);             // ledge height: side wall runs straight up to here
+    return { "rs" : rs, "zg" : zg, "k" : k, "z1" : z1, "ringZ" : z1 + 0.1, "ringTop" : bodyH + 0.4 };
 }
 
 function polar(r is number, angles is array) returns array
@@ -276,7 +280,7 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     const bg = bezelGeom(tagR, bezelId);
     cyl(context, o, pid + "main", 0, 0, tagR, 0, bg.z1);
     fCone(context, pid + "cone", { "bottomCenter" : o + p3(0, 0, bg.z1 - 0.01), "topCenter" : o + p3(0, 0, bg.zg),
-                "bottomRadius" : mm(tagR + 0.01), "topRadius" : mm(bg.rs - BZ_UNDER) });
+                "bottomRadius" : mm(tagR - BZ_LEDGE), "topRadius" : mm(bg.rs - BZ_UNDER) });
     cyl(context, o, pid + "step", 0, 0, bg.rs, bg.zg - 0.01, bodyH);
     joinAll(context, pid, "a");
     // hollow: straight wall past the PCB, then 45 deg inward to the ceiling, parallel to the outer cone (~1.2 mm wall)
@@ -366,8 +370,8 @@ function buildLens(context is Context, o is Vector, pid is Id)
 
 function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
 {
-    // V14 (Aaron 12/10): sits on the front shell's 45 deg cone; 4 snap tabs hook under the face lip. The 1.2 mm flat
-    // under the outer edge floats over the cone, leaving a shadow gap for a fingernail to pry it off.
+    // V14 (Aaron 12/10): sits on the front shell's 45 deg cone; 4 snap tabs hook under the face lip.
+    // V15: its flat bottom sits on a 1 mm ledge, flush with the side wall; pry it off at the notch under one tab.
     // Prints bottom down: the underside is a 45 deg cone, so no supports.
     const bg = bezelGeom(tagR, bezelId);
     const z0 = bg.ringZ;
@@ -393,6 +397,9 @@ function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, 
     joinAll(context, pid, "b");
     // rounded crown on the bezel's top outer edge
     filletAt(context, o, pid, "Top", [[tagR, 0, h]], 1.2);
+    // pry notch: 5 mm wide, 0.8 mm tall, through the bottom flat (prints as a short bridge)
+    sector(context, o, pid + "c3" + "pry", tagR - BZ_LEDGE - 0.5, tagR + 1, BZ_PRY_ANG - 4, BZ_PRY_ANG + 4, -1, 0.8);
+    cutNs(context, pid, "c3");
 }
 
 function buildButton(context is Context, o is Vector, pid is Id)

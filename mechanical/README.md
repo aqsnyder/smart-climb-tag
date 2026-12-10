@@ -13,7 +13,7 @@ All dimensions are first guesses. **Print one set and check the fits before prin
 | `base.stl` | 1 per wall spot | PETG / ASA | Flat side down | 1 countersunk #10 / 5 mm wood screw. Pockets take 4 magnets or 4 steel discs |
 | `tag_back_shell.stl` | 1 | PETG / ASA | Back face down | 4 magnet pockets open to the back; glue the magnets in |
 | `tag_front_shell.stl` | 1 | PETG / ASA | Face down | No supports (V14) |
-| `bezel_ring.stl` | 1 | PETG in route colour | Bottom down | Sits on the front shell's 45° cone; 4 snap tabs hook under the face lip. Pry off at the shadow line under its edge. Print one per hold colour |
+| `bezel_ring.stl` | 1 | PETG in route colour | Bottom down | Sits on the front shell's 45° cone, flush with the side wall; 4 snap tabs hook under the face lip. Pry off at the notch in its bottom edge. Print one per hold colour |
 | `battery_door.stl` | 1 | PETG | Inner face (lugs) down | Quarter‑turn bayonet: lugs into the notches, push, turn 90° with a coin until it clicks |
 | `button_cap_tpu.stl` | 4 | TPU 95A, dark | Dome tip down, plunger up | The plunger is sized to stop 0.1 mm above a 5 mm snap dome on a PCB whose top face is 2.5 mm above the shell joint |
 | `button_mark_tpu.stl` | 4 | TPU 95A, contrast colour (white/orange) | Same coordinates as the cap | Inlay dot in the cap tip. Load it with the cap as one object (see below) |
