@@ -38,5 +38,5 @@ Component choices stay open (Q‑11 display, Q‑18 module): the connector, foam
 
 ## Open items found while generating this
 
-- The CR2450 sits on the battery door with its top 1.0 mm below the PCB. A spring contact or a cell holder on the PCB bottom has to bridge that gap. The current BOM lists an SMD holder, which would change the back‑shell stack.
+- The CR2450 sits on the battery door with its top 1.0 mm below the PCB. Decided 12/09: spring contacts on the PCB bottom bridge the gap (centre spring on the negative face, side finger on the can), no SMD holder. Parts not chosen yet.
 - The FPC exit side and length are guesses until the panel is chosen (Q‑11).

@@ -24,7 +24,7 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | E‑paper boost parts (L, FET, diodes, caps) | per panel datasheet | 1 set | 0.40 | 0.40 | *guess* |
 | BLE module, nRF, pre‑certified | Raytac MDBT42Q‑512KV2 (nRF52832) | 1 | 5.40 | 5.40 | quoted (TME @25) |
 | Accelerometer with INT | ST LIS2DH12TR | 1 | 0.63 | 0.63 | quoted (LCSC @30) |
-| CR2450 holder, SMD | MYOUNG MY‑2450‑03 | 1 | 0.21 | 0.21 | quoted (LCSC) |
+| CR2450 spring contacts on the PCB bottom (centre spring + side finger; cell loads through the door) | Harwin S1941 class, sized for the 1.0 mm gap | 2 | 0.15 | 0.30 | *guess* |
 | CR2450 cell | Panasonic CR2450 bulk | 1 | 1.32 | 1.32 | quoted (Battery Junction, 100 min) |
 | 5 mm metal snap domes (D‑16) | Snaptron GX05300 | 4 | 0.38 | 1.52 | quoted (DigiKey Marketplace @100) |
 | FPC connector 24p 0.5 mm | XFCN/HDGC class | 1 | 0.15 | 0.15 | *guess* |
@@ -36,7 +36,7 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Steel discs (base; magnets if the pull test is weak) | 10 × 3 mm, zinc plated | 4 | 0.04 | 0.16 | *guess* |
 | Shell screws M2 × 10, thread‑forming | PT‑style pan head, black oxide (3 since Onshape V11) | 3 | 0.10 | 0.30 | *guess* |
 | Wall screw for the base | #10 × 1‑1/4 in flat head | 1 | 0.10 | 0.10 | *guess* |
-| **Parts per tag** | | | | **19.06** | $2.02 of it guessed |
+| **Parts per tag** | | | | **19.15** | $2.32 of it guessed |
 
 | Batch cost | $ |
 |---|---|
@@ -47,7 +47,7 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Extra panels and modules for rework | 30 *guess* |
 | Polycarbonate lens sheet + 3M 468MP adhesive for lens frames | 37 *guess* |
 | Snaptron shipping | 15 |
-| **Pilot total** | **≈ 761** (≈ $30 per working tag) |
+| **Pilot total** | **≈ 763** (≈ $31 per working tag) |
 
 {: .guess }
 Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
@@ -58,13 +58,13 @@ Assumes runs of 1k+ tags, moulded plastics and turnkey assembly. Parts at 1k+ pr
 
 | | $ / tag |
 |---|---|
-| Parts (same functions as above, 1k+ prices; generic bulk magnets) | 12.24 |
+| Parts (same functions as above, 1k+ prices; generic bulk magnets) | 12.22 |
 | Bare PCB | 0.40 *guess* |
 | SMT assembly, flashing, test | 1.50 *guess* |
 | Moulded shells, door, lens, O‑ring | 2.00 *guess* |
 | Button caps, bezel ring, base, packing | 1.15 *guess* |
 | **Per tag** | **≈ 17** |
-| **Set of 100** | **≈ $1,730** |
+| **Set of 100** | **≈ $1,727** |
 
 Biggest levers, roughly in order:
 - **BLE module (~$4.90).** Chip‑down nRF52805/nRF54L05 would save roughly $2–3 a tag but means RF layout and our own certification (D‑8). nRF54L15 modules (Fanstel BM15M, Raytac AN54LV‑15) are about $5 at 1k, similar to nRF52832 modules.
@@ -82,7 +82,7 @@ This is above the ≤ $15 target in C‑1; the module and panel quotes decide wh
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 761 | See above |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 763 | See above |
 
 ## Pricing sanity check
 

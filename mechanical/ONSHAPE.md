@@ -1,6 +1,8 @@
 # Onshape model
 
-**V11 `ccd8ee39dcae8782b104f5bb` (12/09, latest):** 3 shell screws (45/165/285°, r 28.5) instead of 4, bosses r 2.3, full PCB holes (1.9 mm web to the edge); PCB clamped by 3 front pads + 3 back posts (r 30 at 105/225/345°) and located by a pin in a round hole (135°) and one in a slot (315°); cap flange r 5.0; detents moved in to r 22.5; wall screw modelled with threads, point and Phillips recess.
+**V12 `8da0325e68dabc0a496ce1a9` (12/09, latest):** PCB sandwich clamp at each screw: front‑shell boss now stops on the PCB top and a back‑shell post (r 2.3) holds it from below, so the board only needs Ø2.5 M2 clearance holes (3.25 mm of board outside them, was 1.9). Screw head seat 0.3 mm below the back face, pilot hole ends 0.6 mm under the front face (about 2.8 mm of thread in the boss, *guess* good enough; pull test). Push with `mechanical/onshape/push_fs.py`.
+
+**V11 `ccd8ee39dcae8782b104f5bb` (12/09):** 3 shell screws (45/165/285°, r 28.5) instead of 4, bosses r 2.3, full PCB holes (1.9 mm web to the edge); PCB clamped by 3 front pads + 3 back posts (r 30 at 105/225/345°) and located by a pin in a round hole (135°) and one in a slot (315°); cap flange r 5.0; detents moved in to r 22.5; wall screw modelled with threads, point and Phillips recess.
 
 **V10 `454ca7e744bd23c7a07ef06c` (12/09):** e‑paper mounting: 4 L locating ribs under the front‑shell ceiling (0.15 mm clearance), PORON foam pad (0.6 mm compressed) on the PCB, 13 × 1.4 mm FPC slot in the PCB, FPC tail and a 24p connector envelope on the PCB back.
 
@@ -14,7 +16,7 @@
 
 **V5 `efc4e184106b0a5fa22acfcc` (12/09):** magnet pitch radius 19 → 20.5 mm (default and instance). The wall from the magnet pockets to the battery‑door recess was 0.3 mm; now 1.8 mm.
 
-To push .fs changes: POST the file to `featurestudios/d/{did}/w/{wid}/e/5960096f23379a80f13d9672`, read the new namespace from `.../featurespecs`, then update the Part Studio feature (and its enum parameter) to that namespace.
+To push .fs changes, run `python3 mechanical/onshape/push_fs.py ["version name" "description"]`, which does this: POST the file to `featurestudios/d/{did}/w/{wid}/e/5960096f23379a80f13d9672`, read the new namespace from `.../featurespecs`, then update the Part Studio feature (and its enum parameter) to that namespace.
 
 **Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). Part Studio 1 has one feature, "Smart Climb Tag parts", that builds all the printable parts (plus the HW reference parts in Assembled layout; V3 `ee72ca1edacbaa926e52e2d1` is the latest version). Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
 

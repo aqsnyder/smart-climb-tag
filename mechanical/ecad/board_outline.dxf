@@ -1,5 +1,5 @@
 999
-Onshape ccd8ee39dcae8782b104f5bb board outline (Edge.Cuts), mm
+Onshape 8da0325e68dabc0a496ce1a9 board outline (Edge.Cuts), mm
 0
 SECTION
 2
@@ -79,7 +79,7 @@ Edge.Cuts
 20
 -27.5289
 40
-2.6000
+1.2500
 0
 CIRCLE
 8
@@ -89,7 +89,7 @@ Edge.Cuts
 20
 7.3763
 40
-2.6000
+1.2500
 0
 CIRCLE
 8
@@ -109,7 +109,7 @@ Edge.Cuts
 20
 20.1525
 40
-2.6000
+1.2500
 0
 LINE
 8

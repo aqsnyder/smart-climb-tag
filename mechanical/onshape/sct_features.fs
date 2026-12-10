@@ -41,7 +41,7 @@ const BTN_RECESS = 0.3;      // button top sits this far below the shell top fac
 const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module corners
 const BTN_ANG = [0, 90, 180, 270];
 const SCREW_ANG = [45, 165, 285];   // 3 shell screws (Aaron 12/09): 15 deg off the nearest button
-const SCREW_R = 28.5;       // full PCB holes with 1.9 mm of board outside them
+const SCREW_R = 28.5;       // PCB is sandwiched at each screw: front boss above, back post below; only an M2 clearance hole in the board
 const BOSS_R = 2.3;
 const CLAMP_ANG = [105, 225, 345]; // PCB clamp pads (front) and posts (back), between the screws
 const CLAMP_R = 30.0;
@@ -174,9 +174,16 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
         cyl(context, o, pid + "c1" + ("scr" ~ i), scr[i][0], scr[i][1], 1.2, -1, BACK_H + 1);
-        cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 2.0);
+        cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 1.8);
     }
     cutNs(context, pid, "c1");
+    // screw posts: hold the PCB from below at each screw, so the board is clamped boss-to-post by the screw
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
+        cyl(context, o, pid + ("spost" ~ i), scr[i][0], scr[i][1], BOSS_R, BACK_FLOOR - 0.1, BACK_H + PCB_TOP - PCB_T);
+    joinAll(context, pid, "s");
+    for (var i = 0; i < size(SCREW_ANG); i += 1)
+        cyl(context, o, pid + "c4" + ("sh" ~ i), scr[i][0], scr[i][1], 1.2, 1.7, BACK_H + PCB_TOP + 1);
+    cutNs(context, pid, "c4");
     // PCB support posts: the PCB is clamped between these and the front-shell pads, no screws through it
     const cl = polar(CLAMP_R, CLAMP_ANG);
     for (var i = 0; i < size(CLAMP_ANG); i += 1)
@@ -214,13 +221,12 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     opBoolean(context, pid + "ch" + "sub", { "tools" : qCreatedBy(pid + "ch" + "i", EntityType.BODY),
                 "targets" : qCreatedBy(pid + "ch" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
     cutNs(context, pid, "ch");
-    const reach = BACK_H - BACK_FLOOR;
     const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
-        cyl(context, o, pid + ("boss" ~ i), scr[i][0], scr[i][1], BOSS_R, -reach, ceil0 + 0.1);
+        cyl(context, o, pid + ("boss" ~ i), scr[i][0], scr[i][1], BOSS_R, PCB_TOP, ceil0 + 0.1);   // stops on the PCB top
     joinAll(context, pid, "b");
     for (var i = 0; i < size(SCREW_ANG); i += 1)
-        cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, -reach - 1, ceil0 - 0.1);
+        cyl(context, o, pid + "c2" + ("pilot" ~ i), scr[i][0], scr[i][1], 0.85, PCB_TOP - 1, ceil0 + 1.4);   // 0.6 mm skin left under the face
     cutNs(context, pid, "c2");
     // e-paper locating ribs: four L corners hanging from the ceiling, EPD_CLR around the glass
     const ex = EPD_W / 2;
@@ -353,16 +359,16 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
     const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
-        cyl(context, o0, id + ("m2_" ~ i) + "head", scr[i][0], scr[i][1], 1.9, zb + 0.5, zb + 2.0);
-        cyl(context, o0, id + ("m2_" ~ i) + "shank", scr[i][0], scr[i][1], 1.0, zb + 1.99, zb + 10.5);
+        cyl(context, o0, id + ("m2_" ~ i) + "head", scr[i][0], scr[i][1], 1.9, zb + 0.3, zb + 1.8);
+        cyl(context, o0, id + ("m2_" ~ i) + "shank", scr[i][0], scr[i][1], 1.0, zb + 1.79, zb + 11.8);
         joinAll(context, id + ("m2_" ~ i), "j");
     }
     // CR2450 resting on the battery door ring
     cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T + 0.8, zb + DOOR_T + 5.8);
-    // PCB (notched for bosses) + 4 snap domes
+    // PCB (M2 clearance holes, clamped boss-to-post) + 4 snap domes
     cyl(context, o0, id + "pcb" + "main", 0, 0, tagR - WALL - 0.4, zf + PCB_TOP - PCB_T, zf + PCB_TOP);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
-        cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], BOSS_R + 0.3, zf, zf + PCB_TOP + 1);
+        cyl(context, o0, id + "pcb" + "c1" + ("n" ~ i), scr[i][0], scr[i][1], 1.25, zf, zf + PCB_TOP + 1);
     const pn = polar(PIN_R, PIN_ANG);
     cyl(context, o0, id + "pcb" + "c1" + "pinHole", pn[0][0], pn[0][1], 0.85, zf, zf + PCB_TOP + 1);
     const u = [cos(PIN_ANG[1] * degree), sin(PIN_ANG[1] * degree)];

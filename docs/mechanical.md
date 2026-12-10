@@ -20,7 +20,7 @@ nav_order: 5
 | Base material | Glass‑filled nylon or PC, injection moulded; 3D‑printed PETG/ASA for prototypes | Tough, cheap, takes a screw load |
 | Base size | Ø≈76 mm cup: 3 mm floor + 2 mm lip; the Ø70 tag nests inside | Fits between holds; the lip adds no height because the tag sits inside it |
 | Fixing | One countersunk #10 / 5 mm wood screw through the centre | Setters already carry these and an impact driver (P‑1) |
-| Anti‑rotation | Two small spurs on the back bite the plywood | One screw alone would let the base spin |
+| Anti‑rotation | None while the base is 3D printed (Aaron 12/09): spurs would need supports. Add double‑sided tape or a second screw if a base spins; revisit spurs for the moulded base | One screw alone could let the base spin |
 | Alt. fixing | 3/8"‑16 socket cap bolt into an existing T‑nut | Zero drilling; uses the hold grid (P‑7) |
 | Retention | **Magnet only**: 4 disc magnets in the tag snap onto 4 discs in the base floor. No twist, no alignment. | Setter just slaps it on (Aaron's idea, D‑13; discs from D‑16) |
 | Magnet | 4 × Ø10 × 3 mm N52 discs (K&J D62‑N52) on a 20.5 mm pitch radius at N/E/S/W, in pockets open to the back. 1.8 mm wall to the battery‑door recess | Stock parts; a ring magnet is a rarer part and chips easily. At r = 19 mm (Onshape V4) the wall to the door recess was only 0.3 mm, so V5 moved them out |
@@ -44,8 +44,8 @@ Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q�
 | PC lens on a 0.13 mm adhesive frame, 1.2 mm below the shell face so a brush or shoe does not scrape it | 0.8 + 0.15 |
 | E‑paper panel, located by 4 ribs in the front shell | 1.0 |
 | PORON foam pad, 1.0 mm compressed to 0.6 | 0.6 |
-| PCB (FPC slot, connector on the back). Not screwed: clamped between 3 pads in the front shell and 3 posts in the back shell, located by a round pin and a slotted pin. 3 M2 shell screws at 45/165/285° on r 28.5 mm pass through full holes with 1.9 mm of board outside them | 1.0 |
-| CR2450 on the battery door | 5.0 |
+| PCB (FPC slot, connector on the back). Clamped, never threaded into: 3 pads in the front shell and 3 posts in the back shell, plus a boss‑to‑post sandwich at each of the 3 M2 shell screws (45/165/285°, r 28.5 mm), which pass through Ø2.5 mm clearance holes with 3.25 mm of board outside them (V12). Located by a round pin and a slotted pin | 1.0 |
+| CR2450 on the battery door, negative face up, 1.0 mm below the PCB; spring contacts on the PCB bottom (centre spring on the negative face, side finger on the can) | 5.0 |
 | Back shell floor with magnets | 4.0 |
 | **Tag total** (back shell 6.5 + front shell 6.1 + bezel 0.4) | **13.0** |
 | Base floor (the lip overlaps the tag) | 4 |

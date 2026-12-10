@@ -2,7 +2,7 @@
  "source": {
   "onshape_document": "d04091a63351f1b3ff3ee3be",
   "element": "15bdec0e9a38072be9418483",
-  "version": "ccd8ee39dcae8782b104f5bb",
+  "version": "8da0325e68dabc0a496ce1a9",
   "generated_by": "mechanical/ecad/export_interface.py",
   "units": "mm",
   "frame": "front view (display side), tag centre = 0,0; z = height above the wall in the Assembled layout"
@@ -22,20 +22,20 @@
    {
     "x": 7.376,
     "y": -27.529,
-    "r": 2.6,
-    "note": "front-shell boss + M2 screw pass through; no copper within 0.5 mm"
+    "r": 1.25,
+    "note": "M2 clearance; board is clamped here between the front-shell boss (top) and a back-shell post (bottom), keep both sides bare to the boss radius + 0.5 mm"
    },
    {
     "x": -27.529,
     "y": 7.376,
-    "r": 2.6,
-    "note": "front-shell boss + M2 screw pass through; no copper within 0.5 mm"
+    "r": 1.25,
+    "note": "M2 clearance; board is clamped here between the front-shell boss (top) and a back-shell post (bottom), keep both sides bare to the boss radius + 0.5 mm"
    },
    {
     "x": 20.153,
     "y": 20.153,
-    "r": 2.6,
-    "note": "front-shell boss + M2 screw pass through; no copper within 0.5 mm"
+    "r": 1.25,
+    "note": "M2 clearance; board is clamped here between the front-shell boss (top) and a back-shell post (bottom), keep both sides bare to the boss radius + 0.5 mm"
    }
   ],
   "locating_pin_hole": [
@@ -89,6 +89,11 @@
   ],
   "back_posts_on_bottom": [
    {
+    "x": -27.529,
+    "y": 7.376,
+    "r": 2.3
+   },
+   {
     "x": -21.213,
     "y": -21.213,
     "r": 1.8
@@ -99,9 +104,36 @@
     "r": 1.8
    },
    {
+    "x": 7.376,
+    "y": -27.529,
+    "r": 2.3
+   },
+   {
+    "x": 20.153,
+    "y": 20.153,
+    "r": 2.3
+   },
+   {
     "x": 28.978,
     "y": -7.765,
     "r": 1.8
+   }
+  ],
+  "screw_bosses_on_top": [
+   {
+    "x": -27.529,
+    "y": 7.376,
+    "r": 2.3
+   },
+   {
+    "x": 7.376,
+    "y": -27.529,
+    "r": 2.3
+   },
+   {
+    "x": 20.153,
+    "y": 20.153,
+    "r": 2.3
    }
   ],
   "pins": [
@@ -116,7 +148,7 @@
     "r": 0.75
    }
   ],
-  "rule": "bare board (no copper, no parts) under each pad and post, pad radius + 0.5 mm"
+  "rule": "bare board (no copper, no parts) under each pad, boss and post, radius + 0.5 mm"
  },
  "buttons": [
   {
@@ -206,7 +238,7 @@
    6.0,
    11.0
   ],
-  "note": "CR2450 sits on the battery door below the board; contacts must bridge the gap to the PCB bottom (open item)"
+  "note": "CR2450 sits on the battery door below the board, negative face up. Contacts on the PCB bottom: a centre spring on the negative face and a side finger on the can wall (positive); a reversed cell then touches only positive, so it cannot short. Parts not chosen."
  },
  "height_keepouts": {
   "top": [
