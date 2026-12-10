@@ -12,7 +12,7 @@ nav_order: 10
 {: .important }
 **Example parts, not a part selection.** Each line prices a *function* (display, BLE module, accelerometer…) using one example part so we can track rough cost before the board exists. Schematic and layout work is free to pick different parts; when it does, update `bom/parts.csv` to match. Display size (Q‑11) and module (Q‑18) are still open.
 
-The data lives in [`bom/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/bom) as CSV files, with a source URL and check date for every quoted price. `python3 bom/bom_cost.py` regenerates the tables below. Prices checked **2026‑12‑09**.
+The data lives in [`bom/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/bom) as CSV files, with a source URL and check date for every quoted price. `python3 bom/bom_cost.py` regenerates the tables below. Prices checked **2026‑12‑09**; screws, steel discs, lens film and adhesive re‑checked **2026‑12‑10**. Prototype order list (5 tags): [`bom/prototype-order.md`](https://github.com/aqsnyder/smart-climb-tag/blob/main/bom/prototype-order.md).
 
 ## Pilot: 25 tags
 
@@ -33,21 +33,21 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Bulk cap ~220 µF | polymer/tantalum | 1 | 0.25 | 0.25 | *guess* |
 | Other passives, 32 kHz crystal | misc | 1 | 0.30 | 0.30 | *guess* |
 | Disc magnets ~10 × 3 mm N52 (tag) | K&J D62‑N52 | 4 | 0.92 | 3.68 | quoted (K&J, 1–24 price) |
-| Steel discs (base; magnets if the pull test is weak) | 10 × 3 mm, zinc plated | 4 | 0.04 | 0.16 | *guess* |
-| Shell screws M2 × 10, thread‑forming | PT‑style pan head, black oxide (3 since Onshape V11) | 3 | 0.10 | 0.30 | *guess* |
+| Steel discs (base; magnets if the pull test is weak) | 2 × Amazing Magnets ZNSD063C (3/8 × 1/16 in, zinc) stacked per pocket | 4 | 0.26 | 1.04 | quoted (Amazing Magnets, 100‑pack) |
+| Shell screws M2 × 10, thread‑forming | Zoro Select 1PU89, pan head, Torx T5, zinc (3 since Onshape V11) | 3 | 0.38 | 1.14 | quoted (Zoro, 25‑pack) |
 | Wall screw for the base | #10 × 1‑1/4 in flat head | 1 | 0.10 | 0.10 | *guess* |
-| **Parts per tag** | | | | **19.15** | $2.32 of it guessed |
+| **Parts per tag** | | | | **20.87** | $1.86 of it guessed |
 
 | Batch cost | $ |
 |---|---|
-| Parts for 28 sets | 534 |
+| Parts for 28 sets | 584 |
 | PCBWay boards (30 pcs, ~Ø55 mm, 2‑layer, 1.0 mm) + DHL | 60 *guess* |
 | Stencil | 20 *guess* |
 | Distributor + Good Display shipping | 65 *guess* |
 | Extra panels and modules for rework | 30 *guess* |
-| Polycarbonate lens sheet + 3M 468MP adhesive for lens frames | 37 *guess* |
+| Polycarbonate lens film (Zoro) + 3M 468MP sheets (CS Hyde) for lens frames | 25 |
 | Snaptron shipping | 15 |
-| **Pilot total** | **≈ 763** (≈ $31 per working tag) |
+| **Pilot total** | **≈ 799** (≈ $32 per working tag) |
 
 {: .guess }
 Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
@@ -82,7 +82,7 @@ This is above the ≤ $15 target in C‑1; the module and panel quotes decide wh
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 763 | See above |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 799 | See above |
 
 ## Pricing sanity check
 

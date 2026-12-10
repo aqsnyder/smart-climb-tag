@@ -154,7 +154,7 @@ def v_base(version):
     rt.render("base-on-wall-v3")
 
 
-TAG_PARTS = ("HW Magnet 10x3", "HW M2x10", "Tag back shell", "Battery door", "HW CR2450", "HW PCB", "HW Metal snap dome",
+TAG_PARTS = ("HW Magnet 10x3", "HW M2x10", "Tag back shell", "Battery door", "HW CR2450", "HW PCB", "HW Metal snap dome", "HW Foam pad", "HW FPC connector",
              "HW E-paper", "Lens", "Button cap", "Button mark", "Tag front shell", "Bezel ring")
 BASE_PARTS = ("Base", "HW Wood screw", "HW Steel disc")
 
