@@ -37,7 +37,7 @@ const LUG_W = 30;            // lug width, degrees (2 lugs at 180)
 const LUG_T = 0.75;          // lug height, flush with the door's inner face
 const LUG_LOCK = [90, 270];  // lug centres when locked; they go in at 0 / 180 and turn 90 deg
 const DOOR_LIP = 1.2;        // shell material between the back face and the lug groove (retains the door)
-const DOOR_PLAY = 0.15;      // axial play of the lug in its groove
+const DOOR_PLAY = 0.3;       // axial play of the lug in its groove (V17: 0.15 needed scraping on the print, Aaron 12/10)
 // colour bezel (V16, Aaron 12/10): twist-lock. A stiff ring (BZ_T thick) sits OUTSIDE the front shell's top edge; 3 lugs on
 // its inside drop down 3 entry slots in the shell wall and turn BZ_TWIST into L-grooves, past a detent bump, to a stop.
 const BZ_T = 2.0;            // ring wall outside the shell
@@ -232,8 +232,8 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     cyl(context, o, pid + "c1" + "door", 0, 0, DOOR_R + DOOR_CLR, -1, DOOR_T + 0.1);
     for (var a in LUG_LOCK)
     {
-        sector(context, o, pid + "c1" + ("notch" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 1, a - 90 + LUG_W / 2 + 1, -1, DOOR_LIP + 0.01);
-        sector(context, o, pid + "c1" + ("gv" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 1, a + LUG_W / 2 + 1, DOOR_LIP, DOOR_LIP + LUG_T + DOOR_PLAY);
+        sector(context, o, pid + "c1" + ("notch" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a - 90 + LUG_W / 2 + 2, -1, DOOR_LIP + 0.01);
+        sector(context, o, pid + "c1" + ("gv" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a + LUG_W / 2 + 1, DOOR_LIP, DOOR_LIP + LUG_T + DOOR_PLAY);
     }
     for (var i = 0; i < size(magPts); i += 1)
         cyl(context, o, pid + "c1" + ("mag" ~ i), magPts[i][0], magPts[i][1], magR, -1, magT + 0.1);
@@ -254,7 +254,7 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     {
         const ad = a - LUG_W / 2 - 4;
         fCylinder(context, pid + ("dd" ~ a), { "bottomCenter" : o + p3((DOOR_R + 0.2) * cos(ad * degree), (DOOR_R + 0.2) * sin(ad * degree), DOOR_LIP),
-                    "topCenter" : o + p3(LUG_R * cos(ad * degree), LUG_R * sin(ad * degree), DOOR_LIP), "radius" : mm(0.35) });
+                    "topCenter" : o + p3(LUG_R * cos(ad * degree), LUG_R * sin(ad * degree), DOOR_LIP), "radius" : mm(0.45) });   // 0.15 mm over the play
     }
     // screw posts: hold the PCB from below at each screw, so the board is clamped boss-to-post by the screw
     for (var i = 0; i < size(SCREW_ANG); i += 1)
@@ -376,7 +376,9 @@ function buildDoor(context is Context, o is Vector, pid is Id)
     for (var a in LUG_LOCK)
         sector(context, o, pid + ("lug" ~ a), DOOR_R - 0.1, LUG_R, a - LUG_W / 2, a + LUG_W / 2, DOOR_T - LUG_T, DOOR_T);
     joinAll(context, pid, "a");
-    cuboid(context, o, pid + "c1" + "slot", -6, -0.7, -1, 6, 0.7, 0.6);
+    // coin / screwdriver slot (V17, Aaron 12/10: 0.6 deep was too shallow): 1.9 wide takes a quarter's edge, 1.2 deep
+    // leaves a 0.8 mm floor under the cell. The door can't grow inward because the cell sits on it.
+    cuboid(context, o, pid + "c1" + "slot", -6.5, -0.95, -1, 6.5, 0.95, 1.2);
     cutNs(context, pid, "c1");
     filletAt(context, o, pid, "Edge", [[DOOR_R * cos(45 * degree), DOOR_R * sin(45 * degree), 0]], 0.4);   // soft outer edge
 }
