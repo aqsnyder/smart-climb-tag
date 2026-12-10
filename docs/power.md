@@ -80,6 +80,20 @@ Notes:
 - Coin cells sag under pulse load; the 220 µF bulk cap carries the e‑paper and radio peaks. Measure the voltage dip during a refresh on a half‑used cell.
 - Stop advertising when the gym is closed (time‑based schedule, synced by the app) to save ~30%.
 
+## On/off and ship mode
+
+There is no power switch (D‑17). The e‑paper holds its image with no power and the SoC sleeps at a few µA between presses and adverts, so "off" buys almost nothing on the wall. A switch would also be one more hole for chalk and one more thing for setters to forget.
+
+Ship mode covers storage, shipping and tags pulled at reset:
+
+- **Enter:** hold **✓ + ▼ for 5 s**. The tag draws an "Off" screen (with tag ID and battery level), powers down the accelerometer and EPD rail, stops advertising and goes to nRF System OFF with GPIO wake on the buttons. The "Off" image stays on the e‑paper, so you can tell an off tag from a dead one.
+- **Wake:** hold **any button for 2 s**. System OFF wakes on the first edge; firmware checks the button is still held 2 s later and goes straight back to System OFF if not, so a knock in a bin doesn't wake it.
+- **First power‑up:** tags ship with a plastic pull‑tab between the cell and its contact, so nothing drains before install. Pull the tab, the tag boots to Unassigned.
+- The setter app can also send a tag to ship mode over a signed GATT write (later; not in the protocol yet).
+
+{: .guess }
+System OFF current on nRF52 is ~0.4 µA plus leakage, so a CR2450 should lose well under 1% a year in ship mode. The 5 s and 2 s holds are first guesses to tune on the prototype.
+
 ## Charging options
 
 | Option | Setter effort | Cost | Verdict |
