@@ -6,7 +6,7 @@ nav_order: 2
 # Product renders
 {: .no_toc }
 
-Every image on this page is rendered from the Onshape model (currently version V17), so it matches the CAD: the printed parts and the bought hardware, in their CAD positions. Only the wall, holds and lighting are scene dressing.
+Every image on this page is rendered from the Onshape model (currently version V18), so it matches the CAD: the printed parts and the bought hardware, in their CAD positions. Only the wall, holds and lighting are scene dressing.
 
 1. TOC
 {:toc}

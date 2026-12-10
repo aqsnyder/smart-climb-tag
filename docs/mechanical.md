@@ -53,6 +53,8 @@ Magnet‑only makes tags easier to pocket. If theft is a problem at this gym (Q�
 
 The battery door faces the base, so nobody on the mat can open it. Pulling the tag off the wall is the only way in.
 
+**Shell alignment (V13 lip, V18 key):** the back shell's 0.8 mm lip slides inside the front-shell wall, so the halves centre themselves and the screws only clamp. Since V18 one tab inside the front-shell rim at +y drops into a notch in the lip, so the halves go together one way only, with the screw holes lined up. A small tick on the outside of both shells at the same spot lets you line them up by eye first.
+
 **Battery door (V14, Aaron 12/10):** a quarter‑turn bayonet, since a printed press fit wears out after a few swaps. The door is a flat Ø26 × 2 mm disc, flush with the tag back, with two lugs (30° wide, 1 mm radial, 0.75 mm tall) on its inner edge. Drop it in with the lugs in the two notches, push, and turn 90° with a coin in the slot (1.9 × 1.2 mm deep since V17, so a quarter's edge or a flat screwdriver bites). The lugs run in a groove behind a 1.2 mm lip of the back shell and stop against the end of the groove; just before the stop they ride over a small rounded ridge (0.35 mm), which clicks and keeps the door shut. The coin cell's spring contact pushes the door outward, which loads the lug against the lip and the ridge. No O‑ring: the tag lives indoors (Aaron). It's a set of lugs, not a helical thread, so it prints cleanly at this size: the door prints inner face down (lugs on the plate), and the groove in the back shell is a 1 mm bridge. *Guess:* lug size and ridge height need a test print and 50 or so open/close cycles.
 
 ## Buttons and sealing

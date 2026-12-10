@@ -2,7 +2,7 @@
  "source": {
   "onshape_document": "d04091a63351f1b3ff3ee3be",
   "element": "15bdec0e9a38072be9418483",
-  "version": "7634a419c29fa3ca0db74baf",
+  "version": "90b6fd7911ca8c35f01effd2",
   "generated_by": "mechanical/ecad/export_interface.py",
   "units": "mm",
   "frame": "front view (display side), tag centre = 0,0; z = height above the wall in the Assembled layout"
@@ -326,6 +326,20 @@
      "r_inner": 32.05
     },
     "max_depth": 0.7
+   },
+   {
+    "region": "shell clocking key (front shell tab with a 45 deg underside, at +y)",
+    "sector": {
+     "x": 0.0,
+     "y": 0.0,
+     "r_inner": 32.4,
+     "deg": [
+      85.5,
+      94.5
+     ]
+    },
+    "max_depth": 0.0,
+    "note": "V18+: tab from KEY_R0 32.5 out to the wall, 0.2 mm under the board edge at r 33; keep the board bottom clear here"
    },
    {
     "region": "M2 screw shanks",
