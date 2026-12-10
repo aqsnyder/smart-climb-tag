@@ -4,7 +4,7 @@
 
 Every change goes in as a new Onshape version, and the STLs here are re-exported from that version. The version history in Onshape is the change log for the geometry. [`tag_parts.py`](tag_parts.py) is the earlier CadQuery version, kept for reference only.
 
-Materials are set in Onshape: PETG for the base, shells and door; PLA for the start chips (print the bezel ring in PETG so the snap bead flexes); TPU 95A for the button caps; clear polycarbonate for the lens. The lens is 33.8 × 33.8 × 0.8 mm, cut from sheet rather than printed, so it has no STL.
+Materials are set in Onshape: PETG for the base, shells and door; PLA for the start chips (print the bezel ring in PETG; it is tougher than PLA); TPU 95A for the button caps; clear polycarbonate for the lens. The lens is 33.8 × 33.8 × 0.8 mm, cut from sheet rather than printed, so it has no STL.
 
 All dimensions are first guesses. **Print one set and check the fits before printing more.**
 
@@ -13,7 +13,7 @@ All dimensions are first guesses. **Print one set and check the fits before prin
 | `base.stl` | 1 per wall spot | PETG / ASA | Flat side down | 1 countersunk #10 / 5 mm wood screw. Pockets take 4 magnets or 4 steel discs |
 | `tag_back_shell.stl` | 1 | PETG / ASA | Back face down | 4 magnet pockets open to the back; glue the magnets in |
 | `tag_front_shell.stl` | 1 | PETG / ASA | Face down | No supports (V14) |
-| `bezel_ring.stl` | 1 | PETG in route colour | Bottom down | Sits on the front shell's 45° cone, flush with the side wall; 4 snap tabs hook under the face lip. Pry off at the notch in its bottom edge. Print one per hold colour |
+| `bezel_ring.stl` | 1 | PETG in route colour | Bottom down | Twist‑lock (V16): drop on with the 3 lugs in the shell slots, turn 30° clockwise until it clicks. Turn back to remove. Print one per hold colour |
 | `battery_door.stl` | 1 | PETG | Inner face (lugs) down | Quarter‑turn bayonet: lugs into the notches, push, turn 90° with a coin until it clicks |
 | `button_cap_tpu.stl` | 4 | TPU 95A, dark | Dome tip down, plunger up | The plunger is sized to stop 0.1 mm above a 5 mm snap dome on a PCB whose top face is 2.5 mm above the shell joint |
 | `button_mark_tpu.stl` | 4 | TPU 95A, contrast colour (white/orange) | Same coordinates as the cap | Inlay dot in the cap tip. Load it with the cap as one object (see below) |
@@ -47,7 +47,7 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 3. Pull‑off force feels right (target ≥ 30 N, which is about a 3 kg pull). Too strong: use steel discs in the base. Too weak: use magnets in both.
 4. The lens sits flush in its pocket, and the 1.54" e‑paper active area is centred in the window.
 5. Button caps move freely and click the domes on your PCB or perfboard.
-6. The bezel ring snaps on, stays on when shaken, and pries off with a fingernail.
+6. The bezel ring drops on, twists 30° to a click and a stop, doesn't rattle, and twists back off.
 7. (V13) The back-shell lip slides into the front shell by hand and the halves sit centred with no rock before the screws go in.
 8. (V14) The battery door drops in, turns 90° with a coin, clicks shut, and survives 50 open/close cycles without the lugs or the ridge wearing smooth.
 

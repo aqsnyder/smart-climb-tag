@@ -258,8 +258,8 @@ def v_exploded(version):
         ("Clear lens", at(-16.4, -8, 15.4, "Lens", E, L), "L"),
         ("TPU button cap + plunger nub", at(25.5 + 3.8, 0, 14.9, "Button cap", E, L), "R"),
         ("Contrast dot (second filament)", at(0, -25.5, 16.3, "Button mark", E, L), "R"),
-        ("Front shell: bezel step, snap groove, panel ribs", at(-32.3, 4, 16.0, "Tag front shell", E, L), "L"),
-        ("Snap-on colour bezel (PETG)", at(31, -17, 17.0, "Bezel ring", E, L), "R"),
+        ("Front shell: bezel slots + grooves, panel ribs", at(-32.3, 4, 16.0, "Tag front shell", E, L), "L"),
+        ("Twist-lock colour bezel (PETG)", at(33.5, -20, 16.0, "Bezel ring", E, L), "R"),
     ]
     annotate(OUT / "exploded-v3.jpg", cam, pts)
     caption(OUT / "exploded-v3.jpg", f"Rendered from Onshape version {version[:8]}")
