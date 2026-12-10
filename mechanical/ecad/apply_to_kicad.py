@@ -289,6 +289,22 @@ def place(board, iface):
     return moved
 
 
+def fit_stackup(path, total):
+    """Make the physical stackup add up to the board thickness: the core takes the difference.
+    (SetBoardThickness leaves the stackup's dielectric at the template's 1.51 mm.)"""
+    import re
+    txt = open(path).read()
+    m = re.search(r"\(stackup(.*?)\n\t\t\)", txt, re.S)
+    body = m.group(1)
+    layers = re.findall(r'\(layer "([^"]+)"\s*\(type "([^"]+)"\)(?:\s*\(color "[^"]*"\))?\s*\(thickness ([0-9.]+)\)', body)
+    other = sum(float(t) for n, ty, t in layers if not n.startswith("dielectric"))
+    diel = [n for n, ty, t in layers if n.startswith("dielectric")]
+    core = round((total - other) / len(diel), 4)
+    for n in diel:
+        body = re.sub(r'(\(layer "%s"\s*\(type "[^"]+"\)\s*\(thickness )[0-9.]+' % n, r"\g<1>%g" % core, body)
+    open(path, "w").write(txt[:m.start(1)] + body + txt[m.end(1):])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("board")
@@ -303,6 +319,7 @@ def main():
     if a.place:
         msg += "; placed %s" % (", ".join(place(board, iface)) or "nothing (no SW1..4/J1 on the board yet)")
     board.Save(a.board)
+    fit_stackup(a.board, iface["board"]["thickness"])
     print(msg)
 
 
