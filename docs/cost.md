@@ -45,9 +45,9 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Stencil | 20 *guess* |
 | Distributor + Good Display shipping | 65 *guess* |
 | Extra panels and modules for rework | 30 *guess* |
-| Polycarbonate lens film (Zoro) + 3M 468MP tape (Uline) for lens frames | 37 |
+| Polycarbonate lens film (Zoro) + 3M 468MP sheets (CS Hyde) for lens frames | 25 |
 | Snaptron shipping | 15 |
-| **Pilot total** | **≈ 812** (≈ $32 per working tag) |
+| **Pilot total** | **≈ 799** (≈ $32 per working tag) |
 
 {: .guess }
 Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
@@ -82,7 +82,7 @@ This is above the ≤ $15 target in C‑1; the module and panel quotes decide wh
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 812 | See above |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 799 | See above |
 
 ## Pricing sanity check
 
