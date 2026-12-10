@@ -91,6 +91,12 @@ const DETENT_RAD = 2.0;      // detent bump base radius: wide rounded bump, was 
 const DETENT_H = 0.8;        // bump height above the base floor
 const LIP_T = 0.8;           // shell alignment lip: height of the back-shell spigot into the front shell
 const LIP_CLR = 0.15;        // radial clearance between the lip and the front-shell wall
+// shell clocking key (V18, Aaron 12/10: the halves only lined up with the screws by guesswork). One tab inside the
+// front-shell rim drops into one notch in the back-shell lip, at +y ("up", same side as the base's up notch).
+const KEY_ANG = 90;
+const KEY_W = 7;             // tab width, degrees (4.0 mm at the wall); the notch is 0.5 deg wider each side (~0.3 mm)
+const KEY_R0 = 32.5;         // tab inner radius; 45 deg underside from LIP_T up to the wall clears the PCB edge (r 33)
+const MARK_D = 0.4;          // outside tick across the joint at KEY_ANG, so the halves can be lined up by eye first
 const SCREW_HOLE = 5.2;
 const CSK_D = 10.5;
 
@@ -278,6 +284,10 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     joinAll(context, pid, "p");
     filletAt(context, o, pid, "Back", [[tagR, 0, 0]], 1.0);
     filletAt(context, o, pid, "Lip", [[lo, 0, BACK_H + LIP_T]], 0.4);   // lead-in
+    // clocking notch through the lip for the front shell's key tab, plus the outside tick mark
+    sector(context, o, pid + "c5" + "key", lo - MIN_FEAT - 0.2, lo + 0.2, KEY_ANG - KEY_W / 2 - 0.5, KEY_ANG + KEY_W / 2 + 0.5, BACK_H, BACK_H + LIP_T + 1);
+    cuboid(context, o, pid + "c5" + "tick", -0.6, tagR - MARK_D, BACK_H - 1.5, 0.6, tagR + 1, BACK_H + 1);   // at +y (KEY_ANG 90)
+    cutNs(context, pid, "c5");
 }
 
 function buildFront(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
@@ -365,6 +375,17 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
         bh = append(bh, [b[0], b[1], bodyH]);
     filletAt(context, o, pid, "Btn", bh, 1.0);   // finger lead-in to the recessed cap
     filletAt(context, o, pid, "LipIn", [[tagR - WALL, 0, 0]], 0.3);   // lead-in for the back-shell alignment lip
+    // clocking key tab: fills the lip gap at KEY_ANG for LIP_T, then a 45 deg underside up to the wall (prints face
+    // down, so that face would otherwise overhang); r - z = KEY_R0 - LIP_T on the underside
+    const kt = tagR - WALL + 0.3;
+    sector(context, o, pid + "key", KEY_R0, kt, KEY_ANG - KEY_W / 2, KEY_ANG + KEY_W / 2, 0, LIP_T + kt - KEY_R0);
+    fCone(context, pid + "keyc", { "bottomCenter" : o + p3(0, 0, LIP_T - 0.01), "topCenter" : o + p3(0, 0, LIP_T + 2),
+                "bottomRadius" : mm(KEY_R0 - 0.01), "topRadius" : mm(KEY_R0 + 2) });
+    opBoolean(context, pid + "keySub", { "tools" : qCreatedBy(pid + "keyc", EntityType.BODY), "targets" : qCreatedBy(pid + "key", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION });
+    joinAll(context, pid, "k");
+    cuboid(context, o, pid + "c6" + "tick", -0.6, tagR - MARK_D, -1, 0.6, tagR + 1, 1.5);   // outside tick at +y (KEY_ANG 90)
+    cutNs(context, pid, "c6");
 }
 
 function buildDoor(context is Context, o is Vector, pid is Id)

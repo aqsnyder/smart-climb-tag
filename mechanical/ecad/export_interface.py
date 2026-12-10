@@ -142,9 +142,11 @@ for f in back["faces"]:
     if not (pcb_bot - 3 < z < pcb_bot - 0.01):
         continue
     edges = {e["id"]: e for e in back["edges"]}
-    rs = round_circles([[edges[c["edgeId"]] for c in lp["coedges"]] for lp in f["loops"]])
-    rs = [r for x, y, r in rs if abs(x) < 1e-3 and abs(y) < 1e-3]
-    if len(rs) == 2 and max(rs) - min(rs) < 2:
+    # arcs centred on the tag; V18+ the lip has a clocking notch, so its loop is arcs + 2 radial lines
+    arcs = [circle_of(edges[c["edgeId"]]["geometry"]) for lp in f["loops"] for c in lp["coedges"]
+            if "Arc" in edges[c["edgeId"]]["geometry"]["btType"]]
+    rs = sorted({round(r, 3) for (x, y), r in arcs if abs(x) < 1e-3 and abs(y) < 1e-3})
+    if len(arcs) >= 2 and len(rs) == 2 and max(rs) - min(rs) < 2:
         lip = {"r_inner": min(rs), "z_top": round(z, 3)}
 pin_tips = sorted(round_circles([lp for f in planar_faces(front, -1, pcb_bot - 0.4) for lp in f]))
 
@@ -173,7 +175,21 @@ for f in front["faces"]:
 _bz = sorted({round(f["surface"]["origin"]["z"] * 1000, 3) for f in back["faces"]
               if f.get("surface", {}).get("type") == "PLANE" and abs(f["surface"]["normal"]["z"]) > 0.99})
 _rim = max(z for z in _bz if z < pcb_bot - 1)        # back shell top rim
-back_floor = max(z for z in _bz if z < _rim - 0.1)   # inside floor of the back shell
+# inside floor: the +z face pierced by the cell bore (a centred circle well inside the wall); this skips small
+# outside faces such as the V18 joint tick mark
+_be = {e["id"]: e for e in back["edges"]}
+def _has_centre_hole(f):
+    for lp in f["loops"]:
+        for c in lp["coedges"]:
+            g = _be[c["edgeId"]]["geometry"]
+            if "Arc" in g["btType"]:
+                (x, y), r = circle_of(g)
+                if abs(x) < 1e-3 and abs(y) < 1e-3 and r < 20:
+                    return True
+    return False
+back_floor = max(round(f["surface"]["origin"]["z"] * 1000, 3) for f in back["faces"]
+                 if f.get("surface", {}).get("type") == "PLANE" and f["surface"]["normal"]["z"] > 0.99
+                 and round(f["surface"]["origin"]["z"] * 1000, 3) < _rim - 0.1 and _has_centre_hole(f))
 ctr = lambda b: [round((b["lowX"] + b["highX"]) / 2, 3), round((b["lowY"] + b["highY"]) / 2, 3)]
 rect = lambda b: [b["lowX"], b["lowY"], b["highX"], b["highY"]]
 
@@ -218,6 +234,9 @@ data = {
                     "max_depth": round(pcb_bot - cell["highZ"], 3)},
                    *([{"region": "shell alignment lip (back shell, under the board edge)", "annulus": {"x": 0.0, "y": 0.0, "r_inner": lip["r_inner"]},
                        "max_depth": round(pcb_bot - lip["z_top"], 3)}] if lip else []),
+                   {"region": "shell clocking key (front shell tab with a 45 deg underside, at +y)",
+                    "sector": {"x": 0.0, "y": 0.0, "r_inner": 32.4, "deg": [85.5, 94.5]}, "max_depth": 0.0,
+                    "note": "V18+: tab from KEY_R0 32.5 out to the wall, 0.2 mm under the board edge at r 33; keep the board bottom clear here"},
                    {"region": "M2 screw shanks", "circles": [{"x": ctr(b)[0], "y": ctr(b)[1], "r": 1.5} for b in m2], "max_depth": 0.0}],
     },
 }
