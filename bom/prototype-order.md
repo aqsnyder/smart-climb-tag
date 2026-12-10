@@ -39,13 +39,13 @@ Aaron placed these orders on 12/10. Totals include shipping and tax.
 | DigiKey Marketplace (Snaptron) | Web ID 380588765 / SO 103491589 | GX05300 snap domes | 100 | 37.99 | 56.16 | Ships in ~14 days |
 | Zoro | WB2918997698 | M2 × 10 screws 25‑pack, PORON 1/32" sheet, PC film 0.030" | 2 + 1 + 1 | 40.76 | 46.50 | Dec 14; foam Dec 28 |
 | CS Hyde | (online order, 12/10) | 3M 468MP 12 × 12 in sheet | 1 | 6.12 | 28.27 (shipping is an estimate) | 3 business days |
-| Amazon | – | CR2450 cells | ? | ? | ? | – |
-| **Total** | | | | **147.91** | **223.86** + cells | |
+| Amazon | 111‑4619988‑1441855 | Philips CR2450 5‑pack | 5 | 10.59 | 10.59 | Dec 11 |
+| **Total** | | | | **158.50** | **234.45** | |
 
 Differences from the list above:
 - **E‑paper panels: 3 ordered, list says 7.** That covers 3 tags with no spares; order 2–4 more for 5 tags.
 - **Magnets: 24 ordered, list says 30.** That is 20 for the tags plus 4 spares, but not enough to swap magnets into the bases if the steel‑disc pull test is weak.
 - **Screws:** 2 packs (50). Inferred from the Zoro subtotal ($9.59 × 2 + $9.19 + $12.39 = $40.76); the confirmation doesn't itemise.
 - **3M 468MP:** 1 sheet, not 2. One sheet still gives ~60 frames.
-- **CR2450:** bought on Amazon; no confirmation in the repo.
+- **CR2450:** one Philips 5‑pack from Amazon instead of 2 Panasonic 5‑packs from Zoro: one cell per tag, no spares.
 - **Wall screws:** not ordered; use the gym's stock.
