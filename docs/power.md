@@ -100,4 +100,5 @@ Go with **A** for v1. The tag reports battery level in its advertising, the app 
 - E‑paper FPC connector (24‑pin, 0.5 mm) at the top edge; the panel folds over the board.
 - Tag‑Connect TC2030 pads for SWD; test points for VBAT, VDD and the EPD rail.
 - Reverse‑polarity protection on the battery (P‑FET, no diode drop).
+- Coin cell contacts (Aaron 12/09): no SMD holder. The CR2450 loads through the battery door, negative face up, 1.0 mm below the board. Put a centre spring contact on the negative face and a side finger on the can wall (positive) on the PCB bottom. A reversed cell touches only positive, so it can't short. Part not chosen; see `mechanical/ecad/board_interface.json`.
 - Mounting holes / bosses come from the enclosure CAD.

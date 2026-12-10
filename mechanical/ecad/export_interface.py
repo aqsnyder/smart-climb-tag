@@ -128,8 +128,10 @@ fpc_slot = [b for b in slots if (b[2] - b[0]) >= 3]
 # ---- shells: clamp pads (front, at PCB top), posts (back, at PCB bottom), pins (front)
 front = details(pid("Tag front shell")[0])
 back = details(pid("Tag back shell")[0])
-pads = sorted(c for c in round_circles([lp for f in planar_faces(front, -1, pcb_top) for lp in f]) if abs(c[2] - 1.8) < 0.05)
-posts = sorted(round_circles([lp for f in planar_faces(back, 1, pcb_bot) for lp in f]))
+_top = round_circles([lp for f in planar_faces(front, -1, pcb_top) for lp in f])
+pads = sorted(c for c in _top if abs(c[2] - 1.8) < 0.05)
+bosses = sorted(c for c in _top if c[2] > 2.0)
+posts = sorted(c for c in round_circles([lp for f in planar_faces(back, 1, pcb_bot) for lp in f]) if c[2] > 1.5)
 pin_tips = sorted(round_circles([lp for f in planar_faces(front, -1, pcb_bot - 0.4) for lp in f]))
 
 # ---- hardware around the board
@@ -161,15 +163,16 @@ data = {
     "board": {"outline": {"shape": "circle", "radius": outline_r}, "thickness": round(pcb_top - pcb_bot, 3),
               "z_bottom": pcb_bot, "z_top": pcb_top, "edge_cuts_dxf": "board_outline.dxf"},
     "mechanical_holes": {
-        "shell_screw_clearance": [{"x": x, "y": y, "r": r, "note": "front-shell boss + M2 screw pass through; no copper within 0.5 mm"} for x, y, r in screw_holes],
+        "shell_screw_clearance": [{"x": x, "y": y, "r": r, "note": "M2 clearance; board is clamped here between the front-shell boss (top) and a back-shell post (bottom), keep both sides bare to the boss radius + 0.5 mm"} for x, y, r in screw_holes],
         "locating_pin_hole": [{"x": x, "y": y, "r": r, "note": "round datum hole for the front-shell pin"} for x, y, r in pin_hole],
         "locating_pin_slot": [{"bbox": b, "note": "slot along the radius, second pin"} for b in pin_slot],
         "fpc_slot": [{"bbox": b, "note": "e-paper FPC passes down through here"} for b in fpc_slot],
     },
     "clamp": {"front_pads_on_top": [{"x": x, "y": y, "r": r} for x, y, r in pads],
               "back_posts_on_bottom": [{"x": x, "y": y, "r": r} for x, y, r in posts],
+              "screw_bosses_on_top": [{"x": x, "y": y, "r": r} for x, y, r in bosses],
               "pins": [{"x": x, "y": y, "r": r} for x, y, r in pin_tips],
-              "rule": "bare board (no copper, no parts) under each pad and post, pad radius + 0.5 mm"},
+              "rule": "bare board (no copper, no parts) under each pad, boss and post, radius + 0.5 mm"},
     "buttons": [{"x": c[0], "y": c[1], "dome_d": round(d["highX"] - d["lowX"], 3), "dome_top_z": d["highZ"],
                  "note": "4-leg metal snap dome pad, centre contact + ring; cap plunger lands here"}
                 for d in domes for c in [ctr(d)]],
@@ -179,7 +182,7 @@ data = {
     "foam_pad_top": {"bbox": rect(foam), "z": [foam["lowZ"], foam["highZ"]],
                      "rule": "no top-side parts under the foam pad"},
     "coin_cell": {"centre": ctr(cell), "d": round(cell["highX"] - cell["lowX"], 3), "z": [cell["lowZ"], cell["highZ"]],
-                  "note": "CR2450 sits on the battery door below the board; contacts must bridge the gap to the PCB bottom (open item)"},
+                  "note": "CR2450 sits on the battery door below the board, negative face up. Contacts on the PCB bottom: a centre spring on the negative face and a side finger on the can wall (positive); a reversed cell then touches only positive, so it cannot short. Parts not chosen."},
     "height_keepouts": {
         "top": [{"region": "general", "max_height": round(ceiling - pcb_top, 3)},
                 {"region": "foam pad", "bbox": rect(foam), "max_height": 0.0},
@@ -226,13 +229,13 @@ box(rect(foam), fill="#1f2a24")
 box(rect(zif), outline="#ffcc33", width=3)
 for b in fpc_slot + pin_slot: box(b, fill="white")
 for x, y, r in holes: circ(x, y, r, fill="white")
-for x, y, r in pads: circ(x, y, r + 0.5, outline="#ff6b6b", width=3)
+for x, y, r in pads + bosses: circ(x, y, r + 0.5, outline="#ff6b6b", width=3)
 for dm in domes: c = ctr(dm); circ(c[0], c[1], (dm["highX"] - dm["lowX"]) / 2, fill="#d9dde3")
 for cp in caps: c = ctr(cp); circ(c[0], c[1], (cp["highX"] - cp["lowX"]) / 2, outline="#9ad0ff", width=2)
 c = ctr(cell); circ(c[0], c[1], (cell["highX"] - cell["lowX"]) / 2, outline="#ffffff", width=2)
 d.text((20, 20), f"Board interface from Onshape {V[:8]} (front view, mm grid 12 px)", font=f, fill="black")
 legend = [("#1f2a24", "foam pad: no top parts"), ("#cccccc", "e-paper outline"), ("#ffcc33", "FPC connector (bottom)"),
-          ("#ff6b6b", "clamp pad/post: bare board"), ("#9ad0ff", "button cap"), ("#d9dde3", "snap dome pad"), ("#ffffff", "coin cell (below)")]
+          ("#ff6b6b", "clamp pad, boss, post: bare board"), ("#9ad0ff", "button cap"), ("#d9dde3", "snap dome pad"), ("#ffffff", "coin cell (below)")]
 for i, (col, t) in enumerate(legend):
     d.rectangle([20, 830 - i * 22, 34, 844 - i * 22], fill=col, outline="black"); d.text((42, 830 - i * 22), t, font=f, fill="black")
 im.save(HERE / "board_interface.png")

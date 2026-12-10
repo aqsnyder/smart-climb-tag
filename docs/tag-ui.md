@@ -82,4 +82,4 @@ The histogram always shows the setter grade ±3 steps, clipped to the scale.
 
 - The colour name is always written in text, so colour‑blind climbers don't depend on the bezel ring.
 - High contrast black on white; no grey text smaller than 12 px.
-- Buttons have raised shapes (▲ ▼ ✓) you can find by touch.
+- Buttons sit at the four edge midpoints, so you find them by touch; their roles are drawn on the screen beside them, and the caps carry only a plain dot (D‑16).
