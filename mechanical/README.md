@@ -1,10 +1,10 @@
 # Printable prototype parts
 
-**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V4 snap lead-ins, button marks, purchase info** (`24a90eac41168c56120d9be5`). Get STEP files straight from Onshape (right-click a part → Export).
+**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V12 PCB sandwich clamp** (`8da0325e68dabc0a496ce1a9`). Get STEP files straight from Onshape (right-click a part → Export).
 
 Every change goes in as a new Onshape version, and the STLs here are re-exported from that version. The version history in Onshape is the change log for the geometry. [`tag_parts.py`](tag_parts.py) is the earlier CadQuery version, kept for reference only.
 
-Materials are set in Onshape: PETG for the base, shells and door; PLA for the start chips (print the bezel ring in PETG so the snap bead flexes); TPU 95A for the button caps; clear polycarbonate for the lens. The lens is 32.8 × 32.8 × 0.8 mm, cut from sheet rather than printed, so it has no STL.
+Materials are set in Onshape: PETG for the base, shells and door; PLA for the start chips (print the bezel ring in PETG so the snap bead flexes); TPU 95A for the button caps; clear polycarbonate for the lens. The lens is 33.8 × 33.8 × 0.8 mm, cut from sheet rather than printed, so it has no STL.
 
 All dimensions are first guesses. **Print one set and check the fits before printing more.**
 
@@ -32,7 +32,7 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 | 4 | Tag magnets | [K&J D62‑N52](https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet), 3/8 × 1/8 in (9.5 × 3.2 mm) N52 | Glue in |
 | 4 | Base steel discs | 10 × 3 mm (or 3/8 × 1/8 in) zinc‑plated steel discs. Fallback if the pull test is weak: the same magnet, polarity **attracting** the tag's | Press in flush |
 | 1 | Wood screw | #10 × 1‑1/4 in flat head (82°), any hardware store | Base to wall |
-| 3 | Shell screws | Black‑oxide M2 × 10 thread‑forming screws for plastic, pan head, from [McMaster PT‑style screws](https://www.mcmaster.com/pt-style-screws) | Join the shells from the back, at 45° |
+| 3 | Shell screws | Black‑oxide M2 × 10 thread‑forming screws for plastic, pan head, from [McMaster PT‑style screws](https://www.mcmaster.com/pt-style-screws) | Join the shells from the back, at 120° |
 | 4 | Snap domes | [Snaptron GX05300](https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493) (5 mm, 4‑leg), *guess* at the force: check the datasheet | Button click. Low‑profile SMD tact switches as a fallback |
 | 1 | Coin cell | CR2450 (Panasonic, Renata, Energizer) | |
 | 1 | Lens | 0.030 in (0.76 mm) clear polycarbonate sheet, [McMaster](https://www.mcmaster.com/products/polycarbonate-sheets/), cut to 33.8 × 33.8 mm with R1.5 corners | Stick to the shell with a 3M 468MP adhesive frame (0.13 mm) |
