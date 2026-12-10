@@ -163,6 +163,13 @@ cell = bboxes("HW CR2450")[0]
 lens = bboxes("Lens")[0]
 m2 = bboxes("HW M2x10")
 ceiling = epd["highZ"]  # the panel sits against the lens, at the shell ceiling
+# front shell inner wall turns 45 deg inward above the PCB (V14+): cone whose top circle is on the ceiling
+chamfer = None
+for f in front["faces"]:
+    sf = f.get("surface", {})
+    if sf.get("type") == "CONE" and abs(sf["origin"]["z"] * 1000 - ceiling) < 0.01:
+        chamfer = (round(sf["radius"] * 1000, 3), round(sf["origin"]["z"] * 1000, 3))   # (r at the ceiling, ceiling z)
+
 _bz = sorted({round(f["surface"]["origin"]["z"] * 1000, 3) for f in back["faces"]
               if f.get("surface", {}).get("type") == "PLANE" and abs(f["surface"]["normal"]["z"]) > 0.99})
 _rim = max(z for z in _bz if z < pcb_bot - 1)        # back shell top rim
@@ -202,7 +209,10 @@ data = {
                 {"region": "foam pad", "bbox": rect(foam), "max_height": 0.0},
                 {"region": "e-paper panel outside the foam", "bbox": rect(epd), "max_height": round(epd["lowZ"] - pcb_top, 3)},
                 {"region": "button caps (plunger + flange)", "circles": [{"x": ctr(c)[0], "y": ctr(c)[1], "r": round((c["highX"] - c["lowX"]) / 2, 3)} for c in caps],
-                 "max_height": round(min(c["lowZ"] for c in caps) - pcb_top, 3), "note": "only the dome itself inside the cap radius"}],
+                 "max_height": round(min(c["lowZ"] for c in caps) - pcb_top, 3), "note": "only the dome itself inside the cap radius"},
+                *([{"region": "board edge under the front shell's 45 deg inner wall", "annulus": {"x": 0.0, "y": 0.0, "r_inner": chamfer[0]},
+                    "max_height": f"{round(chamfer[1] + chamfer[0] - pcb_top, 3)} - r (mm, r = distance from the tag centre)",
+                    "at_board_edge": round(chamfer[1] + chamfer[0] - pcb_top - outline_r, 3)}] if chamfer else [])],
         "bottom": [{"region": "general", "max_depth": round(pcb_bot - back_floor, 3)},
                    {"region": "over the coin cell", "circle": {"x": ctr(cell)[0], "y": ctr(cell)[1], "r": round((cell["highX"] - cell["lowX"]) / 2 + 0.5, 3)},
                     "max_depth": round(pcb_bot - cell["highZ"], 3)},

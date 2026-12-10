@@ -12,9 +12,9 @@ All dimensions are first guesses. **Print one set and check the fits before prin
 |---|---|---|---|---|
 | `base.stl` | 1 per wall spot | PETG / ASA | Flat side down | 1 countersunk #10 / 5 mm wood screw. Pockets take 4 magnets or 4 steel discs |
 | `tag_back_shell.stl` | 1 | PETG / ASA | Back face down | 4 magnet pockets open to the back; glue the magnets in |
-| `tag_front_shell.stl` | 1 | PETG / ASA | Face down | Supports needed only under the bezel step ledge (touching build plate) |
-| `bezel_ring.stl` | 1 | PETG in route colour | Flat | Snaps onto the front shell step: the bead has a 45° ramp underneath and the step has a 0.4 mm chamfer, so it presses on easily; the bead top is square so it holds. Pry off with a fingernail. Print one per hold colour |
-| `battery_door.stl` | 1 | PETG | Flat | Press fit, coin slot to pry out |
+| `tag_front_shell.stl` | 1 | PETG / ASA | Face down | No supports (V14) |
+| `bezel_ring.stl` | 1 | PETG in route colour | Bottom down | Sits on the front shell's 45° cone; 4 snap tabs hook under the face lip. Pry off at the shadow line under its edge. Print one per hold colour |
+| `battery_door.stl` | 1 | PETG | Inner face (lugs) down | Quarter‑turn bayonet: lugs into the notches, push, turn 90° with a coin until it clicks |
 | `button_cap_tpu.stl` | 4 | TPU 95A, dark | Dome tip down, plunger up | The plunger is sized to stop 0.1 mm above a 5 mm snap dome on a PCB whose top face is 2.5 mm above the shell joint |
 | `button_mark_tpu.stl` | 4 | TPU 95A, contrast colour (white/orange) | Same coordinates as the cap | Inlay dot in the cap tip. Load it with the cap as one object (see below) |
 | `start_chip_S.stl` / `start_chip_TOP.stl` | as needed | PLA / PETG in route colour | Flat | Small countersunk wood screw. Swap filament at the letter height for two colours |
@@ -49,10 +49,11 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 5. Button caps move freely and click the domes on your PCB or perfboard.
 6. The bezel ring snaps on, stays on when shaken, and pries off with a fingernail.
 7. (V13) The back-shell lip slides into the front shell by hand and the halves sit centred with no rock before the screws go in.
+8. (V14) The battery door drops in, turns 90° with a coin, clicks shut, and survives 50 open/close cycles without the lugs or the ridge wearing smooth.
 
 The Onshape model's Assembled layout also shows the hardware as grey "HW" parts (magnets, screws, CR2450, PCB envelope, snap domes and an e‑paper envelope), so you can check clearances. An interference check in V3 finds only the M2 screws in their pilot holes, which is intended.
 
 ## Differences from the concept renders
 
-- **Battery door:** a press fit instead of a twist lock.
+- **Battery door:** a two‑lug quarter‑turn bayonet (V14), not a threaded twist lock.
 - **No anti‑rotation spurs** on the base back, since they would need supports. Add double‑sided tape or a second screw if the base spins.
