@@ -1,6 +1,8 @@
 # Onshape model
 
-**V15 `9d59ce75b0e971c1b4934574` (12/10, latest):** flush bezel joint (Aaron's pick): the front-shell cone stops 1 mm in from the side wall, leaving a 1 mm ledge the ring's flat bottom sits on, flush with the wall (`BZ_LEDGE`). Pry notch (5 mm × 0.8 mm) in the ring's bottom edge under the 45° tab.
+**V16 `798770016edf58db974b6f9b` (12/10, latest): twist‑lock bezel** after the V15 snap failed on the print. A stiff 2 mm ring sits outside the front shell's top edge; 3 lugs (`BZ_LOCK`, 25°) go down entry slots and turn 30° clockwise into L‑grooves (flat top, 45° floor) past a detent bump (0.45 mm on the groove root) to a stop. The V14/V15 cone, ledge, face lip and snap tabs are gone; the shell's top outer edge has a 0.6 mm 45° chamfer under the ring flange. Checked by boolean intersection: locked and entry positions are clear, lift‑off at the entry angle is clear, mid‑turn hits only the detent bump, and turning the wrong way is blocked. (An earlier "V16" `749d71abffe892156665f311` locked counter‑clockwise; ignore it.)
+
+**V15 `9d59ce75b0e971c1b4934574` (12/10):** flush bezel joint (Aaron's pick): the front-shell cone stops 1 mm in from the side wall, leaving a 1 mm ledge the ring's flat bottom sits on, flush with the wall (`BZ_LEDGE`). Pry notch (5 mm × 0.8 mm) in the ring's bottom edge under the 45° tab.
 
 **V14 `9dfb54c6e178e38fd91a9160` (12/10): v2 print feedback.** Battery door is a quarter‑turn bayonet (2 lugs, 90° turn, rounded detent ridge, coin slot; no O‑ring). Bezel ring sits on a 45° cone on the front shell and hooks 4 snap tabs under a 0.3 mm face lip with a 0.5 mm undercut, so the front shell prints face down with no supports; the shell's inner wall follows the cone above the PCB. Up‑mark notch across the base lip. New .fs helpers: `sector()` (sketch + extrude annular sector) and `bezelGeom()`. `export_stl.py` now flips the door (lugs on the plate).
 

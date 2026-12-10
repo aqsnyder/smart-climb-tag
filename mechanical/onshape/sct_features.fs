@@ -38,13 +38,18 @@ const LUG_T = 0.75;          // lug height, flush with the door's inner face
 const LUG_LOCK = [90, 270];  // lug centres when locked; they go in at 0 / 180 and turn 90 deg
 const DOOR_LIP = 1.2;        // shell material between the back face and the lug groove (retains the door)
 const DOOR_PLAY = 0.15;      // axial play of the lug in its groove
-const BZ_UNDER = 0.5;        // bezel snap (V14): undercut under the face lip, so 0.4 mm of tab engagement
-const BZ_LIP = 0.3;          // face lip thickness above the undercut
-const BZ_TAB_ANG = [45, 135, 225, 315];
-const BZ_TAB_W = 20;         // snap tab width, degrees
-const BZ_LEDGE = 1.0;        // V15 flush joint (Aaron 12/10): the cone stops 1 mm in from the side wall; the ring's flat
-                             // bottom sits on that ledge, flush with the wall (a 1 mm unsupported overhang, face-down print)
-const BZ_PRY_ANG = 45;       // pry notch in the ring's bottom edge, under a tab
+// colour bezel (V16, Aaron 12/10): twist-lock. A stiff ring (BZ_T thick) sits OUTSIDE the front shell's top edge; 3 lugs on
+// its inside drop down 3 entry slots in the shell wall and turn BZ_TWIST into L-grooves, past a detent bump, to a stop.
+const BZ_T = 2.0;            // ring wall outside the shell
+const BZ_CLR = 0.1;          // ring bore to shell
+const BZ_LOCK = [30, 150, 270];   // lug centres when locked (entry slots at BZ_LOCK + BZ_TWIST)
+const BZ_TWIST = 30;
+const BZ_LUG_W = 25;         // lug width, degrees
+const BZ_LUG_D = 1.0;        // lug depth into the shell wall (groove root 0.15 deeper)
+const BZ_LUG_H = 1.2;        // lug height at the root, plus a 45 deg underside
+const BZ_GTOP = 5.1;         // groove top (retention face), front-shell local z
+const BZ_TOPCH = 0.6;        // 45 deg chamfer on the shell's top outer edge; the ring's top flange sits over it
+const BZ_PROUD = 0.6;        // ring top above the shell face
 const ZC = 2.55;             // front shell: inner wall turns 45 deg inward above here (PCB top is 2.5)
 const WIN = 30.5;
 const LENS = 34.0;           // lens pocket; lens is 0.2 smaller, 1.65 mm glue land each side of the 30.5 window
@@ -121,16 +126,18 @@ function sector(context is Context, o is Vector, id is Id, r0 is number, r1 is n
     opDeleteBodies(context, id + "del", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
 }
 
-// bezel snap geometry (front-shell local z). The shell's outer edge is a 45 deg cone from the side wall up to a thin
-// face lip, so the face-down print needs no support; the ring sits on the cone and 4 tabs hook under the lip.
-function bezelGeom(tagR is number, bezelId is number) returns map
+// twist-lock bezel geometry (front-shell local z)
+function bezelGeom(tagR is number) returns map
 {
     const bodyH = FRONT_H - 0.4;
-    const rs = (bezelId - 0.2) / 2;              // face lip radius
-    const zg = bodyH - BZ_LIP;                   // underside of the lip (tabs hook here)
-    const k = rs - BZ_UNDER + zg;                // shell cone: r + z = k
-    const z1 = k - (tagR - BZ_LEDGE);             // ledge height: side wall runs straight up to here
-    return { "rs" : rs, "zg" : zg, "k" : k, "z1" : z1, "ringZ" : z1 + 0.1, "ringTop" : bodyH + 0.4 };
+    const root = tagR - BZ_LUG_D - 0.15;                // groove root radius
+    const zgb = BZ_GTOP - BZ_LUG_H - 0.2;               // groove root bottom; 45 deg floor below it: r + z = kg
+    const kg = root + zgb;
+    const lugTop = BZ_GTOP - 0.1;
+    const kl = (tagR - BZ_LUG_D) + (lugTop - BZ_LUG_H);    // lug underside: r + z = kl
+    const rb = tagR + BZ_CLR;                           // ring bore
+    return { "root" : root, "zgb" : zgb, "kg" : kg, "lugTop" : lugTop, "kl" : kl, "rb" : rb,
+             "ringZ" : kl - rb, "ringTop" : bodyH + BZ_PROUD, "ko" : tagR - BZ_TOPCH + bodyH };   // ko: top chamfer r + z = ko
 }
 
 function polar(r is number, angles is array) returns array
@@ -277,12 +284,8 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
 {
     const bodyH = FRONT_H - 0.4;
     const ceil0 = bodyH - TOP;
-    const bg = bezelGeom(tagR, bezelId);
-    cyl(context, o, pid + "main", 0, 0, tagR, 0, bg.z1);
-    fCone(context, pid + "cone", { "bottomCenter" : o + p3(0, 0, bg.z1 - 0.01), "topCenter" : o + p3(0, 0, bg.zg),
-                "bottomRadius" : mm(tagR - BZ_LEDGE), "topRadius" : mm(bg.rs - BZ_UNDER) });
-    cyl(context, o, pid + "step", 0, 0, bg.rs, bg.zg - 0.01, bodyH);
-    joinAll(context, pid, "a");
+    const bg = bezelGeom(tagR);
+    cyl(context, o, pid + "main", 0, 0, tagR, 0, bodyH);
     // hollow: straight wall past the PCB, then 45 deg inward to the ceiling, parallel to the outer cone (~1.2 mm wall)
     cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL, -1, ZC);
     fCone(context, pid + "c1" + "hollowC", { "bottomCenter" : o + p3(0, 0, ZC - 0.01), "topCenter" : o + p3(0, 0, ceil0),
@@ -293,14 +296,32 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     for (var k = 0; k < 4; k += 1)
         cyl(context, o, pid + "c1" + ("btn" ~ k), btn[k][0], btn[k][1], BTN_D / 2, -1, bodyH + 1);
     cutNs(context, pid, "c1");
-    // 0.2 mm lead-in chamfer on the face lip so the bezel tabs ride over it
-    const rs = bg.rs;
-    cyl(context, o, pid + "ch" + "o", 0, 0, rs + 1, bodyH - 0.2, bodyH + 1);
-    fCone(context, pid + "ch" + "i", { "bottomCenter" : o + p3(0, 0, bodyH - 0.21), "topCenter" : o + p3(0, 0, bodyH + 0.01),
-                "bottomRadius" : mm(rs + 0.01), "topRadius" : mm(rs - 0.21) });
+    // 45 deg chamfer on the top outer edge (prints face down; the ring's flange covers it)
+    cyl(context, o, pid + "ch" + "o", 0, 0, tagR + 1, bodyH - BZ_TOPCH - 0.01, bodyH + 1);
+    fCone(context, pid + "ch" + "i", { "bottomCenter" : o + p3(0, 0, bodyH - BZ_TOPCH - 0.02), "topCenter" : o + p3(0, 0, bodyH + 0.01),
+                "bottomRadius" : mm(tagR + 0.02), "topRadius" : mm(tagR - BZ_TOPCH - 0.01) });
     opBoolean(context, pid + "ch" + "sub", { "tools" : qCreatedBy(pid + "ch" + "i", EntityType.BODY),
                 "targets" : qCreatedBy(pid + "ch" + "o", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
     cutNs(context, pid, "ch");
+    // bezel entry slots (open to the face) and L-grooves: flat top (holds the lug), 45 deg floor (prints face down)
+    for (var a in BZ_LOCK)
+    {
+        const e = a + BZ_TWIST;   // entry is 30 deg CCW of the lock, so it locks turning clockwise seen from the front
+        sector(context, o, pid + "bz" + ("s" ~ a), bg.root, tagR + 1, e - BZ_LUG_W / 2 - 1, e + BZ_LUG_W / 2 + 1, bg.kg - tagR - 1.1, bodyH + 1);
+        sector(context, o, pid + "bz" + ("g" ~ a), bg.root, tagR + 1, a - BZ_LUG_W / 2 - 1, e + BZ_LUG_W / 2 + 1, bg.kg - tagR - 1.1, BZ_GTOP);
+    }
+    fCone(context, pid + "bzc", { "bottomCenter" : o + p3(0, 0, bg.kg - tagR - 1.2), "topCenter" : o + p3(0, 0, bg.zgb),
+                "bottomRadius" : mm(tagR + 1.2), "topRadius" : mm(bg.root) });
+    opBoolean(context, pid + "bzSub", { "tools" : qCreatedBy(pid + "bzc", EntityType.BODY), "targets" : qCreatedBy(pid + "bz", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION });
+    cutNs(context, pid, "bz");
+    // detent bumps on the groove root, just ahead of each locked lug: the stiff ring ovalises 0.3 mm to pass
+    for (var a in BZ_LOCK)
+    {
+        const ad = a + BZ_LUG_W / 2 + 2.5;
+        cyl(context, o, pid + ("bzd" ~ a), bg.root * cos(ad * degree), bg.root * sin(ad * degree), 0.45, bg.zgb - 0.3, BZ_GTOP + 0.01);
+    }
+    joinAll(context, pid, "bzd");
     const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
         cyl(context, o, pid + ("boss" ~ i), scr[i][0], scr[i][1], BOSS_R, PCB_TOP, ceil0 + 0.1);   // stops on the PCB top
@@ -368,38 +389,34 @@ function buildLens(context is Context, o is Vector, pid is Id)
     filletAt(context, o, pid, "C", [[k, k, LENS_T / 2], [-k, k, LENS_T / 2], [k, -k, LENS_T / 2], [-k, -k, LENS_T / 2]], LENS_R - 0.1);
 }
 
-function buildBezel(context is Context, o is Vector, pid is Id, tagR is number, bezelId is number)
+function buildBezel(context is Context, o is Vector, pid is Id, tagR is number)
 {
-    // V14 (Aaron 12/10): sits on the front shell's 45 deg cone; 4 snap tabs hook under the face lip.
-    // V15: its flat bottom sits on a 1 mm ledge, flush with the side wall; pry it off at the notch under one tab.
-    // Prints bottom down: the underside is a 45 deg cone, so no supports.
-    const bg = bezelGeom(tagR, bezelId);
+    // V16 twist-lock (Aaron 12/10): stiff ring around the shell's top edge, flange over the top chamfer, 3 lugs at its
+    // bottom. Drop it on with the lugs in the slots, turn 30 deg clockwise (seen from the front) past the click.
+    // Prints bottom down: lug undersides and the flange underside are 45 deg.
+    const bg = bezelGeom(tagR);
     const z0 = bg.ringZ;
     const h = bg.ringTop - z0;
-    const ku = bg.k + 0.1 - z0;                  // ring underside: r + z = ku (ring local)
-    cyl(context, o, pid + "main", 0, 0, tagR, 0, h);
-    cyl(context, o, pid + "c1" + "in", 0, 0, bezelId / 2, -1, h + 1);
-    fCone(context, pid + "c1" + "under", { "bottomCenter" : o + p3(0, 0, -1), "topCenter" : o + p3(0, 0, ku - bezelId / 2 + 0.5),
-                "bottomRadius" : mm(ku + 1), "topRadius" : mm(bezelId / 2 - 0.5) });
+    const bodyH = FRONT_H - 0.4;
+    cyl(context, o, pid + "main", 0, 0, bg.rb + BZ_T, 0, h);
+    cyl(context, o, pid + "c1" + "bore", 0, 0, bg.rb, -1, bodyH - BZ_TOPCH - z0);
+    const kf = bg.ko + 0.1 - z0;                  // flange underside r + z = kf (ring local), parallel to the shell chamfer
+    fCone(context, pid + "c1" + "fl", { "bottomCenter" : o + p3(0, 0, kf - bg.rb - 0.01), "topCenter" : o + p3(0, 0, bodyH + 0.1 - z0),
+                "bottomRadius" : mm(bg.rb + 0.01), "topRadius" : mm(kf - (bodyH + 0.1 - z0)) });
+    cyl(context, o, pid + "c1" + "in", 0, 0, tagR - BZ_TOPCH - 0.6, -1, h + 1);
     cutNs(context, pid, "c1");
-    // tabs: 0.5 mm deep teeth, square top (holds), 45 deg underside (lead-in, and prints)
-    const zt = bg.zg - 0.05 - z0;
-    const kt = ku - 0.05;
-    for (var a in BZ_TAB_ANG)
-        sector(context, o, pid + ("tab" ~ a), bg.rs - BZ_UNDER + 0.1, bezelId / 2 + 0.05, a - BZ_TAB_W / 2, a + BZ_TAB_W / 2, kt - bezelId / 2 - 0.1, zt);
-    fCone(context, pid + "c2" + "tabU", { "bottomCenter" : o + p3(0, 0, -1), "topCenter" : o + p3(0, 0, zt + 0.01),
-                "bottomRadius" : mm(kt + 1), "topRadius" : mm(kt - zt - 0.01) });
-    var tabs = qNothing();
-    for (var a in BZ_TAB_ANG)
-        tabs = qUnion([tabs, qCreatedBy(pid + ("tab" ~ a), EntityType.BODY)]);
-    opBoolean(context, pid + "c2" + "bool", { "tools" : qCreatedBy(pid + "c2" + "tabU", EntityType.BODY),
-                "targets" : tabs, "operationType" : BooleanOperationType.SUBTRACTION });
+    for (var a in BZ_LOCK)
+        sector(context, o, pid + ("lug" ~ a), tagR - BZ_LUG_D, bg.rb + 0.05, a - BZ_LUG_W / 2, a + BZ_LUG_W / 2, -0.01, bg.lugTop - z0);
+    fCone(context, pid + "c2" + "lugU", { "bottomCenter" : o + p3(0, 0, -1), "topCenter" : o + p3(0, 0, bg.lugTop - z0 + 0.01),
+                "bottomRadius" : mm(bg.kl - z0 + 1), "topRadius" : mm(bg.kl - bg.lugTop - 0.01) });
+    var lugs = qNothing();
+    for (var a in BZ_LOCK)
+        lugs = qUnion([lugs, qCreatedBy(pid + ("lug" ~ a), EntityType.BODY)]);
+    opBoolean(context, pid + "c2" + "bool", { "tools" : qCreatedBy(pid + "c2" + "lugU", EntityType.BODY),
+                "targets" : lugs, "operationType" : BooleanOperationType.SUBTRACTION });
     joinAll(context, pid, "b");
-    // rounded crown on the bezel's top outer edge
-    filletAt(context, o, pid, "Top", [[tagR, 0, h]], 1.2);
-    // pry notch: 5 mm wide, 0.8 mm tall, through the bottom flat (prints as a short bridge)
-    sector(context, o, pid + "c3" + "pry", tagR - BZ_LEDGE - 0.5, tagR + 1, BZ_PRY_ANG - 4, BZ_PRY_ANG + 4, -1, 0.8);
-    cutNs(context, pid, "c3");
+    filletAt(context, o, pid, "Top", [[bg.rb + BZ_T, 0, h]], 1.5);   // rounded crown
+    filletAt(context, o, pid, "Bot", [[bg.rb + BZ_T, 0, 0]], 0.4);   // soft lower edge
 }
 
 function buildButton(context is Context, o is Vector, pid is Id)
@@ -563,7 +580,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         {
             const zf = BASE_FLOOR + BACK_H;
             off = { "base" : [0, 0, 0], "back" : [0, 0, BASE_FLOOR], "door" : [0, 0, BASE_FLOOR], "front" : [0, 0, zf],
-                    "bezel" : [0, 0, zf + bezelGeom(tagR, bezelId).ringZ], "lens" : [0, 0, zf + bodyH - TOP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
+                    "bezel" : [0, 0, zf + bezelGeom(tagR).ringZ], "lens" : [0, 0, zf + bodyH - TOP], "chipS" : [baseD / 2 + 25, 20, 0], "chipTop" : [baseD / 2 + 25, -20, 0] };
             const btn = polar(BTN_R, BTN_ANG);
             for (var k = 0; k < 4; k += 1)
                 off["button" ~ k] = [btn[k][0], btn[k][1], zf + bodyH - TOP - 0.8];
@@ -579,7 +596,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         try { buildBack(context, ov(off["back"]), id + "back", tagR, magPts, magR, magT, fit); } catch (e) { throw regenError("back: " ~ toString(e)); }
         try { buildFront(context, ov(off["front"]), id + "front", tagR, bezelId); } catch (e) { throw regenError("front: " ~ toString(e)); }
         try { buildDoor(context, ov(off["door"]), id + "door"); } catch (e) { throw regenError("door: " ~ toString(e)); }
-        try { buildBezel(context, ov(off["bezel"]), id + "bezel", tagR, bezelId); } catch (e) { throw regenError("bezel: " ~ toString(e)); }
+        try { buildBezel(context, ov(off["bezel"]), id + "bezel", tagR); } catch (e) { throw regenError("bezel: " ~ toString(e)); }
         for (var i = 0; i < 4; i += 1)
         {
             try { buildButton(context, ov(off["button" ~ i]), id + ("button" ~ i)); } catch (e) { throw regenError("button: " ~ toString(e)); }
