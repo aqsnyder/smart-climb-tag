@@ -23,7 +23,7 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | E‑paper 1.54" B/W, SSD1681 class | Good Display GDEY0154D67 | 1 | 4.28 | 4.28 | quoted (buy‑lcd.com, 0 in stock on check) |
 | E‑paper boost parts (L, FET, diodes, caps) | per panel datasheet | 1 set | 0.40 | 0.40 | *guess* |
 | BLE module, nRF, pre‑certified | Raytac AN54LV‑15 (nRF54L15), chosen 12/10 (D‑18) | 1 | 7.00 | 7.00 | *guess* (not yet quoted) |
-| Accelerometer with INT | ST LIS2DH12TR | 1 | 0.63 | 0.63 | quoted (LCSC @30) |
+| Accelerometer with INT | ST LIS2DS12TR | 1 | 0.63 | 0.63 | *guess* (LIS2DH12 price) |
 | CR2450 contacts on the PCB bottom (side finger on the can + centre spring; cell loads through the door) | Keystone 122 (+) and 112 (−) | 2 | 0.15 | 0.30 | *guess* |
 | CR2450 cell | Panasonic CR2450 bulk | 1 | 1.32 | 1.32 | quoted (Battery Junction, 100 min) |
 | 5 mm metal snap domes (D‑16) | Snaptron GX05300 | 4 | 0.38 | 1.52 | quoted (DigiKey Marketplace @100) |
@@ -35,7 +35,7 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | Steel discs (base; magnets if the pull test is weak) | 2 × Amazing Magnets ZNSD063C (3/8 × 1/16 in, zinc) stacked per pocket | 4 | 0.26 | 1.04 | quoted (Amazing Magnets, 100‑pack) |
 | Shell screws M2 × 10, thread‑forming | Zoro Select 1PU89, pan head, Torx T5, zinc (3 since Onshape V11) | 3 | 0.38 | 1.14 | quoted (Zoro, 25‑pack) |
 | Wall screw for the base | #10 × 1‑1/4 in flat head | 1 | 0.10 | 0.10 | *guess* |
-| **Parts per tag** | | | | **22.17** | $8.56 of it guessed |
+| **Parts per tag** | | | | **22.17** | $9.19 of it guessed |
 
 | Batch cost | $ |
 |---|---|

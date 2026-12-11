@@ -398,9 +398,9 @@ def draw_sensors(sh):
     d = Draw(sh)
     sh.block(20.32, 30.48, 144.78, 101.6, 'ACCELEROMETER',
              'screen and button roles in 90 deg steps (D-13), base tilt in install mode')
-    u = d.part('U2', 'Sensor_Motion:LIS2DE12', 'LIS2DH12TR', 'Package_LGA:LGA-12_2x2mm_P0.5mm', 66.04, 66.04, 0,
-               mf('LIS2DH12TR', 'STMicroelectronics', 'I2C at 0x18 (SA0 low). ~2 uA at 1 Hz low-power mode; 6D '
-                  'orientation interrupt on INT1. Symbol: stock LIS2DE12 (same LGA-12 pinout)'), 'tr',
+    u = d.part('U2', 'sct_sensors:LIS2DS12TR', 'LIS2DS12TR', 'sct_sensors:LGA-12_2X2X0P86_STM', 66.04, 66.04, 0,
+               mf('LIS2DS12TR', 'STMicroelectronics', 'Aaron\'s pick 12/10. I2C at 0x1E (SA0 low). Ultra-low-power '
+                  'mode below 1 uA at 1 Hz; 6D orientation interrupt for the 90 deg rotation'), 'tr',
                ref_at=(78.74, 49.53, 'left'), val_at=(78.74, 52.07, 'left'))
     names = {p['name']: p['number'] for p in u.pins.values()}
     seen = set()
@@ -409,14 +409,15 @@ def draw_sensors(sh):
         if nm in ('GND', 'RES') and p['at'] not in seen:
             seen.add(p['at'])
             d.pwr(u, p['number'], 'GND', 1)
-    d.pwr(u, names['Vdd'], '+BATT', 2)
-    v, vio = u.pin(names['Vdd']), u.pin(names['Vdd_IO'])
+    d.nc(u, names['NC'])
+    d.pwr(u, names['VDD'], '+BATT', 2)
+    v, vio = u.pin(names['VDD']), u.pin(names['VDD_IO'])
     sh.wire(vio, (vio[0], v[1] - 2.54), (v[0], v[1] - 2.54))
     d.lab(u, names['SCL/SPC'], 'ACC_SCL', 4, glob=True, shape='input')
     d.lab(u, names['SDA/SDI'], 'ACC_SDA', 4, glob=True)
     d.lab(u, names['INT1'], 'ACC_INT1', 4, glob=True, shape='output')
     d.lab(u, names['INT2'], 'ACC_INT2', 4, glob=True, shape='output')
-    d.pwr(u, names['SA0/SDO'], 'GND', 1)
+    d.pwr(u, names['SDO/SA0'], 'GND', 1)
     d.pwr(u, names['~{CS}'], '+BATT', 1)
     d.cap('C20', '100n', 101.6, 50.8, '+BATT', fields=mf('GRM155R71C104KA88', 'Murata', 'Vdd'))
     d.cap('C21', '1u', 114.3, 50.8, '+BATT', fields=mf('GRM155R61A105KE15', 'Murata', 'Vdd_IO'))
