@@ -287,8 +287,8 @@ def place(board, iface):
         j.SetLocked(True)
         moved.append("J1")
     # battery contacts (bottom): J3 Keystone 112 on the cell centre with its arms along the radius to J2,
-    # J2 Keystone 122 with its finger (footprint +x) towards the cell. On a flipped footprint local +x points at
-    # front-view angle (orientation + 180), so orientation = the 122's angle puts the finger toward the centre.
+    # J2 Keystone 122 with its finger (footprint +x) towards the cell: on the flipped footprint that takes
+    # orientation = the 122's angle + 180 (checked: the cell-side silk mark ends up nearer the tag centre).
     bc = iface.get("battery_contacts")
     for ref, key in (("J3", "negative"), ("J2", "positive")):
         f = board.FindFootprintByReference(ref)
@@ -298,7 +298,7 @@ def place(board, iface):
         if not f.IsFlipped():
             f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
         f.SetPosition(pt(c["x"], c["y"]))
-        f.SetOrientationDegrees(bc["positive"][0]["angle_deg"])
+        f.SetOrientationDegrees((bc["positive"][0]["angle_deg"] + 180) % 360)
         f.SetLocked(True)
         moved.append(ref)
     return moved

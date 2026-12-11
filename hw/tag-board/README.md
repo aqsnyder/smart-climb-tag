@@ -10,6 +10,7 @@ The PCB inside the tag: nRF54L15 module, 1.54" SSD1681 e‑paper on a 24‑pin F
 | Schematic sheets 3–6 | `kipy hw/tag-board/scripts/draw_schematic.py` (regenerates power, mcu, display, sensors; edit the script, not the sheets) |
 | Front pages (cover, architecture, mechanical, revisions) | `python3 hw/tools/frontpages.py hw/tag-board` |
 | Custom footprints and 3D models (module, snap dome, FH34 envelope) | `python3 hw/lib/custom/make_parts.py` (needs `cadquery`) |
+| Parts and nets into the board, then the fixed placements | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/tag.net hw/tag-board/tag-board.kicad_sch`, `kipy hw/tag-board/scripts/import_netlist.py /tmp/tag.net`, `kipy mechanical/ecad/apply_to_kicad.py hw/tag-board/tag-board.kicad_pcb --place` (or Update PCB from Schematic in the GUI, then the last command) |
 | Checks | ERC, DRC, `kicad-part-importer --check-3d` in `hw/lib`, `python3 hw/tools/check_copies.py` |
 
 In a cloud session `kipy` and `kicad-cli` run inside the `kicad/kicad:10.0-full` Docker image (see CLAUDE.md, *ECAD tools*).
