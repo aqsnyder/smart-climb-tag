@@ -1,5 +1,39 @@
 # Onshape model
 
+## Part numbers and BOM (V24 `f1d0897d13cd8739e6f2d25f`, 12/11)
+
+Aaron picked this scheme 12/11. Part numbers come from `info()` in [`onshape/sct_features.fs`](onshape/sct_features.fs); Vendor holds the maker and **Title 1 holds the vendor's own part number**. Geometry unchanged (part ids and bounding boxes checked before/after). The multi‑level BOM from the Tag assembly is in [`../bom/onshape-bom.csv`](../bom/onshape-bom.csv).
+
+| Range | What | Numbers |
+|---|---|---|
+| SCT‑100 | Tag assembly (top) | |
+| SCT‑101…110 | Made here (printed now, moulded later) | 101 base, 102 back shell, 103 front shell, 104 battery door, 105 bezel ring, 106 button cap, 107 button mark, 108 lens (cut from sheet), 109 start chip S, 110 start chip TOP |
+| SCT‑200 | PCB assembly (own tab, nested in the Tag assembly) | 201 bare PCB (`hw/tag-board`), 202 FPC connector, 203 Keystone 112, 204 Keystone 122, 205 snap dome |
+| SCT‑301…307 | Bought hardware | 301 e‑paper module, 302 foam pad, 303 tag magnet, 304 base steel disc, 305 M2×10 screw, 306 wood screw, 307 CR2450 |
+
+The e‑paper FPC tail is excluded from the BOM (part of SCT‑301). Only the parts the CAD models are in SCT‑200; the full electrical BOM comes from KiCad.
+
+## Tag assembly (V23 `3bd9b845ee2634557064a62b`, 12/11)
+
+The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f4900884`) puts the tag on its base for fit checks, motion and the BOM. It references Part Studio 1 in the workspace (Assembled layout), so it follows every new Part Studio change; mates may need a look after big feature changes. Start chips are left out (separate accessory).
+
+- **Placement:** every instance sits at its Part Studio position (identity transform). Base is fixed.
+- **Repeated parts:** copy #1 of each (button cap + mark, tag magnet, base disc, snap dome, M2 screw) is inserted N times, rotated about Z (90° steps; 120° for the screws). The Part Studio's copies 2..N aren't used. This makes the BOM roll up to 21 lines with quantities.
+- **Groups:** *Base set* (base, 4 discs, wood screw), *Tag body* (shells, lens, e‑paper, foam, FPC tail, cell, magnets, M2 screws and, since V24, the PCB assembly), *Button 1–4* (cap + mark).
+- **Mates** (connectors on circle centres on the tag axis, z = 4 mm, Z up):
+
+| Mate | Type | Limits | Meaning |
+|---|---|---|---|
+| Tag on base (magnetic seat) | Cylindrical, base → back shell | Z 0…40 mm | lift the tag off; rotation free (detents pick the 90° steps) |
+| Bezel twist‑lock | Revolute, back shell → bezel | 0…30° | 0 = locked, +30° (CCW from the front) = entry slots |
+| Battery door bayonet | Revolute, back shell → door | −90…0° | 0 = locked, −90° = lugs in the entry notches |
+| Button n travel | Slider, front‑shell hole → cap | −0.35…0 mm | press travel to the dome |
+
+- **Interference:** the assembly is the Part Studio's Assembled layout at identity, so the V22 boolean check (shells, door, cell, contacts clear) holds.
+- **KiCad board:** not inserted yet. `hw/tag-board` has no exported STEP while routing is in progress. When it does, insert the STEP into the **PCB assembly** tab (V24) in place of the PCB envelope and the modelled connector, contacts and domes, keeping it at the same origin.
+- **Exploded view:** the API can't create one, so make it in the browser: Exploded view panel → *New* → steps of *Translate along Z*: base set −25 mm; door −15; back shell group stays; front shell + buttons +15; bezel +25; lens/e‑paper/foam +8 (pick per group). Save it as "Exploded".
+- **Making the BOM:** the BOM tab (or Export → BOM CSV, multi‑level) lists part number, name, vendor, vendor part no. (Title 1) and quantity.
+
 **V22 `28816cc6ef3b7cf94bba526f` (12/11, latest):** back shell only. The battery door bore now runs up to the 45° groove roof. Before, a 0.15 mm ring was left floating between the bore top and the roof (V19 + V20; Aaron spotted it). Fit unchanged: door, cell, contacts and shells interference-free.
 
 **V21 `582e0068dca3b21ea359fc26` (12/11):** chalk-proof buttons (Aaron 12/11). Each TPU cap has a 0.6 mm wiper band just under its top, Ø8.0 line-to-line with the shell hole (the stem stays Ø7.6), with a 45° lead to the top so it still prints top-down without support. Cap top fillet 0.3 (was 0.5); the shell's button-hole lead-in fillet is 0.5 (was 1.0) so the band stays in the straight bore over the 0.35 mm press travel. Dome centres, board outline and keep-outs unchanged. Built on V20.

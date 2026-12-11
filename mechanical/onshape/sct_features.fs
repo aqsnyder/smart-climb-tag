@@ -186,12 +186,14 @@ function finish(context is Context, pid is Id, name is string, col is Color, mat
     setProperty(context, { "entities" : qCreatedBy(pid, EntityType.BODY), "propertyType" : PropertyType.MATERIAL, "value" : mat });
 }
 
-// purchase info for bought hardware: shows in Properties and the BOM
-function info(context is Context, pid is Id, partNo is string, vendor is string, desc is string)
+// BOM info: shows in Properties and the assembly BOM. Part numbers follow mechanical/ONSHAPE.md (SCT-1xx made here,
+// SCT-2xx on the PCB assembly, SCT-3xx bought hardware). The vendor's own part number goes in Title 1.
+function info(context is Context, pid is Id, partNo is string, vendor is string, mpn is string, desc is string)
 {
     const bodies = qCreatedBy(pid, EntityType.BODY);
     try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.PART_NUMBER, "value" : partNo }); }
     try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.VENDOR, "value" : vendor }); }
+    try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.TITLE_1, "value" : mpn }); }
     try silent { setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.DESCRIPTION, "value" : desc }); }
 }
 
@@ -685,9 +687,21 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             finish(context, id + ("mark" ~ i), "Button mark (TPU, contrast colour) " ~ (i + 1), color(0.95, 0.95, 0.92), tpu);
         }
         finish(context, id + "lens", "Lens (0.8 mm clear PC, cut from sheet)", color(0.75, 0.85, 0.95, 0.35), pc);
-        info(context, id + "lens", "Clear polycarbonate sheet, 0.030 in (0.76 mm)", "McMaster-Carr", "Cut 33.8 x 33.8 mm squares with R1.5 corners; fix with a 0.13 mm 3M 468MP adhesive frame on the 1.65 mm land. https://www.mcmaster.com/products/polycarbonate-sheets/");
+        info(context, id + "lens", "SCT-108", "McMaster-Carr", "Clear polycarbonate sheet, 0.030 in (0.76 mm)", "Cut 33.8 x 33.8 mm squares with R1.5 corners; fix with a 0.13 mm 3M 468MP adhesive frame on the 1.65 mm land. https://www.mcmaster.com/products/polycarbonate-sheets/");
         finish(context, id + "chipS", "Start chip S", orange, pla);
         finish(context, id + "chipTop", "Start chip TOP", orange, pla);
+        info(context, id + "base", "SCT-101", "Printed in house", "", "Wall base, PETG (production: PC/ABS moulding). Screwed to the wall; holds 4 steel discs");
+        info(context, id + "back", "SCT-102", "Printed in house", "", "Tag back shell, PETG. Magnet pockets, battery door bayonet, PCB posts");
+        info(context, id + "front", "SCT-103", "Printed in house", "", "Tag front shell, PETG, printed face down. Window, button holes, bezel L-grooves");
+        info(context, id + "door", "SCT-104", "Printed in house", "", "Battery door, PETG. Quarter-turn bayonet, coin slot");
+        info(context, id + "bezel", "SCT-105", "Printed in house", "", "Grade colour bezel ring, PETG in the circuit colour. Twist-lock, 30 deg clockwise");
+        for (var i = 0; i < 4; i += 1)
+        {
+            info(context, id + ("button" ~ i), "SCT-106", "Printed in house", "", "Button cap, TPU 95A, printed top down");
+            info(context, id + ("mark" ~ i), "SCT-107", "Printed in house", "", "Button mark dot, TPU in a contrast colour (2-colour print with SCT-106)");
+        }
+        info(context, id + "chipS", "SCT-109", "Printed in house", "", "Start chip S (paired start-hold marker), PETG");
+        info(context, id + "chipTop", "SCT-110", "Printed in house", "", "Start chip TOP (finish marker), PETG");
         if (definition.layout == SctLayout.ASSEMBLED)
         {
             const ndfeb = material("NdFeB N52", 7500 * kilogram / meter ^ 3);
@@ -715,21 +729,22 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             finish(context, id + "hw" + "zif", "HW FPC connector 24p 0.5 mm (envelope)", color(0.2, 0.2, 0.22), material("LCP", 1600 * kilogram / meter ^ 3));
             for (var i = 0; i < size(magPts); i += 1)
             {
-                info(context, id + "hw" + ("magTag" ~ i), "D62-N52", "K&J Magnetics", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
-                info(context, id + "hw" + ("magBase" ~ i), "Steel disc 10 x 3 mm, zinc plated", "generic", "Low-carbon steel, pressed in flush. Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magTag" ~ i), "SCT-303", "K&J Magnetics", "D62-N52", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magBase" ~ i), "SCT-304", "generic", "Steel disc 10 x 3 mm, zinc plated", "Low-carbon steel, pressed in flush. Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
             }
-            info(context, id + "hw" + "wood", "#10 x 1-1/4 in flat head wood screw", "Any hardware store", "Countersunk, 82 deg head; setters already carry these");
+            info(context, id + "hw" + "wood", "SCT-306", "Any hardware store", "#10 x 1-1/4 in flat head wood screw", "Countersunk, 82 deg head; setters already carry these");
             for (var i = 0; i < size(SCREW_ANG); i += 1)
-                info(context, id + "hw" + ("m2_" ~ i), "M2 x 10 thread-forming screw for plastic, pan head", "McMaster-Carr", "Pick M2 x 10 from https://www.mcmaster.com/pt-style-screws");
-            info(context, id + "hw" + "bneg", "112", "Keystone Electronics", "SMT coin cell negative contact, 20-30 mm cells, 1.0 mm free height; pad 3.56 x 4.0 per catalog p.38. https://www.keyelco.com/product.cfm/product_id/762");
-            info(context, id + "hw" + "bpos", "122", "Keystone Electronics", "SMT coin cell positive contact, tall (3.5-7.7 mm cells); pad 1.4 x 4.0, 11.4 mm from the 112 pad per catalog p.38. https://www.keyelco.com/");
-            info(context, id + "hw" + "cell", "CR2450", "Panasonic / Renata / Energizer", "3 V lithium coin cell, 620 mAh class");
+                info(context, id + "hw" + ("m2_" ~ i), "SCT-305", "Zoro Select", "1PU89", "M2 x 10 thread-forming screw for plastic, pan head, Torx T5 (zinc). https://www.zoro.com/");
+            info(context, id + "hw" + "bneg", "SCT-203", "Keystone Electronics", "112", "SMT coin cell negative contact, 20-30 mm cells, 1.0 mm free height; pad 3.56 x 4.0 per catalog p.38. https://www.keyelco.com/product.cfm/product_id/762");
+            info(context, id + "hw" + "bpos", "SCT-204", "Keystone Electronics", "122", "SMT coin cell positive contact, tall (3.5-7.7 mm cells); pad 1.4 x 4.0, 11.4 mm from the 112 pad per catalog p.38. https://www.keyelco.com/");
+            info(context, id + "hw" + "cell", "SCT-307", "Panasonic / Renata / Energizer", "CR2450", "3 V lithium coin cell, 620 mAh class");
             for (var k = 0; k < 4; k += 1)
-                info(context, id + "hw" + ("dome" ~ k), "GX05300", "Snaptron (Digi-Key)", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");
-            info(context, id + "hw" + "epd", "1.54inch e-Paper (raw panel)", "Waveshare", "200x200 B/W, SSD1681. Candidate only, Q-11 is open. https://www.waveshare.com/1.54inch-e-paper.htm");
-            info(context, id + "hw" + "pcb", "Custom PCB (not designed yet)", "-", "Envelope only: 1.0 mm FR4, notched for the shell bosses, 13 x 1.4 mm FPC slot");
-            info(context, id + "hw" + "foam", "PORON 4701-30, 1.0 mm (guess)", "Rogers (die-cut)", "26 x 30 mm, compressed to 0.6 mm between PCB and panel back; keep PCB top side clear under it");
-            info(context, id + "hw" + "fpc", "Part of the e-paper module", "-", "Envelope: 12 mm wide tail, exits the -y edge (guess until Q-11 picks the panel)");
-            info(context, id + "hw" + "zif", "24-pin 0.5 mm FPC connector, bottom contact, <= 1.2 mm tall (guess)", "TBD", "On the PCB back, outside the coin cell; envelope only");
+                info(context, id + "hw" + ("dome" ~ k), "SCT-205", "Snaptron (Digi-Key)", "GX05300", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");
+            info(context, id + "hw" + "epd", "SCT-301", "Waveshare", "1.54inch e-Paper (raw panel)", "200x200 B/W, SSD1681. Candidate only, Q-11 is open. https://www.waveshare.com/1.54inch-e-paper.htm");
+            info(context, id + "hw" + "pcb", "SCT-201", "PCB fab (TBD)", "hw/tag-board", "Tag PCB, 1.0 mm FR4. Envelope only: 1.0 mm FR4, notched for the shell bosses, 13 x 1.4 mm FPC slot");
+            info(context, id + "hw" + "foam", "SCT-302", "Rogers (die-cut)", "PORON 4701-30, 1.0 mm (guess)", "26 x 30 mm, compressed to 0.6 mm between PCB and panel back; keep PCB top side clear under it");
+            info(context, id + "hw" + "fpc", "-", "-", "Part of SCT-301", "Not a separate BOM line (excluded). Envelope: 12 mm wide tail, exits the -y edge (guess until Q-11 picks the panel)");
+            try silent { setProperty(context, { "entities" : qCreatedBy(id + "hw" + "fpc", EntityType.BODY), "propertyType" : PropertyType.EXCLUDE_FROM_BOM, "value" : true }); }
+            info(context, id + "hw" + "zif", "SCT-202", "Hirose", "FH34SRJ-24S-0.5SH(50)", "24-pin 0.5 mm FPC connector, bottom contact, <= 1.2 mm tall (guess). On the PCB back, outside the coin cell; envelope only");
         }
     }, { "layout" : SctLayout.PRINT });
