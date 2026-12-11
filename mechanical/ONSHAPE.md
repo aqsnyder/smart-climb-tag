@@ -1,5 +1,16 @@
 # Onshape model
 
+## Routed KiCad board (V25 `3dd8a08e4f15eb12311e669d`, 12/11)
+
+The routed board STEP (`hw/export/tag-board.step`, PR 17) is imported as the **Tag board (KiCad)** Part Studio (flattened, 41 parts) and placed in the **PCB assembly** tab at z +12 mm (the KiCad export has the board bottom at z = 0, tag centre at x = y = 0). The CAD envelopes in that tab (PCB, FPC connector, Keystone 112/122, domes) are suppressed, not deleted. The board, FH34, 112, 122 and domes carry SCT‑201…205 in their properties. The other components appear under their KiCad footprint names; the electrical BOM comes from KiCad.
+
+Interference check (manifold3d boolean of every board part against the Tag parts in Assembled layout): the board, the module and every passive clear the shells, posts, pins, magnets, screws, foam and e‑paper. Three overlaps, all at contacts:
+- Keystone 112 envelope × CR2450: 1.84 mm³, 0.46 mm deep across the envelope block. This is the designed spring preload (0.4 mm); the envelope is a solid block at free height.
+- Keystone 122 envelope × CR2450: 0.85 mm³, at r ≈ 9.7–12.25 mm, z 7.3–9.0. The real part is a finger that rides on the can, but the KiCad envelope reaches inside the cell's radius. Check the envelope shape against the catalog drawing (the CAD model of the 122 doesn't overlap).
+- FH34 × e‑paper FPC tail: 1.13 mm³, the tail inside the connector (expected).
+
+To update: re‑export the STEP, then in Onshape right‑click the "Tag board (KiCad)" tab → *Update* with the new file (or re‑import the same way and swap the instances); keep the +12 mm placement.
+
 ## Part numbers and BOM (V24 `f1d0897d13cd8739e6f2d25f`, 12/11)
 
 Aaron picked this scheme 12/11. Part numbers come from `info()` in [`onshape/sct_features.fs`](onshape/sct_features.fs); Vendor holds the maker and **Title 1 holds the vendor's own part number**. Geometry unchanged (part ids and bounding boxes checked before/after). The multi‑level BOM from the Tag assembly is in [`../bom/onshape-bom.csv`](../bom/onshape-bom.csv).
