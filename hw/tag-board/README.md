@@ -16,6 +16,7 @@ The PCB inside the tag: nRF54L15 module, 1.54" SSD1681 e‑paper on a 24‑pin F
 | Free parts onto the board | `kipy hw/tag-board/scripts/place_parts.py` (positions in the interface frame, with the reasons; passive designators go to Fab) |
 | Height check against the CAD keep-outs | `kipy hw/tag-board/scripts/check_heights.py` (courtyards vs `height_keepouts` in `board_interface.json`; DRC can't see heights) |
 | Routing (first pass) | `kipy hw/tag-board/scripts/route_board.py prep /tmp/tag-board.dsn`, then Freerouting 1.9.0 headless (`xvfb-run -a java -jar freerouting-1.9.0.jar -de /tmp/tag-board.dsn -do /tmp/tag-board.ses -mp 100 -mt 1`), then `kipy hw/tag-board/scripts/route_board.py import /tmp/tag-board.ses` (GND pours both layers, stitching vias). The script header lists what it changes in the DSN and why. |
+| Loop inductance of the switching loops | `kicad-loop-check hw/tag-board/tag-board.kicad_pcb` ([kicad-loop-check](https://github.com/aqsnyder/kicad-loop-check), needs `fasthenry`; loops in `tag-board.loops.toml`). About 3 minutes. Not in CI yet: no limits are set. |
 | Board STEP for the Onshape PCB assembly | `kicad-cli pcb export step --subst-models --grid-origin -f -o hw/export/tag-board.step hw/tag-board/tag-board.kicad_pcb`: tag centre at x = y = 0, board bottom at z = 0, so it goes into Onshape 12.0 mm up (`board.z_bottom`). Every part has a model; the Keystone contacts and FH34 are envelopes (vendor STEPs aren't redistributable). |
 | Checks | ERC, DRC, `kicad-part-importer --check-3d` in `hw/lib`, `python3 hw/tools/check_copies.py` |
 
@@ -55,9 +56,23 @@ Parts were picked on engineering merit; `bom/parts.csv` follows them. Values mar
 
 Unused pins are marked no‑connect. P1.02/P1.03 are the NFC pins.
 
+## Switching loops (first measurement, 12/11)
+
+`kicad-loop-check` on the autorouted board (commit a89349a), 10 MHz, pours meshed at 0.5 mm. Each number is the inductance of the board copper the switch sees, parts shorted pad to pad.
+
+| Loop | L (nH) | R (mΩ) |
+|---|---|---|
+| EPD boost: Q2, D1, VGH cap C14 | 51.6 | 238 |
+| EPD pump, VGL: Q2, C18, D3, VGL cap C15 | 39.3 | 201 |
+| EPD pump, clamp: Q2, C18, D2 | 9.3 | 60 |
+| Module supply: U1 VDD, C5 (100n) | 3.5 | 15 |
+| Module supply: U1 VDD, C4 (4.7u) | 3.6 | 17 |
+
+The module's decoupling is tight. The e‑paper booster is not: Q2, L2, D1–D3, C18 and R2 sit right of the FPC connector (x +13…+20 mm) and their reservoir caps C14, C15 and C17 left of it (x −10…−13 mm), so the boost and VGL loops run about 30 mm each way. A tight loop of these part sizes is 2 to 6 nH (*guess*, typical two‑layer layouts). Fix by placement, not routing: move the booster next to its caps (or the caps to the booster), then re‑measure and set `max_nH` limits in `tag-board.loops.toml` so CI holds them.
+
 ## Open items
 
 - R2 (RESE): 3 Ω or 0.47 Ω, depending on which HAT setting the 1.54" panel uses.
 - Crystal load capacitance vs the nRF54L15 internal caps.
-- Routing is an autorouted first pass (12/11): it proves the board routes on two layers, not a finished layout. Worth a hand pass in the GUI: the DCC/DECD loop to L1, the booster loop (L2, Q2, R2, D1), the long top-side button runs across the panel area, and copper near the antenna end of U1.
+- Routing is an autorouted first pass (12/11): it proves the board routes on two layers, not a finished layout. The booster needs re‑placing first (see *Switching loops*). Worth a hand pass in the GUI: the DCC/DECD loop to L1, the long top-side button runs across the panel area, and copper near the antenna end of U1.
 - Crystal Y1 and its DNP load caps sit below U1; check against the AN54LV-15 layout guide before ordering.
