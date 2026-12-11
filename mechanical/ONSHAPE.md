@@ -1,5 +1,50 @@
 # Onshape model
 
+## Routed KiCad board (V25 `3dd8a08e4f15eb12311e669d`, 12/11)
+
+The routed board STEP (`hw/export/tag-board.step`, PR 17) is imported as the **Tag board (KiCad)** Part Studio (flattened, 41 parts) and placed in the **PCB assembly** tab at z +12 mm (the KiCad export has the board bottom at z = 0, tag centre at x = y = 0). The CAD envelopes in that tab (PCB, FPC connector, Keystone 112/122, domes) are suppressed, not deleted. The board, FH34, 112, 122 and domes carry SCT‑201…205 in their properties. The other components appear under their KiCad footprint names; the electrical BOM comes from KiCad.
+
+Interference check (manifold3d boolean of every board part against the Tag parts in Assembled layout): the board, the module and every passive clear the shells, posts, pins, magnets, screws, foam and e‑paper. Three overlaps, all at contacts:
+- Keystone 112 envelope × CR2450: 1.84 mm³, 0.46 mm deep across the envelope block. This is the designed spring preload (0.4 mm); the envelope is a solid block at free height.
+- Keystone 122 envelope × CR2450: 0.85 mm³, at r ≈ 9.7–12.25 mm, z 7.3–9.0. The real part is a finger that rides on the can, but the KiCad envelope reaches inside the cell's radius. Check the envelope shape against the catalog drawing (the CAD model of the 122 doesn't overlap).
+- FH34 × e‑paper FPC tail: 1.13 mm³, the tail inside the connector (expected).
+
+To update: re‑export the STEP, then in Onshape right‑click the "Tag board (KiCad)" tab → *Update* with the new file (or re‑import the same way and swap the instances); keep the +12 mm placement.
+
+## Part numbers and BOM (V24 `f1d0897d13cd8739e6f2d25f`, 12/11)
+
+Aaron picked this scheme 12/11. Part numbers come from `info()` in [`onshape/sct_features.fs`](onshape/sct_features.fs); Vendor holds the maker and **Title 1 holds the vendor's own part number**. Geometry unchanged (part ids and bounding boxes checked before/after). The multi‑level BOM from the Tag assembly is in [`../bom/onshape-bom.csv`](../bom/onshape-bom.csv).
+
+| Range | What | Numbers |
+|---|---|---|
+| SCT‑100 | Tag assembly (top) | |
+| SCT‑101…110 | Made here (printed now, moulded later) | 101 base, 102 back shell, 103 front shell, 104 battery door, 105 bezel ring, 106 button cap, 107 button mark, 108 lens (cut from sheet), 109 start chip S, 110 start chip TOP |
+| SCT‑200 | PCB assembly (own tab, nested in the Tag assembly) | 201 bare PCB (`hw/tag-board`), 202 FPC connector, 203 Keystone 112, 204 Keystone 122, 205 snap dome |
+| SCT‑301…307 | Bought hardware | 301 e‑paper module, 302 foam pad, 303 tag magnet, 304 base steel disc, 305 M2×10 screw, 306 wood screw, 307 CR2450 |
+
+The e‑paper FPC tail is excluded from the BOM (part of SCT‑301). Only the parts the CAD models are in SCT‑200; the full electrical BOM comes from KiCad.
+
+## Tag assembly (V23 `3bd9b845ee2634557064a62b`, 12/11)
+
+The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f4900884`) puts the tag on its base for fit checks, motion and the BOM. It references the Tag parts Part Studio in the workspace (Assembled layout), so it follows every new Part Studio change; mates may need a look after big feature changes. Start chips are left out (separate accessory).
+
+- **Placement:** every instance sits at its Part Studio position (identity transform). Base is fixed.
+- **Repeated parts:** copy #1 of each (button cap + mark, tag magnet, base disc, snap dome, M2 screw) is inserted N times, rotated about Z (90° steps; 120° for the screws). The Part Studio's copies 2..N aren't used. This makes the BOM roll up to 21 lines with quantities.
+- **Groups:** *Base set* (base, 4 discs, wood screw), *Tag body* (shells, lens, e‑paper, foam, FPC tail, cell, magnets, M2 screws and, since V24, the PCB assembly), *Button 1–4* (cap + mark).
+- **Mates** (connectors on circle centres on the tag axis, z = 4 mm, Z up):
+
+| Mate | Type | Limits | Meaning |
+|---|---|---|---|
+| Tag on base (magnetic seat) | Cylindrical, base → back shell | Z 0…40 mm | lift the tag off; rotation free (detents pick the 90° steps) |
+| Bezel twist‑lock | Revolute, back shell → bezel | 0…30° | 0 = locked, +30° (CCW from the front) = entry slots |
+| Battery door bayonet | Revolute, back shell → door | −90…0° | 0 = locked, −90° = lugs in the entry notches |
+| Button n travel | Slider, front‑shell hole → cap | −0.35…0 mm | press travel to the dome |
+
+- **Interference:** the assembly is the Part Studio's Assembled layout at identity, so the V22 boolean check (shells, door, cell, contacts clear) holds.
+- **KiCad board:** not inserted yet. `hw/tag-board` has no exported STEP while routing is in progress. When it does, insert the STEP into the **PCB assembly** tab (V24) in place of the PCB envelope and the modelled connector, contacts and domes, keeping it at the same origin.
+- **Exploded view:** the API can't create one, so make it in the browser: Exploded view panel → *New* → steps of *Translate along Z*: base set −25 mm; door −15; back shell group stays; front shell + buttons +15; bezel +25; lens/e‑paper/foam +8 (pick per group). Save it as "Exploded".
+- **Making the BOM:** the BOM tab (or Export → BOM CSV, multi‑level) lists part number, name, vendor, vendor part no. (Title 1) and quantity.
+
 **V22 `28816cc6ef3b7cf94bba526f` (12/11, latest):** back shell only. The battery door bore now runs up to the 45° groove roof. Before, a 0.15 mm ring was left floating between the bore top and the roof (V19 + V20; Aaron spotted it). Fit unchanged: door, cell, contacts and shells interference-free.
 
 **V21 `582e0068dca3b21ea359fc26` (12/11):** chalk-proof buttons (Aaron 12/11). Each TPU cap has a 0.6 mm wiper band just under its top, Ø8.0 line-to-line with the shell hole (the stem stays Ø7.6), with a 45° lead to the top so it still prints top-down without support. Cap top fillet 0.3 (was 0.5); the shell's button-hole lead-in fillet is 0.5 (was 1.0) so the band stays in the straight bore over the 0.35 mm press travel. Dome centres, board outline and keep-outs unchanged. Built on V20.
@@ -38,7 +83,7 @@
 
 To push .fs changes, run `python3 mechanical/onshape/push_fs.py ["version name" "description"]`, which does this: POST the file to `featurestudios/d/{did}/w/{wid}/e/5960096f23379a80f13d9672`, read the new namespace from `.../featurespecs`, then update the Part Studio feature (and its enum parameter) to that namespace.
 
-**Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). Part Studio 1 has one feature, "Smart Climb Tag parts", that builds all the printable parts (plus the HW reference parts in Assembled layout; V3 `ee72ca1edacbaa926e52e2d1` is the latest version). Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
+**Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). The "Tag parts" Part Studio (named "Part Studio 1" until 12/11) has one feature, "Smart Climb Tag parts", that builds all the printable parts (plus the HW reference parts in Assembled layout; V3 `ee72ca1edacbaa926e52e2d1` is the latest version). Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
 
 ## Original handoff
 

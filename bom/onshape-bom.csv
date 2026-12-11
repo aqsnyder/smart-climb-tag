@@ -1,0 +1,22 @@
+item,qty,part_number,name,vendor,vendor_part_no,description
+1,1,SCT-101,Base,Printed in house,,"Wall base, PETG (production: PC/ABS moulding). Screwed to the wall; holds 4 steel discs"
+2,1,SCT-102,Tag back shell,Printed in house,,"Tag back shell, PETG. Magnet pockets, battery door bayonet, PCB posts"
+3,1,SCT-103,Tag front shell,Printed in house,,"Tag front shell, PETG, printed face down. Window, button holes, bezel L-grooves"
+4,1,SCT-104,Battery door,Printed in house,,"Battery door, PETG. Quarter-turn bayonet, coin slot"
+5,1,SCT-105,Bezel ring,Printed in house,,"Grade colour bezel ring, PETG in the circuit colour. Twist-lock, 30 deg clockwise"
+6,4,SCT-106,Button cap (TPU) 1,Printed in house,,"Button cap, TPU 95A, printed top down"
+7,4,SCT-107,"Button mark (TPU, contrast colour) 1",Printed in house,,"Button mark dot, TPU in a contrast colour (2-colour print with SCT-106)"
+8,1,SCT-108,"Lens (0.8 mm clear PC, cut from sheet)",McMaster-Carr,"Clear polycarbonate sheet, 0.030 in (0.76 mm)",Cut 33.8 x 33.8 mm squares with R1.5 corners; fix with a 0.13 mm 3M 468MP adhesive frame on the 1.65 mm land. https://www.mcmaster.com/products/polycarbonate-sheets/
+9,4,SCT-303,HW Magnet 10x3 N52 (tag) 1,K&J Magnetics,D62-N52,3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet
+10,4,SCT-304,HW Steel disc 10x3 (base) 1,generic,"Steel disc 10 x 3 mm, zinc plated","Low-carbon steel, pressed in flush. Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet"
+11,1,SCT-306,HW Wood screw #10 / 5 mm countersunk,Any hardware store,#10 x 1-1/4 in flat head wood screw,"Countersunk, 82 deg head; setters already carry these"
+12,3,SCT-305,HW M2x10 self-tapping screw 1,Zoro Select,1PU89,"M2 x 10 thread-forming screw for plastic, pan head, Torx T5 (zinc). https://www.zoro.com/"
+13,1,SCT-307,HW CR2450 coin cell,Panasonic / Renata / Energizer,CR2450,"3 V lithium coin cell, 620 mAh class"
+14,1,SCT-302,HW Foam pad 26x30 (PORON),Rogers (die-cut),"PORON 4701-30, 1.0 mm (guess)","26 x 30 mm, compressed to 0.6 mm between PCB and panel back; keep PCB top side clear under it"
+15,1,SCT-301,HW E-paper 1.54in module (envelope),Waveshare,1.54inch e-Paper (raw panel),"200x200 B/W, SSD1681. Candidate only, Q-11 is open. https://www.waveshare.com/1.54inch-e-paper.htm"
+16,1,SCT-200,PCB assembly,,,"Tag PCB assembly: bare board SCT-201 + parts the CAD models (FPC connector, battery contacts, snap domes). Replace the envelope with the KiCad STEP from hw/tag-board when routed."
+16.1,1,SCT-201,HW PCB envelope (1.0 mm FR4),PCB fab (TBD),hw/tag-board,"Tag PCB, 1.0 mm FR4. Envelope only: 1.0 mm FR4, notched for the shell bosses, 13 x 1.4 mm FPC slot"
+16.2,1,SCT-202,HW FPC connector 24p 0.5 mm (envelope),Hirose,FH34SRJ-24S-0.5SH(50),"24-pin 0.5 mm FPC connector, bottom contact, <= 1.2 mm tall (guess). On the PCB back, outside the coin cell; envelope only"
+16.3,1,SCT-203,HW Battery contact negative (Keystone 112),Keystone Electronics,112,"SMT coin cell negative contact, 20-30 mm cells, 1.0 mm free height; pad 3.56 x 4.0 per catalog p.38. https://www.keyelco.com/product.cfm/product_id/762"
+16.4,1,SCT-204,HW Battery contact positive (Keystone 122),Keystone Electronics,122,"SMT coin cell positive contact, tall (3.5-7.7 mm cells); pad 1.4 x 4.0, 11.4 mm from the 112 pad per catalog p.38. https://www.keyelco.com/"
+16.5,4,SCT-205,HW Metal snap dome 5 mm 1,Snaptron (Digi-Key),GX05300,"5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493"
