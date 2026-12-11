@@ -242,7 +242,9 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     cyl(context, o, pid + "c1" + "hollow", 0, 0, tagR - WALL - LIP_CLR - MIN_FEAT, BACK_FLOOR, BACK_H + 1);
     cyl(context, o, pid + "c1" + "cell", 0, 0, (CELL_D + 0.6) / 2, -1, BACK_H + 1);
     // bayonet door: bore, 2 entry notches through the lip, 2 lug grooves (90 deg of travel + the lug width) behind it
-    cyl(context, o, pid + "c1" + "door", 0, 0, DOOR_R + DOOR_CLR, -1, DOOR_T + 0.1);
+    // V22: the bore runs up to the groove roof (z0 below), not just past the door, so no thin ring is left between the
+    // bore top and the 45 deg roof (Aaron 12/10 spotted a 0.15 mm shelf there)
+    cyl(context, o, pid + "c1" + "door", 0, 0, DOOR_R + DOOR_CLR, -1, DOOR_LIP + LUG_T + DOOR_PLAY + 0.01);
     for (var a in LUG_LOCK)
     {
         sector(context, o, pid + "c1" + ("notch" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a - 90 + LUG_W / 2 + 2, -1, DOOR_LIP + 0.01);
