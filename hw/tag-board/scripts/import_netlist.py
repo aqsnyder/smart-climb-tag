@@ -1,11 +1,11 @@
 """Load the schematic's parts and nets into tag-board.kicad_pcb (what "Update PCB from Schematic" does in the GUI).
 
     kicad-cli sch export netlist --format kicadsexpr -o /tmp/tag.net hw/tag-board/tag-board.kicad_sch
-    kipy hw/tag-board/scripts/import_netlist.py /tmp/tag.net
+    kipy hw/tag-board/scripts/import_netlist.py /tmp/tag.net [--refresh SW1,SW2]   # --refresh: reload from the library
     kipy mechanical/ecad/apply_to_kicad.py hw/tag-board/tag-board.kicad_pcb --place
 
 New footprints get their schematic path, so the GUI's Update PCB from Schematic keeps them linked afterwards.
-Footprints already on the board keep their position; their nets, value, MPN and Manufacturer are refreshed, and a
+Footprints already on the board keep their position; their nets, value, fields and DNP/BOM flags are refreshed, and a
 footprint the schematic changed is swapped for the new one in the same place. Parts that the interface doesn't fix
 (and U1, placed here) go in a staging area left of the board, one row per schematic sheet.
 
@@ -66,8 +66,33 @@ def load_fp(libref):
     return fp
 
 
+SKIP_FIELDS = {"Reference", "Value", "Footprint", "Sheetname", "Sheetfile"}
+
+
+def sync_fields(f, c):
+    """Copy the symbol's user fields (MPN, Manufacturer, Notes, Datasheet, Description) and its DNP and BOM flags,
+    as Update PCB from Schematic does, so DRC's schematic parity check stays clean."""
+    flds = kids(c, "fields")
+    for fl in kids(flds[0], "field") if flds else []:
+        name = val(fl, "name")
+        text = fl[2] if len(fl) > 2 and isinstance(fl[2], str) else ""
+        if name in SKIP_FIELDS:
+            continue
+        if name in ("Datasheet", "Description") or text or f.HasField(name):
+            f.SetField(name, text)
+            # SetField makes a new field visible on silk: keep every user field hidden on the side's Fab layer
+            fld = f.GetField(name)
+            fld.SetVisible(False)
+            fld.SetLayer(pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab)
+            fld.SetMirrored(f.IsFlipped())
+    names = {val(p, "name") for p in kids(c, "property")}
+    f.SetDNP("dnp" in names)
+    f.SetExcludedFromBOM("exclude_from_bom" in names)
+
+
 def main():
     net = sexpr(open(sys.argv[1], encoding="utf-8").read())
+    refresh = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[2] == "--refresh" else set()
     board = pcbnew.LoadBoard(BOARD)
     comps = kids(kids(net, "components")[0], "comp")
     sheets = {}
@@ -84,8 +109,8 @@ def main():
                 print("skip %s: no footprint" % ref)
                 continue
             f = existing.get(ref)
-            if f is not None and str(f.GetFPID().GetUniStringLibId()) != fpref:
-                # the schematic changed this part's footprint: swap it in where the old one was
+            if f is not None and (str(f.GetFPID().GetUniStringLibId()) != fpref or ref in refresh):
+                # the schematic changed this part's footprint (or --refresh): swap it in where the old one was
                 g = load_fp(fpref)
                 g.SetReference(ref)
                 g.SetPath(f.GetPath())
@@ -105,23 +130,14 @@ def main():
                 swapped.append(ref)
             if f is not None:
                 f.SetValue(val(c, "value"))
-                for p in kids(c, "property"):
-                    if val(p, "name") in ("MPN", "Manufacturer"):
-                        f.SetField(val(p, "name"), val(p, "value", ""))
+                sync_fields(f, c)
             if f is None:
                 f = load_fp(fpref)
                 f.SetReference(ref)
                 f.SetValue(val(c, "value"))
                 path = val(kids(c, "sheetpath")[0], "tstamps") + val(c, "tstamps")
                 f.SetPath(pcbnew.KIID_PATH(path))
-                for p in kids(c, "property"):
-                    name, v = val(p, "name"), val(p, "value", "")
-                    if name in ("MPN", "Manufacturer"):
-                        f.SetField(name, v)
-                    if name == "dnp":
-                        f.SetDNP(True)
-                    if name == "exclude_from_bom":
-                        f.SetExcludedFromBOM(True)
+                sync_fields(f, c)
                 board.Add(f)
                 # staging area: rows by sheet, left of the board
                 f.SetPosition(pcbnew.VECTOR2I(mm(20 + col * 7), mm(77 + row * 14)))  # under the first run's row

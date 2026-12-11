@@ -13,6 +13,10 @@ The PCB inside the tag: nRF54L15 module, 1.54" SSD1681 e‑paper on a 24‑pin F
 | Title-block logo | `python3 hw/logo/make_logo.py` (renders `hw/logo/title-logo.svg` into the drawing sheets) |
 | Custom footprints and 3D models (module, snap dome, FH34 envelope) | `python3 hw/lib/custom/make_parts.py` (needs `cadquery`) |
 | Parts and nets into the board, then the fixed placements | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/tag.net hw/tag-board/tag-board.kicad_sch`, `kipy hw/tag-board/scripts/import_netlist.py /tmp/tag.net`, `kipy mechanical/ecad/apply_to_kicad.py hw/tag-board/tag-board.kicad_pcb --place` (or Update PCB from Schematic in the GUI, then the last command) |
+| Free parts onto the board | `kipy hw/tag-board/scripts/place_parts.py` (positions in the interface frame, with the reasons; passive designators go to Fab) |
+| Height check against the CAD keep-outs | `kipy hw/tag-board/scripts/check_heights.py` (courtyards vs `height_keepouts` in `board_interface.json`; DRC can't see heights) |
+| Routing (first pass) | `kipy hw/tag-board/scripts/route_board.py prep /tmp/tag-board.dsn`, then Freerouting 1.9.0 headless (`xvfb-run -a java -jar freerouting-1.9.0.jar -de /tmp/tag-board.dsn -do /tmp/tag-board.ses -mp 100 -mt 1`), then `kipy hw/tag-board/scripts/route_board.py import /tmp/tag-board.ses` (GND pours both layers, stitching vias). The script header lists what it changes in the DSN and why. |
+| Board STEP for the Onshape PCB assembly | `kicad-cli pcb export step --subst-models --grid-origin -f -o hw/export/tag-board.step hw/tag-board/tag-board.kicad_pcb`: tag centre at x = y = 0, board bottom at z = 0, so it goes into Onshape 12.0 mm up (`board.z_bottom`). Every part has a model; the Keystone contacts and FH34 are envelopes (vendor STEPs aren't redistributable). |
 | Checks | ERC, DRC, `kicad-part-importer --check-3d` in `hw/lib`, `python3 hw/tools/check_copies.py` |
 
 View and print the sheets with the Altium theme (`python3 hw/theme.py install`; `kicad-cli sch export pdf --theme Altium_Theme`): the net-class wire colours and the callout boxes are drawn for it.
@@ -44,8 +48,8 @@ Parts were picked on engineering merit; `bom/parts.csv` follows them. Values mar
 |---|---|---|
 | Buttons N, E, S, W | P0.00–P0.03 | P0 is the low‑power domain; pins can wake from System OFF. |
 | 32 kHz crystal | P1.00/XL1, P1.01/XL2 | Fixed. |
-| Accelerometer I²C + interrupts | P1.11 SCL, P1.12 SDA, P1.13 INT1, P1.14 INT2 | TWIM on P1. |
-| E‑paper SPI | P2.00 DC, P2.01 SCK, P2.02 MOSI, P2.05 CS | SPIM00 dedicated pins; DCX handled in hardware on P2.00. |
+| Accelerometer I²C + interrupts | P1.11 SCL, P1.12 SDA, P1.13 INT1, P1.10 INT2 | TWIM on P1. INT2 moved from P1.14 (inner pad 36) for routing. |
+| E‑paper SPI | P2.01 SCK, P2.02 MOSI, P2.05 CS, P2.09 DC | SCK, MOSI, CS on SPIM00's dedicated pins. DC is a GPIO (Zephyr's mipi‑dbi‑spi `dc-gpios`); it moved from P2.00 because inner pad 12 walled SCK's pad 17 in. |
 | E‑paper control | P2.03 RST, P2.04 BUSY, P2.06 EPD_PWR_N | |
 | Trace | P2.07 SWO | To J5. |
 
@@ -55,5 +59,5 @@ Unused pins are marked no‑connect. P1.02/P1.03 are the NFC pins.
 
 - R2 (RESE): 3 Ω or 0.47 Ω, depending on which HAT setting the 1.54" panel uses.
 - Crystal load capacitance vs the nRF54L15 internal caps.
-- Placement: run `apply_to_kicad.py --place` after the netlist is in the board, module at the edge with the antenna clear.
-- Routing: the hardware CI stays red on unconnected items until the board is routed (Aaron's call 12/10).
+- Routing is an autorouted first pass (12/11): it proves the board routes on two layers, not a finished layout. Worth a hand pass in the GUI: the DCC/DECD loop to L1, the booster loop (L2, Q2, R2, D1), the long top-side button runs across the panel area, and copper near the antenna end of U1.
+- Crystal Y1 and its DNP load caps sit below U1; check against the AN54LV-15 layout guide before ordering.

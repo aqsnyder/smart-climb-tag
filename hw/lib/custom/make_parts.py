@@ -58,14 +58,18 @@ def footprint(name, lib, descr, body, model, attr="smd", tags=""):
 # Snaptron GX05300: 5 mm four-leg metal dome, 300 gf. The dome sits loose on the board under a
 # polyester dome-retainer tape; the legs land on the outer ring, the dome centre snaps onto the centre pad.
 # Pads (GUESS until checked against Snaptron's GX drawing): centre pad d2.0, outer ring 1.7..3.0 mm radius,
-# so the legs land anywhere on the ring whatever the dome's rotation. Height 0.35 mm (board_interface.json:
+# so the legs land anywhere on the ring whatever the dome's rotation. The ring closes the centre pad in, so a
+# via in pad 1 takes the button net to the bottom layer. Height 0.35 mm (board_interface.json:
 # dome_top_z 13.35 - board top 13.0).
 DOME_D, DOME_H = 5.0, 0.35
 RING_R, RING_W = 2.35, 1.3
 
 
 def dome_footprint():
+    # pad 1 is closed in by the ring, so it carries its own via to the bottom: 0.5/0.2, 0.55 off centre so the
+    # dome's dimple lands on flat copper; tented on the bottom, open inside the centre pad on top
     body = f'''	(pad "1" smd circle (at 0 0) (size 2.0 2.0) (layers "F.Cu" "F.Mask") (uuid "{u()}"))
+	(pad "1" thru_hole circle (at 0 0.55) (size 0.5 0.5) (drill 0.2) (layers "*.Cu") (uuid "{u()}"))
 	(pad "2" smd custom (at {RING_R} 0) (size 1.0 1.0) (layers "F.Cu" "F.Mask")
 		(options (clearance outline) (anchor circle))
 		(primitives (gr_circle (center {-RING_R} 0) (end 0 0) (width {RING_W}) (fill no)))
@@ -311,6 +315,15 @@ def keystone_parts():
               body, "Keystone_112_CR2450_Neg", tags="coin cell battery contact CR2450 Keystone 112")
 
 
+# ---------------------------------------------------------------- 32 kHz crystal envelope
+# KiCad 10 ships the Crystal_SMD_2012-2Pin_2.0x1.2mm footprint without its 3D model. Envelope of the Epson FC-12M
+# (2.05 x 1.2 x 0.6 mm max per its datasheet), so the board STEP has the crystal in it for the interference check.
+def crystal_model():
+    import cadquery as cq
+    body = cq.Workplane("XY").box(2.05, 1.2, 0.6, centered=(True, True, False)).edges("|Z").fillet(0.1)
+    export(body, "Crystal_SMD_2012-2Pin_2.0x1.2mm", (0.75, 0.75, 0.78))
+
+
 if __name__ == "__main__":
     dome_footprint()
     dome_model()
@@ -319,3 +332,4 @@ if __name__ == "__main__":
     an_symbol()
     fh34_model()
     keystone_parts()
+    crystal_model()

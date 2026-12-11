@@ -81,12 +81,12 @@
 		(uuid "f407a9e5-5551-59a2-a2f3-95e34f870430")
 	)
 	(rectangle
-		(start 11.59 45.67)
-		(end 18.59 49.67)
+		(start 101.09 65.17)
+		(end 108.09 69.17)
 		(stroke
 			(width 0.15)
-			(type solid)
-			(color 96 96 96 1)
+			(type dash)
+			(color 160 160 160 1)
 		)
 		(fill
 			(type none)
@@ -394,14 +394,15 @@
 		)
 		(uuid "f407a9e5-f451-51a2-bb0a-b0187dabaca4")
 	)
-	(text "J5"
+	(text "J5 (bottom)"
 		(exclude_from_sim no)
-		(at 15.09 47.67 0)
+		(at 102.09 66.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 96 96 96 1)
+				(color 160 160 160 1)
 			)
+			(justify left top)
 		)
 		(uuid "f407a9e5-f9bf-5ce7-b301-4babd3ec79d5")
 	)
@@ -1407,7 +1408,7 @@
 				)
 				(uuid "f407a9e5-1667-57b9-9776-e191fd0a05df")
 			)
-			(table_cell "top"
+			(table_cell "bottom"
 				(exclude_from_sim no)
 				(at 193.04 111.76 0)
 				(size 12.7 3.175)
@@ -1424,7 +1425,7 @@
 				)
 				(uuid "f407a9e5-5f7e-5a57-81ca-e9b15ccde269")
 			)
-			(table_cell "-44.00"
+			(table_cell "45.50"
 				(exclude_from_sim no)
 				(at 205.74 111.76 0)
 				(size 12.7 3.175)
@@ -1441,7 +1442,7 @@
 				)
 				(uuid "f407a9e5-983f-5bfa-9b29-621aa04f6e24")
 			)
-			(table_cell "74.00"
+			(table_cell "54.50"
 				(exclude_from_sim no)
 				(at 218.44 111.76 0)
 				(size 12.7 3.175)
