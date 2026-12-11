@@ -1,0 +1,41 @@
+Drill report for tag-board.kicad_pcb
+Created on 2026-12-11T18:16:31
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'tag-board-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.200mm  0.0079"  (212 holes))
+    T2  0.200mm  0.0079"  (4 holes))
+    T3  0.300mm  0.0118"  (3 holes))
+
+    Total plated holes count 219
+
+
+Drill file 'tag-board-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  0.991mm  0.0390"  (3 holes))
+
+    Total unplated holes count 3
+
+
+Filled-via split (export_fab.py):
+    0 holes (vias with (filling yes) (capping yes) in the board, drill  mm) moved from tag-board-PTH.drl to tag-board_v0.1_PTH_FILLED.drl
+    (IPC-4761 Type VII: non-conductive epoxy fill, capped). tag-board_v0.1_PTH.drl keeps 219 plated holes; tag-board_v0.1_NPTH.drl has 3.
+    The tables above and the drill maps are KiCad's, before the split (219 plated holes).
+    Renamed: tag-board-PTH.drl -> tag-board_v0.1_PTH.drl, tag-board-NPTH.drl -> tag-board_v0.1_NPTH.drl.
+
+Final drill files (read back from the three files written; tool, finished diameter mm, hits):
+    tag-board_v0.1_PTH.drl: 219 holes
+        T1  0.200  x212
+        T2  0.200  x4
+        T3  0.300  x3
+    tag-board_v0.1_PTH_FILLED.drl: 0 holes
+    tag-board_v0.1_NPTH.drl: 3 holes
+        T1  0.991  x3

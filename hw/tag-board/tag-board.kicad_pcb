@@ -3171,7 +3171,7 @@
 		)
 		(path "/76568d7d-9e71-50c0-879c-a8e58708cc74/348fc17f-f695-5422-ac17-2b7dfd926cf9")
 		(zone_connect 1)
-		(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+		(attr exclude_from_bom allow_soldermask_bridges)
 		(net_tie_pad_groups "1, 2")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -4799,7 +4799,7 @@
 			)
 		)
 		(path "/9f6fa985-ef12-539e-b4e7-18f838f1458d/692f1bb0-695f-51c2-bb32-c014e3aab18b")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.905 -1.27)
@@ -6062,7 +6062,7 @@
 			)
 		)
 		(path "/76568d7d-9e71-50c0-879c-a8e58708cc74/0f2d62de-9015-5a9c-8d1b-a65c0261331d")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -8046,7 +8046,7 @@
 			)
 		)
 		(path "/76568d7d-9e71-50c0-879c-a8e58708cc74/c00e52f1-cfcf-52b4-aaad-01bd4bfcf8e6")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -8342,7 +8342,7 @@
 			)
 		)
 		(path "/07295e62-ba95-5ed9-8991-e379e0bbcd1d/7b945a08-368b-5833-8079-0e9bdf1d4b41")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -8959,7 +8959,7 @@
 			)
 		)
 		(path "/76568d7d-9e71-50c0-879c-a8e58708cc74/1e5e2c98-b75a-5f84-bf49-af9a60d19478")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -9447,7 +9447,7 @@
 			)
 		)
 		(path "/76568d7d-9e71-50c0-879c-a8e58708cc74/fd46d1e0-188e-5b28-9ffd-89702f1f7f1c")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -10974,7 +10974,7 @@
 			)
 		)
 		(path "/07295e62-ba95-5ed9-8991-e379e0bbcd1d/fab077f1-2f12-5cdd-9bbc-ac94e0ffb53b")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
