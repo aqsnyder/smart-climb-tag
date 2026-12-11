@@ -42,7 +42,7 @@
 		)
 		(uuid "f407a9e5-15aa-5a50-b5d2-88c2b483da70")
 	)
-	(text "Mechanical"
+	(text "Power"
 		(exclude_from_sim no)
 		(at 45.72 99.06 0)
 		(effects
@@ -93,6 +93,7 @@
 				(color 0 0 0 1)
 			)
 			(justify right bottom)
+			(href "#5")
 		)
 		(uuid "f407a9e5-1d99-5dbf-aff7-800b092e260c")
 	)
@@ -281,6 +282,7 @@
 				(color 0 0 0 1)
 			)
 			(justify right bottom)
+			(href "#6")
 		)
 		(uuid "f407a9e5-4270-50ac-a9b8-1d6f2e58033f")
 	)
@@ -496,7 +498,7 @@
 		)
 		(uuid "f407a9e5-5dd4-5a9d-a40f-9bcb4c6e5395")
 	)
-	(text "..........................................."
+	(text "Mechanical"
 		(exclude_from_sim no)
 		(at 45.72 129.54 0)
 		(effects
@@ -506,6 +508,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left bottom)
+			(href "#7")
 		)
 		(uuid "f407a9e5-6653-5a02-98bb-e8ae0723a527")
 	)
@@ -789,7 +792,7 @@
 		)
 		(uuid "f407a9e5-8f2c-5b13-abdd-cf442aba7a54")
 	)
-	(text "..........................................."
+	(text "Sensors and buttons"
 		(exclude_from_sim no)
 		(at 45.72 121.92 0)
 		(effects
@@ -799,6 +802,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left bottom)
+			(href "#6")
 		)
 		(uuid "f407a9e5-90e2-58b5-a071-1d4162f97444")
 	)
@@ -815,7 +819,7 @@
 		)
 		(uuid "f407a9e5-92e3-58b2-8a8d-b530bb1f2ec6")
 	)
-	(text "..........................................."
+	(text "Revision History"
 		(exclude_from_sim no)
 		(at 45.72 137.16 0)
 		(effects
@@ -825,6 +829,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left bottom)
+			(href "#8")
 		)
 		(uuid "f407a9e5-95eb-5d05-a9d2-dc43f2637d8f")
 	)
@@ -986,7 +991,7 @@
 		)
 		(uuid "f407a9e5-ab33-5ef2-b73b-a1f6f7e77b11")
 	)
-	(text "Revision History"
+	(text "MCU"
 		(exclude_from_sim no)
 		(at 45.72 106.68 0)
 		(effects
@@ -1010,6 +1015,7 @@
 				(color 0 0 0 1)
 			)
 			(justify right bottom)
+			(href "#8")
 		)
 		(uuid "f407a9e5-ace9-56af-9074-2a30bbef7a1d")
 	)
@@ -1133,7 +1139,7 @@
 		)
 		(uuid "f407a9e5-bc48-5d55-a11a-140fedac4983")
 	)
-	(text "..........................................."
+	(text "Display"
 		(exclude_from_sim no)
 		(at 45.72 114.3 0)
 		(effects
@@ -1143,6 +1149,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left bottom)
+			(href "#5")
 		)
 		(uuid "f407a9e5-c1f9-5965-abeb-9817d22488c4")
 	)
@@ -1224,6 +1231,7 @@
 				(color 0 0 0 1)
 			)
 			(justify right bottom)
+			(href "#7")
 		)
 		(uuid "f407a9e5-d7d0-51fa-9f4f-975c14f5ac0d")
 	)
@@ -2429,6 +2437,104 @@
 		)
 	)
 	(sheet
+		(at -43.18 40.64)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "07295e62-ba95-5ed9-8991-e379e0bbcd1d")
+		(property "Sheetname" "Display"
+			(at -43.18 39.6109 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "display.kicad_sch"
+			(at -41.91 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "tag-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at -43.18 52.07)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0b4b8cc3-3905-58c6-afa8-83d2373db3e0")
+		(property "Sheetname" "Sensors and buttons"
+			(at -43.18 51.0409 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at -41.91 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "tag-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
 		(at -43.18 17.78)
 		(size 35.56 5.08)
 		(exclude_from_sim no)
@@ -2442,8 +2548,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "f407a9e5-118b-5f06-8a20-9e85c817f273")
-		(property "Sheetname" "Mechanical"
+		(uuid "76568d7d-9e71-50c0-879c-a8e58708cc74")
+		(property "Sheetname" "Power"
 			(at -43.18 16.7509 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2457,7 +2563,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "mechanical.kicad_sch"
+		(property "Sheetfile" "power.kicad_sch"
 			(at -41.91 19.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2473,6 +2579,104 @@
 			(project "tag-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
 					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at -43.18 29.21)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9f6fa985-ef12-539e-b4e7-18f838f1458d")
+		(property "Sheetname" "MCU"
+			(at -43.18 28.1809 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at -41.91 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "tag-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at -43.18 63.5)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f407a9e5-118b-5f06-8a20-9e85c817f273")
+		(property "Sheetname" "Mechanical"
+			(at -43.18 62.4709 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mechanical.kicad_sch"
+			(at -41.91 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "tag-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "7")
 				)
 			)
 		)
@@ -2527,7 +2731,7 @@
 		)
 	)
 	(sheet
-		(at -43.18 29.21)
+		(at -43.18 74.93)
 		(size 35.56 5.08)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2542,7 +2746,7 @@
 		)
 		(uuid "f407a9e5-353c-5e6b-b5b7-1a763e089ed4")
 		(property "Sheetname" "Revision History"
-			(at -43.18 28.1809 0)
+			(at -43.18 73.9009 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2556,7 +2760,7 @@
 			)
 		)
 		(property "Sheetfile" "revision_history.kicad_sch"
-			(at -41.91 30.48 0)
+			(at -41.91 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2570,7 +2774,7 @@
 		(instances
 			(project "tag-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
-					(page "4")
+					(page "8")
 				)
 			)
 		)

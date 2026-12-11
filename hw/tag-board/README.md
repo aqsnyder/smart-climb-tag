@@ -1,0 +1,53 @@
+# Tag board
+
+The PCB inside the tag: nRF54L15 module, 1.54" SSD1681 e‑paper on a 24‑pin FPC, CR2450 on contacts on the bottom, four snap domes on the top edge, accelerometer. KiCad 10 project laid out by [kicad-project-template](https://github.com/aqsnyder/kicad-project-template).
+
+## How the files are made
+
+| Step | Command |
+|---|---|
+| Board outline, holes, rule areas, height map from Onshape | `python3 mechanical/ecad/apply_to_kicad.py` in KiCad's Python (see `mechanical/ecad/README.md`) |
+| Schematic sheets 3–6 | `kipy hw/tag-board/scripts/draw_schematic.py` (regenerates power, mcu, display, sensors; edit the script, not the sheets) |
+| Front pages (cover, architecture, mechanical, revisions) | `python3 hw/tools/frontpages.py hw/tag-board` |
+| Custom footprints and 3D models (module, snap dome, FH34 envelope) | `python3 hw/lib/custom/make_parts.py` (needs `cadquery`) |
+| Checks | ERC, DRC, `kicad-part-importer --check-3d` in `hw/lib`, `python3 hw/tools/check_copies.py` |
+
+In a cloud session `kipy` and `kicad-cli` run inside the `kicad/kicad:10.0-full` Docker image (see CLAUDE.md, *ECAD tools*).
+
+## Part choices
+
+Parts were picked on engineering merit; `bom/parts.csv` follows them. Values marked *guess* still need a datasheet or a bench check.
+
+| Ref | Part | Why |
+|---|---|---|
+| U1 | Raytac AN54LV‑15 (nRF54L15, chip antenna) | 1.5 mm tall, fits the 1.6 mm top‑side height limit; pre‑certified (D‑18, Aaron 12/10). Antenna end at the board edge, no copper under it (keep‑out in the footprint). |
+| L1 | TDK MLZ1608M4R7WT000, 4.7 µH 0603 | DC/DC inductor between DCC and DECD per the Raytac reference. DECD's 2.2 µF is inside the module. |
+| Y1 | Epson FC‑12M 32.768 kHz | LFXO for the BLE sleep clock. Uses the nRF54L15's internal load caps; C6/C7 footprints are DNP in case the CL doesn't match (*guess*). |
+| U2 | ST LIS2DH12TR | Orientation (6D) interrupt for the 90° screen and button rotation (D‑13) and tilt in install mode. In stock; ~2 µA at 1 Hz low‑power. Chosen over waiting for the LIS2DW12 (out until Dec 28) and over the BMA456. I²C on P1.11/P1.12, INT1/INT2 on P1.13/P1.14. |
+| J1 | Hirose FH34SRJ‑24S‑0.5SH(50) | 24‑pin 0.5 mm back‑flip FPC, 1.0 mm tall, bottom contacts. Sits on the board bottom where the interface file puts it; the panel tail comes through the PCB slot. |
+| Q2, L2, D1–D3, R2, C10–C18 | Si1308EDL, 10 µH, 3 × MBR0530, RESE, 1 µF caps | SSD1681 gate‑voltage booster per the Good Display reference circuit. L2 (10 µH) and R2 (2.2 Ω) are *guesses* until checked against the panel's reference schematic. |
+| Q1, R1 | Diodes DMG2305UX‑7 + 1 MΩ | Switches the panel rail (+EPD) off between refreshes. EPD_PWR_N low = panel on. No reverse‑polarity FET: the door only takes the cell one way up. Firmware drives every EPD line low before switching the rail off, so the panel isn't back‑powered. |
+| C1, C2 | 2 × Murata 47 µF 0805 | Bulk on the cell for refresh and radio peaks. Size is a *guess* (Q‑13). |
+| J2, J3 | Keystone 122 (+, side finger on the can), 112 (−, centre spring) | Catalog pair for CR2450. **Footprints pending**: need the 112 STEP and catalog p.38 to check the cell‑to‑PCB gap against our 1.0 mm. |
+| SW1–SW4 | Snaptron GX05300, 5 mm 4‑leg domes | Buttons at the edge midpoints (D‑16). Footprint pads are a *guess* from the dome size; `apply_to_kicad.py --place` locks them at the CAD positions (SW1 E, SW2 N, SW3 W, SW4 S). |
+| J5 | Tag‑Connect TC2030‑NL pads | SWD, reset and SWO on the board bottom. Not fitted, not in the BOM. |
+
+## Pin map (U1)
+
+| Function | Pins | Note |
+|---|---|---|
+| Buttons N, E, S, W | P0.00–P0.03 | P0 is the low‑power domain; pins can wake from System OFF. |
+| 32 kHz crystal | P1.00/XL1, P1.01/XL2 | Fixed. |
+| Accelerometer I²C + interrupts | P1.11 SCL, P1.12 SDA, P1.13 INT1, P1.14 INT2 | TWIM on P1. |
+| E‑paper SPI | P2.00 DC, P2.01 SCK, P2.02 MOSI, P2.05 CS | SPIM00 dedicated pins; DCX handled in hardware on P2.00. |
+| E‑paper control | P2.03 RST, P2.04 BUSY, P2.06 EPD_PWR_N | |
+| Trace | P2.07 SWO | To J5. |
+
+Unused pins are marked no‑connect. P1.02/P1.03 are the NFC pins.
+
+## Open items
+
+- Keystone 112 footprint and model (STEP + catalog p.38 from Aaron).
+- Booster values L2 and R2: check against the Good Display reference image or Aaron's Waveshare Driver HAT.
+- Crystal load capacitance vs the nRF54L15 internal caps.
+- Placement: run `apply_to_kicad.py --place` after the netlist is in the board, module at the edge with the antenna clear.

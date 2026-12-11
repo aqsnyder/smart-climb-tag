@@ -14,8 +14,8 @@
 	)
 	(lib_symbols)
 	(rectangle
-		(start 180.34 209.55)
-		(end 228.6 222.25)
+		(start 242.57 209.55)
+		(end 281.94 222.25)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -40,6 +40,18 @@
 		(uuid "f407a9e5-6d2a-5f0a-a5a6-3ded5b8aeadb")
 	)
 	(rectangle
+		(start 109.22 209.55)
+		(end 148.59 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-7673-5220-ab8e-500cb8fdbcff")
+	)
+	(rectangle
 		(start 20.32 245.11)
 		(end 215.9 260.35)
 		(stroke
@@ -53,8 +65,8 @@
 		(uuid "f407a9e5-78c7-5a0e-b884-357be5f834b5")
 	)
 	(rectangle
-		(start 127 209.55)
-		(end 175.26 222.25)
+		(start 198.12 209.55)
+		(end 237.49 222.25)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -67,11 +79,10 @@
 	)
 	(rectangle
 		(start 20.32 209.55)
-		(end 68.58 222.25)
+		(end 59.69 222.25)
 		(stroke
-			(width 0.2)
-			(type dash)
-			(color 132 132 132 1)
+			(width 0.1524)
+			(type solid)
 		)
 		(fill
 			(type none)
@@ -79,12 +90,23 @@
 		(uuid "f407a9e5-8785-5bd2-a17f-12b3f0899695")
 	)
 	(rectangle
-		(start 73.66 209.55)
-		(end 121.92 222.25)
+		(start 153.67 209.55)
+		(end 193.04 222.25)
 		(stroke
-			(width 0.2)
-			(type dash)
-			(color 132 132 132 1)
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-8834-5e80-9dc1-9e784183c214")
+	)
+	(rectangle
+		(start 64.77 209.55)
+		(end 104.14 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
 		)
 		(fill
 			(type none)
@@ -106,7 +128,7 @@
 	)
 	(text "Connectors"
 		(exclude_from_sim no)
-		(at 180.34 208.85 0)
+		(at 242.57 208.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -139,9 +161,9 @@
 		)
 		(uuid "f407a9e5-2e11-5e98-b432-a317153fc9f7")
 	)
-	(text "Planned\ncontroller, clock, debug header"
+	(text "Page 4"
 		(exclude_from_sim no)
-		(at 97.79 215.9 0)
+		(at 84.455 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -218,6 +240,17 @@
 		)
 		(uuid "f407a9e5-7074-5ddb-a074-2dcf736cc71c")
 	)
+	(text "Page 6"
+		(exclude_from_sim no)
+		(at 173.355 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-7548-5644-84f1-263f4c5791dd")
+	)
 	(text "I2C, SPI and GPIO (Bus)"
 		(exclude_from_sim no)
 		(at 304.06 227.79 0)
@@ -244,7 +277,7 @@
 	)
 	(text "Planned\nwhat leaves the board"
 		(exclude_from_sim no)
-		(at 204.47 215.9 0)
+		(at 262.255 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -253,9 +286,20 @@
 		)
 		(uuid "f407a9e5-9fdb-5224-bd9c-9ca4681b567a")
 	)
+	(text "Sensors and buttons"
+		(exclude_from_sim no)
+		(at 153.67 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-abce-5ab1-b6f8-d17397206709")
+	)
 	(text "Planned\nsensors and their supplies"
 		(exclude_from_sim no)
-		(at 151.13 215.9 0)
+		(at 217.805 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -263,6 +307,28 @@
 			)
 		)
 		(uuid "f407a9e5-b417-520d-9a7d-fad8f1ae0c79")
+	)
+	(text "Display"
+		(exclude_from_sim no)
+		(at 109.22 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-bc16-5eac-8b95-e0a1d1b5d58a")
+	)
+	(text "Page 5"
+		(exclude_from_sim no)
+		(at 128.905 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-bd25-586a-8766-bed45fa65e9c")
 	)
 	(text "USB data (USB)"
 		(exclude_from_sim no)
@@ -301,7 +367,7 @@
 	)
 	(text "Sensors"
 		(exclude_from_sim no)
-		(at 127 208.85 0)
+		(at 198.12 208.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -310,9 +376,9 @@
 		)
 		(uuid "f407a9e5-d6c1-5af6-ae7a-4bb2bb085262")
 	)
-	(text "Planned\nsupply input, protection, regulators"
+	(text "Page 3"
 		(exclude_from_sim no)
-		(at 44.45 215.9 0)
+		(at 40.005 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -323,7 +389,7 @@
 	)
 	(text "MCU"
 		(exclude_from_sim no)
-		(at 73.66 208.85 0)
+		(at 64.77 208.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -354,7 +420,7 @@
 		)
 		(uuid "f407a9e5-f4ed-5292-b8c5-791374da6b8c")
 	)
-	(text "The planned sheets, in page order. None is drawn yet."
+	(text "The sheets, in page order."
 		(exclude_from_sim no)
 		(at 20.32 199.39 0)
 		(effects
