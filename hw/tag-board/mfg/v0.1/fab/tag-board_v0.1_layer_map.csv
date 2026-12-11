@@ -1,0 +1,13 @@
+order,kicad_layer,board_layer_name,function,polarity,fab_file,kicad_file,upload_file
+1,F.Cu,F.Cu,"Copper,L1,Top",Positive,tag-board_v0.1_F_Cu.gbr,tag-board-F_Cu.gbr,tag-board_v0_1.GTL
+2,B.Cu,B.Cu,"Copper,L2,Bot",Positive,tag-board_v0.1_B_Cu.gbr,tag-board-B_Cu.gbr,tag-board_v0_1.GBL
+3,F.Paste,F.Paste,"SolderPaste,Top",Positive,tag-board_v0.1_F_Paste.gbr,tag-board-F_Paste.gbr,tag-board_v0_1.GTP
+4,B.Paste,B.Paste,"SolderPaste,Bot",Positive,tag-board_v0.1_B_Paste.gbr,tag-board-B_Paste.gbr,tag-board_v0_1.GBP
+5,F.Silkscreen,F.Silkscreen,"Legend,Top",Positive,tag-board_v0.1_F_Silkscreen.gbr,tag-board-F_Silkscreen.gbr,tag-board_v0_1.GTO
+6,B.Silkscreen,B.Silkscreen,"Legend,Bot",Positive,tag-board_v0.1_B_Silkscreen.gbr,tag-board-B_Silkscreen.gbr,tag-board_v0_1.GBO
+7,F.Mask,F.Mask,"SolderMask,Top",Negative,tag-board_v0.1_F_Mask.gbr,tag-board-F_Mask.gbr,tag-board_v0_1.GTS
+8,B.Mask,B.Mask,"SolderMask,Bot",Negative,tag-board_v0.1_B_Mask.gbr,tag-board-B_Mask.gbr,tag-board_v0_1.GBS
+9,Edge.Cuts,Edge.Cuts,Profile,Positive,tag-board_v0.1_Edge_Cuts.gbr,tag-board-Edge_Cuts.gbr,tag-board_v0_1.BOR
+,drill,,"Plated holes, not filled",,tag-board_v0.1_PTH.drl,,tag-board_v0_1_PTH.XLN
+,drill,,"Plated + Filled/Plugged, Non-Conductive (IPC-4761 VII)",,tag-board_v0.1_PTH_FILLED.drl,,tag-board_v0_1_PTH_FILLED.XLN
+,drill,,Non-plated holes,,tag-board_v0.1_NPTH.drl,,tag-board_v0_1_NPTH.XLN
