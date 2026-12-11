@@ -5,7 +5,8 @@
     kipy mechanical/ecad/apply_to_kicad.py hw/tag-board/tag-board.kicad_pcb --place
 
 New footprints get their schematic path, so the GUI's Update PCB from Schematic keeps them linked afterwards.
-Footprints already on the board keep their position; only nets are refreshed. Parts that the interface doesn't fix
+Footprints already on the board keep their position; their nets, value, MPN and Manufacturer are refreshed, and a
+footprint the schematic changed is swapped for the new one in the same place. Parts that the interface doesn't fix
 (and U1, placed here) go in a staging area left of the board, one row per schematic sheet.
 
 Run with KiCad's Python (pcbnew); in a cloud session that is the kicad/kicad:10.0-full image (see CLAUDE.md).
@@ -74,7 +75,7 @@ def main():
         sp = kids(c, "sheetpath")[0]
         sheets.setdefault(val(sp, "names"), []).append(c)
     existing = {f.GetReference(): f for f in list(board.GetFootprints())}
-    added = []
+    added, swapped = [], []
     for row, (sheet, cs) in enumerate(sorted(sheets.items())):
         col = 0
         for c in sorted(cs, key=lambda c: (re.sub(r"\d", "", val(c, "ref")), int(re.sub(r"\D", "", val(c, "ref")) or 0))):
@@ -83,6 +84,30 @@ def main():
                 print("skip %s: no footprint" % ref)
                 continue
             f = existing.get(ref)
+            if f is not None and str(f.GetFPID().GetUniStringLibId()) != fpref:
+                # the schematic changed this part's footprint: swap it in where the old one was
+                g = load_fp(fpref)
+                g.SetReference(ref)
+                g.SetPath(f.GetPath())
+                for name in ("MPN", "Manufacturer"):
+                    if f.HasField(name):
+                        g.SetField(name, f.GetFieldText(name))
+                g.SetDNP(f.IsDNP())
+                g.SetExcludedFromBOM(f.IsExcludedFromBOM())
+                g.SetPosition(f.GetPosition())
+                g.SetOrientation(f.GetOrientation())
+                if f.IsFlipped():
+                    g.Flip(g.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
+                g.SetLocked(f.IsLocked())
+                board.Remove(f)
+                board.Add(g)
+                f = g
+                swapped.append(ref)
+            if f is not None:
+                f.SetValue(val(c, "value"))
+                for p in kids(c, "property"):
+                    if val(p, "name") in ("MPN", "Manufacturer"):
+                        f.SetField(val(p, "name"), val(p, "value", ""))
             if f is None:
                 f = load_fp(fpref)
                 f.SetReference(ref)
@@ -99,7 +124,7 @@ def main():
                         f.SetExcludedFromBOM(True)
                 board.Add(f)
                 # staging area: rows by sheet, left of the board
-                f.SetPosition(pcbnew.VECTOR2I(mm(20 + col * 7), mm(70 + row * 14)))
+                f.SetPosition(pcbnew.VECTOR2I(mm(20 + col * 7), mm(77 + row * 14)))  # under the first run's row
                 added.append(ref)
                 col += 1
     # nets
@@ -126,6 +151,7 @@ def main():
         u.SetOrientationDegrees(U1_ANG - 90)
     board.Save(BOARD)
     print("added %d footprints: %s" % (len(added), " ".join(added)))
+    print("swapped %d footprints: %s" % (len(swapped), " ".join(swapped)))
 
 
 if __name__ == "__main__":

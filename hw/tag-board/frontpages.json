@@ -1,26 +1,108 @@
 {
-  "comment": "One line about this board: what it is and what state it is in. Replace it (\"comment\" in frontpages.json).",
+  "comment": "The tag PCB: first schematic draft, parts placed only where the CAD fixes them.",
   "status": "DRAFT",
-  "views": [["TOP VIEW", "top"], ["BOTTOM VIEW", "bottom"]],
-  "overview": [
-    "What this board does, what it connects to, and where it sits in the product. Replace this text (\"overview\" in frontpages.json).",
-    "- One line per thing a reader must know first: the supply, the main parts, the connectors.",
-    "- Where the specification and the design decisions are written down."
+  "views": [
+    [
+      "TOP VIEW",
+      "top"
+    ],
+    [
+      "BOTTOM VIEW",
+      "bottom"
+    ]
   ],
-  "planned": [
-    ["Power", "supply input, protection, regulators"],
-    ["MCU", "controller, clock, debug header"],
-    ["Sensors", "sensors and their supplies"],
-    ["Connectors", "what leaves the board"]
+  "overview": [
+    "The PCB inside the smart climb tag: a 66 mm round board, 1.0 mm, 2 layers, clamped between the shells (no screws into it). Outline, holes and keep-outs come from Onshape (mechanical/ecad).",
+    "- Raytac AN54LV-15 (nRF54L15) module with chip antenna at the board edge. No regulator: everything runs from the CR2450.",
+    "- 1.54 in SSD1681 e-paper on a 24-pin FPC (J1, bottom), its rail switched by Q1; gate-voltage booster per the Good Display reference (values from the Waveshare e-Paper Driver HAT).",
+    "- Four 5 mm snap domes N/E/S/W on the top; LIS2DS12 accelerometer turns the screen and button roles in 90 deg steps.",
+    "- CR2450 under the board on Keystone 112 (-) and 122 (+) contacts, loaded through the battery door.",
+    "Part choices and pin map: hw/tag-board/README.md. Decisions: docs/decisions.md (D-13, D-16, D-18)."
   ],
   "ordering": [
     "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup)",
     "Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}",
-    "Every fitted part needs MPN and Manufacturer; add LCSC for JLCPCB assembly.",
+    "Bare boards with a top and bottom stencil; built by hand (reflow both sides: domes and module on top, FPC connector and battery contacts on the bottom).",
+    "2 layers, 1.0 mm (the shells clamp a 1.0 mm board). ENIG, so the dome pads stay flat and clean.",
+    "Every fitted part needs MPN and Manufacturer.",
     "DNP parts: set both Do not populate and Exclude from bill of materials.",
-    "Fiducials FID1.., mounting holes H1.. (kept out of the BOM and placement files)."
+    "Test points and the Tag-Connect pads (J5) stay out of the BOM and placement files."
   ],
   "revisions": [
-    ["${REVISION}", "First draft.", "${RELEASE_DATE}", "${FAB}; draft"]
-  ]
+    [
+      "${REVISION}",
+      "First draft.",
+      "${RELEASE_DATE}",
+      "${FAB}; draft"
+    ]
+  ],
+  "sheets": {
+    "Power": "Cell contacts, current jumper, bulk caps, e-paper rail switch",
+    "MCU": "AN54LV-15, DC/DC inductor, 32 kHz crystal, SWD pads",
+    "Display": "FPC connector, panel rail caps, gate-voltage booster",
+    "Sensors and buttons": "LIS2DS12 accelerometer, four snap domes"
+  },
+  "titles": {
+    "MCU": "MCU and radio"
+  },
+  "diagram": {
+    "caption": "How the sheets connect. A line is a group of nets in the colour of its net class; an arrow points from the driver to the load.",
+    "columns": [
+      [
+        "Power"
+      ],
+      [
+        "MCU"
+      ],
+      [
+        "Display",
+        "Sensors and buttons"
+      ]
+    ],
+    "links": [
+      [
+        "Power",
+        "MCU",
+        ">",
+        "Power",
+        "+BATT (also to Display and Sensors)"
+      ],
+      [
+        "Power",
+        "MCU",
+        "<",
+        "Bus",
+        "EPD_PWR_N"
+      ],
+      [
+        "Power",
+        "Display",
+        ">",
+        "Power",
+        "+EPD"
+      ],
+      [
+        "MCU",
+        "Display",
+        "<>",
+        "Bus",
+        "EPD SPI, DC, RST, BUSY"
+      ],
+      [
+        "MCU",
+        "Sensors and buttons",
+        "<>",
+        "Bus",
+        "ACC I2C, INT1, INT2"
+      ],
+      [
+        "MCU",
+        "Sensors and buttons",
+        "<",
+        "Bus",
+        "BTN_N, BTN_E, BTN_S, BTN_W"
+      ]
+    ]
+  },
+  "architecture": "architecture/tag-board_architecture.py"
 }

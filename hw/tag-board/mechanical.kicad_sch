@@ -13,6 +13,19 @@
 		(comment 2 "from frontpages.json")
 	)
 	(lib_symbols)
+	(rectangle
+		(start 86.8221 83.4021)
+		(end 97.3579 93.9379)
+		(stroke
+			(width 0.15)
+			(type dash)
+			(color 160 160 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-0c8b-5bd2-9514-e48621ac092b")
+	)
 	(circle
 		(center 92.09 88.67)
 		(radius 33)
@@ -67,6 +80,19 @@
 		)
 		(uuid "f407a9e5-5551-59a2-a2f3-95e34f870430")
 	)
+	(rectangle
+		(start 11.59 45.67)
+		(end 18.59 49.67)
+		(stroke
+			(width 0.15)
+			(type solid)
+			(color 96 96 96 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-5f54-5093-933e-13d81886b97b")
+	)
 	(arc
 		(start 110.2476 108.3425)
 		(mid 110.0505 106.6305)
@@ -82,8 +108,21 @@
 		(uuid "f407a9e5-5fb3-5383-a267-91b62f7b9cd6")
 	)
 	(rectangle
+		(start 84.7621 102.561)
+		(end 99.4179 106.879)
+		(stroke
+			(width 0.15)
+			(type dash)
+			(color 160 160 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-62d9-5955-bf2c-2641fa1dd7ed")
+	)
+	(rectangle
 		(start 154.94 27.94)
-		(end 281.94 46.99)
+		(end 281.94 53.34)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -163,6 +202,19 @@
 		)
 		(uuid "f407a9e5-b4f6-54ee-a560-414f2823fc48")
 	)
+	(rectangle
+		(start 78.4566 75.0366)
+		(end 85.8459 82.4259)
+		(stroke
+			(width 0.15)
+			(type dash)
+			(color 160 160 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-b83a-5ad7-ab70-551a93ffb2b8")
+	)
 	(arc
 		(start 112.1161 107.1812)
 		(mid 112.3132 108.8932)
@@ -222,7 +274,7 @@
 	)
 	(text "STACKUP"
 		(exclude_from_sim no)
-		(at 154.94 52.07 0)
+		(at 154.94 58.42 0)
 		(effects
 			(font
 				(size 2 2)
@@ -259,7 +311,7 @@
 	)
 	(text "HOLES AND CONNECTORS"
 		(exclude_from_sim no)
-		(at 154.94 88.9 0)
+		(at 154.94 95.25 0)
 		(effects
 			(font
 				(size 2 2)
@@ -270,17 +322,17 @@
 		)
 		(uuid "f407a9e5-a475-5067-868b-34541f7e5b16")
 	)
-	(text "The board has no mounting hole and no connector (J<n>) yet."
+	(text "J1 (bottom)"
 		(exclude_from_sim no)
-		(at 154.94 92.3 0)
+		(at 85.7621 103.561 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 96 96 96 1)
+				(color 160 160 160 1)
 			)
 			(justify left top)
 		)
-		(uuid "f407a9e5-b626-5073-a00b-3e3046295734")
+		(uuid "f407a9e5-b110-52b7-b621-7f4f327e9e72")
 	)
 	(text "BOARD OUTLINE"
 		(exclude_from_sim no)
@@ -294,6 +346,18 @@
 			(justify left top)
 		)
 		(uuid "f407a9e5-bbcc-5a08-a343-2fcfa52bfc0d")
+	)
+	(text "J2 (bottom)"
+		(exclude_from_sim no)
+		(at 79.4566 76.0366 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 160 160 160 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-cc4e-5b2a-9218-f36eeebb3406")
 	)
 	(text "66.00"
 		(exclude_from_sim no)
@@ -320,7 +384,7 @@
 	)
 	(text "Total 1 mm with the solder mask; copper finish None. Read from tag-board.kicad_pcb (Board Setup, Physical Stackup)."
 		(exclude_from_sim no)
-		(at 154.94 81.28 0)
+		(at 154.94 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -329,6 +393,29 @@
 			(justify left top)
 		)
 		(uuid "f407a9e5-f451-51a2-bb0a-b0187dabaca4")
+	)
+	(text "J5"
+		(exclude_from_sim no)
+		(at 15.09 47.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-f9bf-5ce7-b301-4babd3ec79d5")
+	)
+	(text "J3 (bottom)"
+		(exclude_from_sim no)
+		(at 87.8221 84.4021 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 160 160 160 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-fe2f-5319-a3b1-461abc549b82")
 	)
 	(text_box "[${#}] ${TITLE}"
 		(exclude_from_sim no)
@@ -353,10 +440,10 @@
 		)
 		(uuid "f407a9e5-8743-593b-8a65-4be7cb165bba")
 	)
-	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup)\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nEvery fitted part needs MPN and Manufacturer; add LCSC for JLCPCB assembly.\nDNP parts: set both Do not populate and Exclude from bill of materials.\nFiducials FID1.., mounting holes H1.. (kept out of the BOM and placement files)."
+	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup)\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nBare boards with a top and bottom stencil; built by hand (reflow both sides: domes and module on top, FPC\nconnector and battery contacts on the bottom).\n2 layers, 1.0 mm (the shells clamp a 1.0 mm board). ENIG, so the dome pads stay flat and clean.\nEvery fitted part needs MPN and Manufacturer.\nDNP parts: set both Do not populate and Exclude from bill of materials.\nTest points and the Tag-Connect pads (J5) stay out of the BOM and placement files."
 		(exclude_from_sim no)
 		(at 156.94 33.94 0)
-		(size 123 12.05)
+		(size 123 18.4)
 		(margins 1 1 1 1)
 		(stroke
 			(width -0.0001)
@@ -507,7 +594,7 @@
 		(cells
 			(table_cell "Layer"
 				(exclude_from_sim no)
-				(at 154.94 57.15 0)
+				(at 154.94 63.5 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -525,7 +612,7 @@
 			)
 			(table_cell "Type"
 				(exclude_from_sim no)
-				(at 185.42 57.15 0)
+				(at 185.42 63.5 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -543,7 +630,7 @@
 			)
 			(table_cell "Thickness (mm)"
 				(exclude_from_sim no)
-				(at 215.9 57.15 0)
+				(at 215.9 63.5 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -561,7 +648,7 @@
 			)
 			(table_cell "Material"
 				(exclude_from_sim no)
-				(at 246.38 57.15 0)
+				(at 246.38 63.5 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -579,7 +666,7 @@
 			)
 			(table_cell "F.Mask"
 				(exclude_from_sim no)
-				(at 154.94 60.96 0)
+				(at 154.94 67.31 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -596,7 +683,7 @@
 			)
 			(table_cell "solder mask"
 				(exclude_from_sim no)
-				(at 185.42 60.96 0)
+				(at 185.42 67.31 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -613,7 +700,7 @@
 			)
 			(table_cell "0.01"
 				(exclude_from_sim no)
-				(at 215.9 60.96 0)
+				(at 215.9 67.31 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -630,7 +717,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 60.96 0)
+				(at 246.38 67.31 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -647,7 +734,7 @@
 			)
 			(table_cell "F.Cu"
 				(exclude_from_sim no)
-				(at 154.94 64.77 0)
+				(at 154.94 71.12 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -664,7 +751,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 64.77 0)
+				(at 185.42 71.12 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -681,7 +768,7 @@
 			)
 			(table_cell "0.035"
 				(exclude_from_sim no)
-				(at 215.9 64.77 0)
+				(at 215.9 71.12 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -698,7 +785,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 64.77 0)
+				(at 246.38 71.12 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -715,7 +802,7 @@
 			)
 			(table_cell "dielectric 1"
 				(exclude_from_sim no)
-				(at 154.94 68.58 0)
+				(at 154.94 74.93 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -732,7 +819,7 @@
 			)
 			(table_cell "core"
 				(exclude_from_sim no)
-				(at 185.42 68.58 0)
+				(at 185.42 74.93 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -749,7 +836,7 @@
 			)
 			(table_cell "0.91"
 				(exclude_from_sim no)
-				(at 215.9 68.58 0)
+				(at 215.9 74.93 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -766,7 +853,7 @@
 			)
 			(table_cell "FR4"
 				(exclude_from_sim no)
-				(at 246.38 68.58 0)
+				(at 246.38 74.93 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -783,7 +870,7 @@
 			)
 			(table_cell "B.Cu"
 				(exclude_from_sim no)
-				(at 154.94 72.39 0)
+				(at 154.94 78.74 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -800,7 +887,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 72.39 0)
+				(at 185.42 78.74 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -817,7 +904,7 @@
 			)
 			(table_cell "0.035"
 				(exclude_from_sim no)
-				(at 215.9 72.39 0)
+				(at 215.9 78.74 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -834,7 +921,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 72.39 0)
+				(at 246.38 78.74 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -851,7 +938,7 @@
 			)
 			(table_cell "B.Mask"
 				(exclude_from_sim no)
-				(at 154.94 76.2 0)
+				(at 154.94 82.55 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -868,7 +955,7 @@
 			)
 			(table_cell "solder mask"
 				(exclude_from_sim no)
-				(at 185.42 76.2 0)
+				(at 185.42 82.55 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -885,7 +972,7 @@
 			)
 			(table_cell "0.01"
 				(exclude_from_sim no)
-				(at 215.9 76.2 0)
+				(at 215.9 82.55 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -902,7 +989,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 76.2 0)
+				(at 246.38 82.55 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -916,6 +1003,460 @@
 					(justify left top)
 				)
 				(uuid "f407a9e5-49d2-5b96-9bda-1d85800a4107")
+			)
+		)
+	)
+	(table
+		(column_count 5)
+		(border
+			(external yes)
+			(header yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(separators
+			(rows yes)
+			(cols yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(column_widths 11.43 26.67 12.7 12.7 12.7)
+		(row_heights 3.175 3.175 3.175 3.175 3.175)
+		(uuid "f407a9e5-a095-567c-a0a4-e44e6879ac7c")
+		(cells
+			(table_cell "Ref"
+				(exclude_from_sim no)
+				(at 154.94 99.06 0)
+				(size 11.43 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-7d78-55c1-b1fd-3e44e80b7a84")
+			)
+			(table_cell "Part"
+				(exclude_from_sim no)
+				(at 166.37 99.06 0)
+				(size 26.67 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-9409-5c86-8a46-5834e39055c3")
+			)
+			(table_cell "Side"
+				(exclude_from_sim no)
+				(at 193.04 99.06 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-b9d0-5cc3-9945-12df38e5e42f")
+			)
+			(table_cell "X (mm)"
+				(exclude_from_sim no)
+				(at 205.74 99.06 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-b39f-5c63-9f7f-060fc31f1755")
+			)
+			(table_cell "Y (mm)"
+				(exclude_from_sim no)
+				(at 218.44 99.06 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-a455-5e30-bc0e-d01acbe36fe6")
+			)
+			(table_cell "J1"
+				(exclude_from_sim no)
+				(at 154.94 102.235 0)
+				(size 11.43 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-eaa9-5cba-92e5-32d7ecf87cec")
+			)
+			(table_cell "FH34SRJ-24S-0.5SH(50)"
+				(exclude_from_sim no)
+				(at 166.37 102.235 0)
+				(size 26.67 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-9554-5eae-a709-1f2cc3845992")
+			)
+			(table_cell "bottom"
+				(exclude_from_sim no)
+				(at 193.04 102.235 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-cd01-5c2b-8c86-98f40dc03b4b")
+			)
+			(table_cell "33.00"
+				(exclude_from_sim no)
+				(at 205.74 102.235 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-fb88-5969-8153-0d7ea95d4047")
+			)
+			(table_cell "16.95"
+				(exclude_from_sim no)
+				(at 218.44 102.235 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-a9c0-5b02-8018-902219887dd9")
+			)
+			(table_cell "J2"
+				(exclude_from_sim no)
+				(at 154.94 105.41 0)
+				(size 11.43 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-2d4e-502a-bcc8-1c5e2933d481")
+			)
+			(table_cell "BAT+ side finger"
+				(exclude_from_sim no)
+				(at 166.37 105.41 0)
+				(size 26.67 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-a7ec-5b9e-9974-be0c4f0cfcdf")
+			)
+			(table_cell "bottom"
+				(exclude_from_sim no)
+				(at 193.04 105.41 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-2db1-5463-964c-0c7b7d4fbf97")
+			)
+			(table_cell "23.19"
+				(exclude_from_sim no)
+				(at 205.74 105.41 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-6a2e-59d3-af8e-068b3bb8f07c")
+			)
+			(table_cell "42.81"
+				(exclude_from_sim no)
+				(at 218.44 105.41 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-07cd-5917-96e7-43028e06d88c")
+			)
+			(table_cell "J3"
+				(exclude_from_sim no)
+				(at 154.94 108.585 0)
+				(size 11.43 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-e226-535f-a8cf-af9acf2ab635")
+			)
+			(table_cell "BAT- centre spring"
+				(exclude_from_sim no)
+				(at 166.37 108.585 0)
+				(size 26.67 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-e9b5-5d2c-ae23-c9600af8bd3f")
+			)
+			(table_cell "bottom"
+				(exclude_from_sim no)
+				(at 193.04 108.585 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-3e23-5ac5-aedb-51b2eb1cfd55")
+			)
+			(table_cell "33.00"
+				(exclude_from_sim no)
+				(at 205.74 108.585 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-55da-5d8c-8098-4fe94769752d")
+			)
+			(table_cell "33.00"
+				(exclude_from_sim no)
+				(at 218.44 108.585 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-3fcd-5b77-9a76-c9e79dfbff67")
+			)
+			(table_cell "J5"
+				(exclude_from_sim no)
+				(at 154.94 111.76 0)
+				(size 11.43 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-5f66-5c63-8fd6-b50994f8c0d9")
+			)
+			(table_cell "TC2030-NL"
+				(exclude_from_sim no)
+				(at 166.37 111.76 0)
+				(size 26.67 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-1667-57b9-9776-e191fd0a05df")
+			)
+			(table_cell "top"
+				(exclude_from_sim no)
+				(at 193.04 111.76 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-5f7e-5a57-81ca-e9b15ccde269")
+			)
+			(table_cell "-44.00"
+				(exclude_from_sim no)
+				(at 205.74 111.76 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-983f-5bfa-9b29-621aa04f6e24")
+			)
+			(table_cell "74.00"
+				(exclude_from_sim no)
+				(at 218.44 111.76 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-991b-599f-9f3f-a893db668fbb")
 			)
 		)
 	)

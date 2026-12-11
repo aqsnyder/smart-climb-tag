@@ -391,6 +391,16 @@
       {
         "bus_width": 12,
         "line_style": 0,
+        "name": "Power_Local",
+        "pcb_color": "rgb(194, 0, 0)",
+        "priority": 9,
+        "schematic_color": "rgb(194, 0, 0)",
+        "tuning_profile": "",
+        "wire_width": 10
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
         "name": "RF_50R",
         "pcb_color": "rgb(194, 0, 194)",
         "priority": 1,
@@ -532,6 +542,70 @@
       {
         "netclass": "USB",
         "pattern": "*USB*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+EPD"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/DCC"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/DECD"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/VDD_EPD"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/VGH"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/VGL"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/VSH?"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/VSL"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "*/VCOM"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/GDR"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/RESE"
+      },
+      {
+        "netclass": "Clock",
+        "pattern": "*/XL?"
+      },
+      {
+        "netclass": "Debug",
+        "pattern": "*/NRESET"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "BTN_*"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "EPD_*"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "ACC_*"
       }
     ]
   },

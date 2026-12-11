@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336">
+  <!-- Smart climb tag title-block badge. Render: python3 hw/logo/make_logo.py -->
+  <rect x="8" y="8" width="784" height="320" rx="48" fill="#1d2733"/>
+  <!-- the tag: a round puck with an e-paper window and a grade mark -->
+  <circle cx="160" cy="168" r="100" fill="none" stroke="#f2a03d" stroke-width="16"/>
+  <rect x="114" y="122" width="92" height="92" rx="12" fill="#eef1ec"/>
+  <path d="M132 194 L160 144 L188 194 Z" fill="#1d2733"/>
+  <text x="296" y="150" font-family="DejaVu Sans" font-weight="bold" font-size="54" fill="#f2a03d" letter-spacing="2">smart</text>
+  <text x="292" y="236" font-family="DejaVu Sans" font-weight="bold" font-size="78" fill="#eef1ec">climb tag</text>
+</svg>
