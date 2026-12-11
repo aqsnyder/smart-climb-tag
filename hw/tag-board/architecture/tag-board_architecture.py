@@ -104,7 +104,7 @@ def build():
     d.line('ctl', [j1.L(83.5), boost.R(83.5)], label={'s': 'GDR, RESE', 'at': 'below', 'x': 307.0}, arrow='both')
     d.line('power_local', [j1.L(caps.cy), caps.R()], arrow='none', label={'s': 'rails', 'at': 'above',
                                                                           'x': 310.0})
-    d.line('bus', [u1.pin('r', 120, 'P2.00–P2.05'), j1.L(120)], label={'s': 'EPD SPI, control', 'x': CH},
+    d.line('bus', [u1.pin('r', 120, 'P2.01–P2.05, P2.09'), j1.L(120)], label={'s': 'EPD SPI, control', 'x': CH},
            n={'n': 6, 't': 0.6})
     panel = d.block('PANEL', RX, 68, RW, 'E-paper panel', ['1.54 in, 200 × 200', 'SSD1681 controller',
                                                            'GDEY0154D67 class'], kind='off')
@@ -116,7 +116,7 @@ def build():
     sw = d.block('SW', 244, 161, 54, 'Snap domes', ['SW1–SW4 Snaptron GX05300', 'N, E, S, W on the top, to GND'],
                  note=4)
     d.line('bus', [u1.pin('r', 149.5, 'P1.11, P1.12'), u2.L(149.5)], label={'s': 'ACC I2C', 'x': CH})
-    d.line('ctl', [u2.L(154.5), u1.pin('r', 154.5, 'P1.13, P1.14')], label={'s': 'ACC_INT1, INT2', 'x': CH})
+    d.line('ctl', [u2.L(154.5), u1.pin('r', 154.5, 'P1.10, P1.13')], label={'s': 'ACC_INT1, INT2', 'x': CH})
     d.line('ctl', [sw.L(), u1.pin('r', sw.cy, 'P0.00–P0.03')], label={'s': 'BTN_N, E, S, W', 'x': CH})
 
     # ------------------------------------------------------------------------------- legend and footnotes

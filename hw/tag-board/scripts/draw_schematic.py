@@ -114,8 +114,9 @@ class Draw:
     def __init__(self, sh):
         self.sh = sh
 
-    def part(self, ref, lib, value, fp, x, y, rot=0, fields=None, where='auto', dnp=False, mirror=None, **kw):
-        self.sh.add_symbol(ref, lib, value, fp, fields or {}, dnp=dnp)
+    def part(self, ref, lib, value, fp, x, y, rot=0, fields=None, where='auto', dnp=False, mirror=None, in_bom=True,
+             **kw):
+        self.sh.add_symbol(ref, lib, value, fp, fields or {}, dnp=dnp, in_bom=in_bom)
         return self.sh.place(ref, x, y, rot, mirror=mirror, fields=where, **kw)
 
     def lab(self, p, pin, name, n=2, glob=False, shape='bidirectional'):
@@ -198,7 +199,8 @@ def comment(sh, text):
 
 def tp(d, ref, value, x, y, where='right'):
     """A test point with its pin on a wire at (x, y), circle above."""
-    return d.part(ref, 'Connector:TestPoint', value, 'TestPoint:TestPoint_Pad_D1.0mm', x, y, 0, {}, where)
+    return d.part(ref, 'Connector:TestPoint', value, 'TestPoint:TestPoint_Pad_D1.0mm', x, y, 0, {}, where,
+                  in_bom=False)
 
 
 def hang(d, ref, value, x, rail, fp=C0402, fields=None, dnp=False, drop=3.81):
@@ -223,7 +225,8 @@ def draw_power(sh):
     a = jp.pin('1')
     j1 = d.part('JP1', 'Jumper:SolderJumper_2_Bridged', 'I_MEAS',
                 'Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm', a[0] + 27.94, ry, 0,
-                {'Notes': 'Bridged in copper; cut to measure the cell current (not in the BOM)'}, 'above')
+                {'Notes': 'Bridged in copper; cut to measure the cell current (not in the BOM)'}, 'above',
+                in_bom=False)
     sh.wire(a, j1.pin('1'))
     sh.label('VBAT', (a[0] + 2.54, ry), 'right')
     sh.flag((a[0] + 10.16, ry), 'up')
@@ -255,7 +258,7 @@ def draw_power(sh):
 
     sh.block(20.32, 99.06, 177.8, 147.32, 'E-PAPER SUPPLY SWITCH',
              'the panel and its booster are off between refreshes (SSD1681 deep sleep is up to 2 uA)')
-    q = d.part('Q1', 'Device:Q_PMOS', 'DMG2305UX', 'Package_TO_SOT_SMD:SOT-23', 60.96, 124.46, 270,
+    q = d.part('Q1', 'Transistor_FET:Q_PMOS_GSD', 'DMG2305UX', 'Package_TO_SOT_SMD:SOT-23', 60.96, 124.46, 270,
                mf('DMG2305UX-7', 'Diodes Inc.', 'P-FET, Vgs(th) -0.9 V max, 1.0 mm tall'), 'above', mirror='x')
     src, drn, g = q.pin('S'), q.pin('D'), q.pin('G')
     ry = src[1]
@@ -284,10 +287,14 @@ def draw_power(sh):
 GPIO = {  # module pin name -> net (None: spare, no-connect)
     'P0.00': 'BTN_N', 'P0.01': 'BTN_E', 'P0.02': 'BTN_S', 'P0.03': 'BTN_W', 'P0.04': None,
     'P1.00/XL1': 'XL1', 'P1.01/XL2': 'XL2', 'P1.02/NFC1': None, 'P1.03/NFC2': None,
-    'P1.04': None, 'P1.05': None, 'P1.06': None, 'P1.07': None, 'P1.08': None, 'P1.09': None, 'P1.10': None,
-    'P1.11': 'ACC_SCL', 'P1.12': 'ACC_SDA', 'P1.13': 'ACC_INT1', 'P1.14': 'ACC_INT2', 'P1.15': None,
-    'P2.00': 'EPD_DC', 'P2.01': 'EPD_SCK', 'P2.02': 'EPD_MOSI', 'P2.03': 'EPD_RST', 'P2.04': 'EPD_BUSY',
-    'P2.05': 'EPD_CS', 'P2.06': 'EPD_PWR_N', 'P2.07': 'SWO', 'P2.08': None, 'P2.09': None, 'P2.10': None,
+    # Layout (12/11): EPD_DC moved off P2.00 (pad 12) and ACC_INT2 off P1.14 (pad 36). Both are inner-row pads; pad 12
+    # walled in P2.01/SCK (pad 17), which then had no way out, and pad 36 had no room for its via. P2.09 (pad 13) and
+    # P1.10 (pad 41) are outer pads. DC is a plain GPIO (Zephyr's mipi-dbi-spi drives dc-gpios); SCK, MOSI and CSN
+    # stay on SPIM00's dedicated P2.01, P2.02, P2.05.
+    'P1.04': None, 'P1.05': None, 'P1.06': None, 'P1.07': None, 'P1.08': None, 'P1.09': None, 'P1.10': 'ACC_INT2',
+    'P1.11': 'ACC_SCL', 'P1.12': 'ACC_SDA', 'P1.13': 'ACC_INT1', 'P1.14': None, 'P1.15': None,
+    'P2.00': None, 'P2.01': 'EPD_SCK', 'P2.02': 'EPD_MOSI', 'P2.03': 'EPD_RST', 'P2.04': 'EPD_BUSY',
+    'P2.05': 'EPD_CS', 'P2.06': 'EPD_PWR_N', 'P2.07': 'SWO', 'P2.08': None, 'P2.09': 'EPD_DC', 'P2.10': None,
     'SWDIO': 'SWDIO', 'SWDCLK': 'SWDCLK', 'NRESET': 'NRESET',
 }
 LOCAL = {'XL1', 'XL2', 'SWDIO', 'SWDCLK', 'NRESET', 'SWO'}
