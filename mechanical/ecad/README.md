@@ -9,7 +9,7 @@ The board's shape and everything around it come from the Onshape model. This fol
 | `board_interface.png` | Picture of the same data |
 | `export_interface.py` | Makes the three files above from an Onshape version |
 
-Current source: Onshape **V18** `90b6fd7911ca8c35f01effd2` (see `board_interface.json`). V14 added a top‑side height limit at the board edge, under the front shell's 45° inner wall (0.45 mm at the edge). V18 added a bottom keep-out sector at +y for the shell clocking key.
+Current source: Onshape **V19** `af067565c573859f5eb27e27` (see `board_interface.json`). V14 added a top‑side height limit at the board edge, under the front shell's 45° inner wall (0.45 mm at the edge). V18 added a bottom keep-out sector at +y for the shell clocking key.
 
 ## Who owns what
 
