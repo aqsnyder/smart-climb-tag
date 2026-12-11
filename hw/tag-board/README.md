@@ -28,7 +28,7 @@ Parts were picked on engineering merit; `bom/parts.csv` follows them. Values mar
 | Q2, L2, D1–D3, R2, C10–C18 | Si1308EDL, 10 µH, 3 × MBR0530, RESE, 1 µF caps | SSD1681 gate‑voltage booster per the Good Display reference circuit. L2 (10 µH) and R2 (2.2 Ω) are *guesses* until checked against the panel's reference schematic. |
 | Q1, R1 | Diodes DMG2305UX‑7 + 1 MΩ | Switches the panel rail (+EPD) off between refreshes. EPD_PWR_N low = panel on. No reverse‑polarity FET: the door only takes the cell one way up. Firmware drives every EPD line low before switching the rail off, so the panel isn't back‑powered. |
 | C1, C2 | 2 × Murata 47 µF 0805 | Bulk on the cell for refresh and radio peaks. Size is a *guess* (Q‑13). |
-| J2, J3 | Keystone 122 (+, side finger on the can), 112 (−, centre spring) | Keystone's catalog pair for CR2450. Pads from catalog p.38: 122 1.4 × 4.0, 112 3.56 × 4.0, 11.4 mm between the inner pad edges, 112 centred under the cell. Models are envelopes fitted to the vendor STEPs (those are SnapMagic‑licensed, no redistribution). **Mechanical check:** the 112 is 1.0 mm tall free and our cell‑to‑PCB gap is 1.0 mm, so it has no preload yet; the 122 stands 5.4 mm below the board at r 13.2–16.7 mm, past the 4.0 mm bottom limit, so the back shell needs a pocket for it. |
+| J2, J3 | Keystone 122 (+, side finger on the can), 112 (−, centre spring) | Keystone's catalog pair for CR2450. Pads from catalog p.38: 122 1.4 × 4.0, 112 3.56 × 4.0, 11.4 mm between the inner pad edges, 112 centred under the cell. Models are envelopes fitted to the vendor STEPs (those are SnapMagic‑licensed, no redistribution). Onshape V20 fits them: the cell now sits 0.6 mm under the board (0.4 mm preload on the 112, *guess* at the right working height) and the back shell has a pocket for the 122 finger at 135°. `apply_to_kicad.py --place` puts J3 on the cell centre and J2 at 135°. |
 | SW1–SW4 | Snaptron GX05300, 5 mm 4‑leg domes | Buttons at the edge midpoints (D‑16). Footprint pads are a *guess* from the dome size; `apply_to_kicad.py --place` locks them at the CAD positions (SW1 E, SW2 N, SW3 W, SW4 S). |
 | J5 | Tag‑Connect TC2030‑NL pads | SWD, reset and SWO on the board bottom. Not fitted, not in the BOM. |
 
@@ -47,7 +47,6 @@ Unused pins are marked no‑connect. P1.02/P1.03 are the NFC pins.
 
 ## Open items
 
-- CAD for the battery contacts: cell‑to‑PCB gap under 1.0 mm for 112 preload, and a back‑shell pocket for the 122 finger (next Onshape version).
 - Booster values L2 and R2: check against the Good Display reference image or Aaron's Waveshare Driver HAT.
 - Crystal load capacitance vs the nRF54L15 internal caps.
 - Placement: run `apply_to_kicad.py --place` after the netlist is in the board, module at the edge with the antenna clear.

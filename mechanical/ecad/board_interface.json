@@ -2,7 +2,7 @@
  "source": {
   "onshape_document": "d04091a63351f1b3ff3ee3be",
   "element": "15bdec0e9a38072be9418483",
-  "version": "af067565c573859f5eb27e27",
+  "version": "12d6988d7faf0123fae687ad",
   "generated_by": "mechanical/ecad/export_interface.py",
   "units": "mm",
   "frame": "front view (display side), tag centre = 0,0; z = height above the wall in the Assembled layout"
@@ -235,10 +235,38 @@
   ],
   "d": 24.5,
   "z": [
-   6.0,
-   11.0
+   6.4,
+   11.4
   ],
-  "note": "CR2450 sits on the battery door below the board, negative face up. Contacts on the PCB bottom: a centre spring on the negative face and a side finger on the can wall (positive); a reversed cell then touches only positive, so it cannot short. Parts not chosen."
+  "note": "CR2450 sits on the battery door below the board, negative face up. Contacts on the PCB bottom: a centre spring on the negative face and a side finger on the can wall (positive); a reversed cell touches neither terminal pair, so it cannot short."
+ },
+ "battery_contacts": {
+  "negative": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "part": "Keystone 112",
+    "pad": [
+     3.56,
+     4.0
+    ],
+    "note": "centred on the cell, arms along the radius to the 122; free height 1.0, compressed into the cell gap"
+   }
+  ],
+  "positive": [
+   {
+    "x": -9.815,
+    "y": 9.815,
+    "angle_deg": 135.0,
+    "part": "Keystone 122",
+    "pad": [
+     1.4,
+     4.0
+    ],
+    "note": "pad centre; the finger leans in toward the cell centre and stands 5.4 mm below the board in a back-shell pocket"
+   }
+  ],
+  "rule": "Keystone catalog p.38: 11.4 mm between the inner pad edges for a CR2450"
  },
  "height_keepouts": {
   "top": [
@@ -316,7 +344,7 @@
      "y": 0.0,
      "r": 12.75
     },
-    "max_depth": 1.0
+    "max_depth": 0.6
    },
    {
     "region": "shell alignment lip (back shell, under the board edge)",

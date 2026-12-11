@@ -20,8 +20,8 @@ group name "MCAD interface"):
   centre, so STEP and position exports come out in the Onshape frame
 
 With --place it also moves the footprints that the interface fixes to their
-positions and locks them: SW1..SW4 (domes E, N, W, S) and J1 (e-paper FPC
-connector, bottom side). Everything else is ECAD's to place.
+positions and locks them: SW1..SW4 (domes E, N, W, S), J1 (e-paper FPC
+connector, bottom side) and J2/J3 (Keystone 122/112 battery contacts, bottom). Everything else is ECAD's to place.
 
 KiCad's y axis points down; the interface is a front view with y up, so
 y_kicad = CY - y.
@@ -286,6 +286,21 @@ def place(board, iface):
         j.SetPosition(pt((x0 + x1) / 2, (y0 + y1) / 2))
         j.SetLocked(True)
         moved.append("J1")
+    # battery contacts (bottom): J3 Keystone 112 on the cell centre with its arms along the radius to J2,
+    # J2 Keystone 122 with its finger (footprint +x) towards the cell. On a flipped footprint local +x points at
+    # front-view angle (orientation + 180), so orientation = the 122's angle puts the finger toward the centre.
+    bc = iface.get("battery_contacts")
+    for ref, key in (("J3", "negative"), ("J2", "positive")):
+        f = board.FindFootprintByReference(ref)
+        if not (f and bc and bc.get(key)):
+            continue
+        c = bc[key][0]
+        if not f.IsFlipped():
+            f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        f.SetPosition(pt(c["x"], c["y"]))
+        f.SetOrientationDegrees(bc["positive"][0]["angle_deg"])
+        f.SetLocked(True)
+        moved.append(ref)
     return moved
 
 
@@ -310,7 +325,7 @@ def main():
     ap.add_argument("board")
     ap.add_argument("--interface", default=os.path.join(HERE, "board_interface.json"))
     ap.add_argument("--dxf", default=os.path.join(HERE, "board_outline.dxf"))
-    ap.add_argument("--place", action="store_true", help="also place and lock SW1..SW4 and J1")
+    ap.add_argument("--place", action="store_true", help="also place and lock SW1..SW4, J1 and the battery contacts J2/J3")
     a = ap.parse_args()
     iface = json.load(open(a.interface))
     board = pcbnew.LoadBoard(a.board)
