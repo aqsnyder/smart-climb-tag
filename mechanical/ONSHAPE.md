@@ -1,6 +1,15 @@
 # Onshape model
 
-## Board STEP refresh (V28 `c4c338993c81b4ddb56f21ca`, 12/11, latest)
+## Shell screw as bought (V29 `9f11186f1343d775c16894f5`, 12/11, latest)
+
+Aaron asked whether the M2 screw model matched what was bought and whether the self-tapping point was accounted for. The bought screw is Zoro Select [1PU89](https://www.zoro.com/i/G0593013/) (Grainger MPN): a PT-style thread-forming screw for thermoplastics, M2 × 0.89 (Zoro lists 0.91), pan head 3.5 × 1.3, Torx T5, blunt point, 1.65 mm recommended pilot, ASME B18.6.3. A PT-style M2 has thread major Ø2.00–2.14, core Ø1.15, head Ø3.22–3.50 × 1.20–1.40 (CDE Fasteners Type PT pan head spec, Dec 2020). V26 drew it as a Ø2.0 flat-ended cylinder with a Ø3.8 × 1.5 head.
+
+- **Screw (SCT-305):** head Ø3.5 × 1.3, body Ø2.0 (thread major), last 0.9 mm tapers to the Ø1.15 core (one pitch of lead; *guess*, the listing doesn't give the point). Threads not modelled, so the body still shows as a 0.15 mm overlap with the Ø1.7 pilot in an interference check: that is the thread bite, not a clash.
+- **Head seat:** counterbore floor 1.8 → 1.5 mm above the back face (`SCREW_SEAT`). The head top now sits 0.2 mm below the back face (0.1 with a max-height 1.4 head), and the tip stops 0.5 mm short of the pilot-hole bottom (was 0.2 mm). A thread-forming screw that bottoms out in a blind hole stalls or pushes on the 0.6 mm skin under the front face, and 0.2 mm was inside the print and PCB tolerance.
+- **Pilot:** unchanged at Ø1.7 (spec 1.65). Printed holes come out about 0.1 mm small, so it prints near the spec. Full-thread engagement in the boss is about 1.9 mm (2.8 mm from the PCB top to the tip, minus the tapered lead), about 1 × d; PT guidance for plastics is 2 × d. Fine for a clamp that only holds the shells, *guess*; the pull test still decides.
+- Back shell changed (counterbore); front shell, board interface and the PCB are unchanged. Renders not re-made: the change is below render scale.
+
+## Board STEP refresh (V28 `c4c338993c81b4ddb56f21ca`, 12/11)
 
 The tag board was re‑placed and re‑routed for loop inductance (`hw/tag-board/README.md`, *Switching loops*): the e‑paper booster is now one cluster on the bottom at about (17, −13) mm with its caps beside it, test points TP4 and TP5 moved with it, and C4 and C5 moved by U1. `hw/export/tag-board.step` was re‑exported and the **Tag board (KiCad)** tab updated in place, as for V27. All 41 instances resolve; the +12 mm placement and SCT numbers carried over. Tag parts are V26's.
 

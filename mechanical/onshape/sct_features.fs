@@ -76,6 +76,14 @@ const BTN_R = 25.5;         // buttons at N/E/S/W, clear of the e-paper module c
 const BTN_ANG = [0, 90, 180, 270];
 const SCREW_ANG = [45, 165, 285];   // 3 shell screws (Aaron 12/09): 15 deg off the nearest button
 const SCREW_R = 28.5;       // PCB is sandwiched at each screw: front boss above, back post below; only an M2 clearance hole in the board
+// M2 x 10 shell screw as bought (V29). SCREW_SEAT: head bearing face above the tag back face; with M2_L the tip
+// stops 0.5 mm short of the front-shell pilot bottom (was 0.2 mm with the 1.8 seat), so the screw can't bottom out
+const SCREW_SEAT = 1.5;
+const M2_HEAD_D = 3.5;
+const M2_HEAD_H = 1.3;
+const M2_L = 10.0;
+const M2_CORE = 1.15;
+const M2_LEAD = 0.9;
 const BOSS_R = 2.5;          // 1.3 mm wall around the Ø2.4 screw hole (1.2 mm print minimum, 12/10)
 const CLAMP_ANG = [105, 225, 345]; // PCB clamp pads (front) and posts (back), between the screws
 const CLAMP_R = 30.0;
@@ -283,7 +291,7 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
         cyl(context, o, pid + "c1" + ("scr" ~ i), scr[i][0], scr[i][1], 1.2, -1, BACK_H + 1);
-        cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, 1.8);
+        cyl(context, o, pid + "c1" + ("cb" ~ i), scr[i][0], scr[i][1], 2.2, -1, SCREW_SEAT);   // head seat (V29: was 1.8)
     }
     cutNs(context, pid, "c1");
     // door detent: a rounded ridge on the groove floor just before the locked position; the lug rides over it
@@ -541,8 +549,12 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
     const scr = polar(SCREW_R, SCREW_ANG);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
     {
-        cyl(context, o0, id + ("m2_" ~ i) + "head", scr[i][0], scr[i][1], 1.9, zb + 0.3, zb + 1.8);
-        cyl(context, o0, id + ("m2_" ~ i) + "shank", scr[i][0], scr[i][1], 1.0, zb + 1.79, zb + 11.8);
+        // V29: as bought (Zoro 1PU89, PT-style M2 x 0.89 thread-forming, ASME B18.6.3): pan head Ø3.5 x 1.3,
+        // thread major Ø2.0 (2.00-2.14), core Ø1.15, blunt point with a ~1 pitch tapered lead (guess: not on the listing)
+        cyl(context, o0, id + ("m2_" ~ i) + "head", scr[i][0], scr[i][1], M2_HEAD_D / 2, zb + SCREW_SEAT - M2_HEAD_H, zb + SCREW_SEAT);
+        cyl(context, o0, id + ("m2_" ~ i) + "shank", scr[i][0], scr[i][1], 1.0, zb + SCREW_SEAT - 0.01, zb + SCREW_SEAT + M2_L - M2_LEAD);
+        fCone(context, id + ("m2_" ~ i) + "tip", { "bottomCenter" : o0 + p3(scr[i][0], scr[i][1], zb + SCREW_SEAT + M2_L - M2_LEAD - 0.01),
+                    "topCenter" : o0 + p3(scr[i][0], scr[i][1], zb + SCREW_SEAT + M2_L), "bottomRadius" : mm(1.0), "topRadius" : mm(M2_CORE / 2) });
         joinAll(context, id + ("m2_" ~ i), "j");
     }
     // V26: PORON pad on the door (as fitted), CR2450 on the pad
@@ -745,7 +757,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             }
             info(context, id + "hw" + "wood", "SCT-306", "Any hardware store", "#10 x 1-1/4 in flat head wood screw", "Countersunk, 82 deg head; setters already carry these");
             for (var i = 0; i < size(SCREW_ANG); i += 1)
-                info(context, id + "hw" + ("m2_" ~ i), "SCT-305", "Zoro Select", "1PU89", "M2 x 10 thread-forming screw for plastic, pan head, Torx T5 (zinc). https://www.zoro.com/");
+                info(context, id + "hw" + ("m2_" ~ i), "SCT-305", "Zoro Select", "1PU89", "M2 x 10 PT-style thread-forming screw for plastic (M2 x 0.89), pan head 3.5 x 1.3, Torx T5, zinc; pilot 1.65. https://www.zoro.com/i/G0593013/");
             info(context, id + "hw" + "bneg", "SCT-203", "Keystone Electronics", "112", "SMT coin cell negative contact, 20-30 mm cells, 1.0 mm free height; pad 3.56 x 4.0 per catalog p.38. https://www.keyelco.com/product.cfm/product_id/762");
             info(context, id + "hw" + "bpos", "SCT-204", "Keystone Electronics", "122", "SMT coin cell positive contact, tall (3.5-7.7 mm cells); pad 1.4 x 4.0, 11.4 mm from the 112 pad per catalog p.38. https://www.keyelco.com/");
             info(context, id + "hw" + "cpad", "SCT-308", "Zoro Select", "ZUSA-MCP-93 (PORON 1/32 in sheet)", "Ø23 disc under the CR2450 on the battery door, 0.79 mm free, drawn at 0.4. Stuck to the door with a scrap of 3M 468MP. Same sheet as SCT-302. https://www.zoro.com/zoro-select-foam-sheet-microcellular-12-in-w-12-in-l-132-in-thick-black-zusa-mcp-93/i/G4034484/");
