@@ -21,7 +21,9 @@ CX, CY = 125.0, 125.0
 # ref: (x, y, rotation deg, side)  side T = top, B = bottom (seen from the front: KiCad mirrors it)
 PLACE = {
     # MCU, top, inside U1 (U1 pins 20 +BATT, 28 DCC, 30 DECD, 32/33 XL2/XL1 face the centre)
-    "C4": (18.3, 10.6, 90, "T"), "C5": (18.3, 12.6, 90, "T"),
+    # C5 (100n) stands 2.9 mm off U1's pad row: pins 16 and 18 between the supply pins need room for two vias
+    # there. C4 (4.7u) sits behind C5, out of the lane that pins 22-30 leave through (between +BATT and L1).
+    "C4": (16.2, 12.6, 90, "T"), "C5": (17.4, 12.6, 90, "T"),
     "L1": (19.0, 8.0, 90, "T"),
     # Y1 and its (DNP) load caps stay out of U1's corner and the E button cap (r 5 at 25.5, 0)
     "Y1": (20.2, 4.9, 0, "T"), "C6": (18.4, 2.8, 90, "T"), "C7": (19.9, 2.8, 90, "T"),
@@ -37,15 +39,21 @@ PLACE = {
     "Q1": (-13.6, -9.0, 0, "B"), "R1": (-16.4, -9.0, 90, "B"), "C3": (-8.8, -10.6, 90, "B"),
     "TP3": (-16.4, -11.6, 0, "B"),
     # panel rail caps, bottom, left of J1 (pins 18-24 are its left end)
-    "C10": (-9.6, -13.4, 0, "B"), "C11": (-9.6, -15.0, 0, "B"), "C14": (-9.6, -16.6, 0, "B"),
-    "C13": (-9.6, -18.2, 0, "B"), "C15": (-12.8, -13.4, 0, "B"), "C16": (-12.8, -15.0, 0, "B"),
-    "C17": (-12.8, -16.6, 0, "B"),
-    # booster, bottom, right of J1 (pins 2 GDR, 3 RESE, 5 VSH2 are its right end)
+    "C10": (-9.6, -13.4, 0, "B"), "C11": (-9.6, -15.0, 0, "B"),
+    "C13": (-9.6, -18.2, 0, "B"), "C16": (-12.8, -15.0, 0, "B"),
     "C12": (11.0, -17.4, 90, "B"),
-    "L2": (12.6, -11.0, 0, "B"), "Q2": (15.6, -13.4, 0, "B"), "R2": (15.6, -16.0, 0, "B"),
-    "R5": (12.8, -14.2, 90, "B"), "C18": (16.6, -8.8, 0, "B"),
-    "D1": (20.4, -11.0, 0, "B"), "D2": (20.4, -13.8, 0, "B"), "D3": (20.4, -16.6, 0, "B"),
-    "TP4": (24.2, -11.6, 0, "B"), "TP5": (24.2, -15.4, 0, "B"),
+    # booster, bottom, right of J1 (pins 2 GDR, 3 RESE are its right end). One tight cluster around Q2, laid out for
+    # loop inductance (kicad-loop-inductance, tag-board.loops.toml): the reservoir caps C14 (VGH), C15 (VGL) and the
+    # input cap C17 sit AT the booster, not at the connector (12/11: 30 mm away they made 52 nH and 39 nH loops).
+    #   boost ring:  Q2 drain -> D1 -> C14 -> GND -> R2 -> Q2 source, on Q2's connector side
+    #   pump:        Q2 drain -> C18 -> D2 (to GND) and D3 (to VGL) antiparallel, C15 across their far ends
+    #   L2 above the switch node with C17 at its supply end; R5 under the gate
+    "Q2": (17.3, -13.2, 90, "B"),
+    "D1": (15.15, -10.6, 0, "B"), "C14": (13.5, -13.25, 270, "B"), "R2": (15.21, -13.25, 270, "B"),
+    "C18": (19.2, -10.6, 0, "B"), "D2": (20.15, -13.95, 90, "B"), "D3": (22.45, -13.95, 270, "B"),
+    "C15": (21.3, -17.05, 180, "B"),
+    "L2": (17.3, -7.9, 270, "B"), "C17": (15.5, -7.0, 180, "B"), "R5": (17.5, -15.2, 180, "B"),
+    "TP4": (11.3, -12.0, 0, "B"), "TP5": (25.0, -14.0, 0, "B"),
 }
 
 

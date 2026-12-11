@@ -1,6 +1,12 @@
 # Onshape model
 
-## Board STEP refresh (V27 `73308f111382d4320d84f048`, 12/11, latest)
+## Board STEP refresh (V28 `c4c338993c81b4ddb56f21ca`, 12/11, latest)
+
+The tag board was re‑placed and re‑routed for loop inductance (`hw/tag-board/README.md`, *Switching loops*): the e‑paper booster is now one cluster on the bottom at about (17, −13) mm with its caps beside it, test points TP4 and TP5 moved with it, and C4 and C5 moved by U1. `hw/export/tag-board.step` was re‑exported and the **Tag board (KiCad)** tab updated in place, as for V27. All 41 instances resolve; the +12 mm placement and SCT numbers carried over. Tag parts are V26's.
+
+Check (every board part against every tag part, manifold3d on the workspace tessellation): no overlap with the shells, door, magnets, panel, foam or cell pad. The only overlaps are the ones left on purpose (112 × cell 1.84 mm³, FH34 × FPC tail 1.13 mm³) and each board part against its own envelope in *Tag parts* (those envelopes are suppressed in the assembly). `check_heights.py`: 0 problems.
+
+## Board STEP refresh (V27 `73308f111382d4320d84f048`, 12/11)
 
 The Keystone 122 model in `hw/lib` now has its arm drawn as fitted on a CR2450 (swung back about the top bend until its face is 0.03 mm off the Ø24.5 can). Before, it was in its free state, with the tip 0.8 mm inside the can's radius, which gave the 0.85 mm³ hit in the V25 check below. Re-exported `hw/export/tag-board.step` and updated the **Tag board (KiCad)** tab in place: `POST /blobelements/d/…/w/…/e/c4565569eea30973c2c363fa` with the new file and `translate=true`, `flattenAssemblies=true`. The import feature follows the new blob, and part ids, the SCT numbers, the +12 mm placement and the suppressed envelopes all carry over (41 instances checked). Tag parts are V26's.
 

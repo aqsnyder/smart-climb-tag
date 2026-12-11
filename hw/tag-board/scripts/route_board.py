@@ -1,15 +1,22 @@
 """Ground pours and the Freerouting round trip for the tag board.
 
-    kipy hw/tag-board/scripts/route_board.py prep /tmp/tag-board.dsn     # GND pours + GND fan-out vias, export DSN
+    kipy hw/tag-board/scripts/route_board.py prep /tmp/tag-board.dsn     # rip up, pre-route, pours, DSN
     xvfb-run -a java -jar freerouting-1.9.0.jar -de /tmp/tag-board.dsn -do /tmp/tag-board.ses -mp 100 -mt 1
     kipy hw/tag-board/scripts/route_board.py import /tmp/tag-board.ses   # import the routes, stitch, refill the pours
+    kicad-cli pcb drc --format json --severity-all -o /tmp/drc.json hw/tag-board/tag-board.kicad_pcb
+    kipy hw/tag-board/scripts/route_board.py prune /tmp/drc.json         # only if DRC lists dangling tracks; repeat
 
-prep also narrows Power to 0.2 and GND to 0.25 mm in the DSN only (U1 and J1 pads are 0.3 mm wide on a 0.5-0.55 mm
-pitch, so a 0.4 mm track can't leave them; the cell's own 10-30 ohm swamps a 0.2 mm track's few tens of milliohms),
-drops rule areas that only keep parts out (KiCad exports them as full keepouts), gives signals 0.5/0.2 vias and
-moves the outline and cut-outs in by 0.06 mm for the 0.25 mm edge clearance.
+prep removes every track and via, then draws the tracks that matter by fixed geometry and locks them: the e-paper
+booster's hot loops (PRE_TRACKS), U1's supply loop with the two signal pins inside it (PRE_FRONT) and the reset
+line under the module (PRE_BACK). KiCad writes locked tracks to the DSN as fixed wires, so Freerouting routes the
+rest around them. prep also narrows Power to 0.2 and GND to 0.25 mm in the DSN only (U1 and J1 pads are 0.3 mm
+wide on a 0.5-0.55 mm pitch, so a 0.4 mm track can't leave them; the cell's own 10-30 ohm swamps a 0.2 mm track's
+few tens of milliohms), drops rule areas that only keep parts out (KiCad exports them as full keepouts), gives
+signals 0.5/0.2 vias, moves the outline and cut-outs in by 0.06 mm for the 0.25 mm edge clearance, and writes the
+nets in reverse order (see reverse_nets).
 The project's net classes are not changed. Freerouting 1.9.0 is the version that honours -mp headless (run it under
-xvfb-run); 2.1.0 ignored the pass limit and never wrote the SES.
+xvfb-run); 2.1.0 ignored the pass limit and never wrote the SES. It can end with a net left out and says so
+nowhere useful: after import, DRC must show 0 unconnected items.
 import adds GND stitching vias on a grid wherever both pours have copper and nothing else is near, then one more
 into each pour island still without a via, then refills.
 Run with KiCad's Python (pcbnew); in a cloud session that is the kicad/kicad:10.0-full image (see CLAUDE.md).
@@ -138,12 +145,115 @@ def gnd_fanout(board):
     return added
 
 
+# ---- booster hot loops, routed by hand-written geometry before the autorouter runs (12/11)
+# kicad-loop-inductance measures these loops (tag-board.loops.toml); the autorouter doesn't know they matter. The
+# tracks are locked and go to the DSN as protected wires, so Freerouting routes everything else around them.
+# Coordinates are (u, v) mm in the bottom view, origin at Q2's centre, u to the right, v up: front-frame
+# x = BOOST[0] - u, y = BOOST[1] + v. Keep BOOST and the part positions in place_parts.py in step.
+BOOST = (17.3, -13.2)
+SW, PN = "Net-(D1-A)", "Net-(D2-A)"
+PRE_TRACKS = (
+    # net, width, points
+    (SW, 0.4, ((0, 0.89), (0, 2.6))),                       # Q2 drain up to the switch node
+    (SW, 0.5, ((-0.95, 2.6), (0.5, 2.6))),                  # C18.1 - D1 anode
+    (SW, 0.4, ((0, 2.6), (0, 4.4))),                        # up to L2
+    ("/Display/VGH", 0.5, ((3.8, 2.6), (3.8, 0.75))),       # D1 cathode - C14
+    ("GND", 0.5, ((3.8, -0.85), (2.09, -0.85))),            # C14 - R2: the boost ring's ground
+    ("/Display/RESE", 0.3, ((0.65, -0.89), (0.65, -0.2), (1.4, 0.55), (2.09, 0.75))),   # Q2 source - R2
+    ("/Display/GDR", 0.25, ((-0.65, -0.89), (-0.68, -2.0))),    # Q2 gate - R5
+    (PN, 0.5, ((-2.85, 2.6), (-2.85, 0.9), (-5.15, 0.9))),  # C18.2 - D2 anode - D3 cathode
+    ("GND", 0.5, ((2.09, -0.85), (2.09, -2.3), (1.5, -2.9), (-2.3, -2.9), (-2.85, -2.4))),   # R2 - D2 cathode
+    ("GND", 0.3, ((0.28, -2.0), (0.28, -2.9))),             # R5
+    ("GND", 0.5, ((-3.1, -3.85), (-3.1, -2.4))),            # C15 - D2 cathode
+    ("/Display/VGL", 0.5, ((-4.9, -3.85), (-4.9, -2.4))),   # C15 - D3 anode
+    ("+EPD", 0.4, ((0, 6.2), (1.32, 6.2))),                 # L2 - C17
+    ("GND", 0.4, ((2.95, -0.85), (2.95, -1.95))),           # to the via under the boost ring
+    ("GND", 0.4, ((-1.2, -2.9), (-1.2, -3.75))),            # to the via under the pump
+    ("GND", 0.3, ((2.28, 6.2), (3.2, 6.2))),                # C17 to its via
+)
+# U1's supply loop, in front-frame mm on the top side: +BATT pad 20 and GND pad 15 to C5, GND along the
+# corner's bisector, clear of both pad rows; C4 joins C5 pad to pad, and each rail gets its via behind C4.
+# Left to the autorouter, pad 15 was once walled in by EPD_PWR_N and never connected, and a +BATT via dropped
+# in front of pin 24 once stranded EPD_MOSI. Pins 16 and 18 sit between the supply pins, so they leave through
+# vias inside this loop: keep the pocket (x 18.3..20.3) wide enough for two.
+PRE_FRONT = (
+    ("GND", 0.25, ((20.32, 12.21), (18.27, 13.08), (17.4, 13.08), (16.2, 13.08), (15.3, 13.08))),
+    ("+BATT", 0.2, ((21.02, 10.71), (20.86, 10.55), (18.6, 10.55), (18.2, 10.95), (18.2, 11.5), (17.58, 12.12),
+                    (17.4, 12.12), (16.2, 12.12), (15.3, 12.12))),
+    # the two signal pins inside the loop, each to its own via (the autorouter spent the room on one and
+    # stranded the other, twice)
+    ("/MCU/SWO", 0.2, ((20.79, 11.21), (20.5, 11.1), (18.85, 11.1))),                          # pin 18
+    ("EPD_PWR_N", 0.2, ((20.56, 11.71), (20.3, 11.6), (19.6, 11.6), (19.45, 11.75), (19.3, 11.75))),   # pin 16
+    ("/MCU/NRESET", 0.2, ((26.25, 9.24), (26.4, 8.2))),                                        # pin 43
+)
+PRE_FRONT_VIAS = (("/MCU/SWO", (18.85, 11.1)), ("EPD_PWR_N", (19.3, 11.75)),
+                  ("+BATT", (15.3, 12.12)), ("GND", (15.3, 13.08)), ("/MCU/NRESET", (26.4, 8.2)))
+# Reset runs from pin 43 on U1's far row to the SWD pads J5, on the bottom under the module. Routed first: the
+# autorouter otherwise fences pin 43 in with the long button and display runs and can't reach J5.
+PRE_BACK = (
+    ("/MCU/NRESET", 0.2, ((26.4, 8.2), (16.6, 18.0), (16.6, 23.35), (16.2, 23.75), (13.0, 23.75), (12.5, 23.25),
+                          (12.5, 22.14))),
+)
+PRE_VIAS = (("GND", (2.95, -1.95)), ("GND", (-1.2, -3.75)), ("GND", (3.2, 6.2)))    # down to the top-side pour
+
+
+def clear_routing(board):
+    """Remove every track and via: prep always starts the routing from nothing."""
+    n = 0
+    for t in list(board.GetTracks()):
+        board.Remove(t)
+        n += 1
+    return n
+
+
+def preroute(board):
+    xy = lambda u, v: pcbnew.VECTOR2I(mm(CX + BOOST[0] - u), mm(CY - (BOOST[1] + v)))
+    front = lambda x, y: pcbnew.VECTOR2I(mm(CX + x), mm(CY - y))
+    jobs = [(net, w, pts, xy, pcbnew.B_Cu) for net, w, pts in PRE_TRACKS] + \
+           [(net, w, pts, front, pcbnew.F_Cu) for net, w, pts in PRE_FRONT] + \
+           [(net, w, pts, front, pcbnew.B_Cu) for net, w, pts in PRE_BACK]
+    for net, w, pts, at, layer in jobs:
+        code = board.FindNet(net)
+        if code is None:
+            raise SystemExit("preroute: no net %s" % net)
+        for a, b in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(at(*a))
+            t.SetEnd(at(*b))
+            t.SetWidth(mm(w))
+            t.SetLayer(layer)
+            t.SetNet(code)
+            t.SetLocked(True)
+            board.Add(t)
+    for net, at, frame in [(n, a, xy) for n, a in PRE_VIAS] + [(n, a, front) for n, a in PRE_FRONT_VIAS]:
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(frame(*at))
+        v.SetWidth(mm(STITCH_VIA[0]))
+        v.SetDrill(mm(STITCH_VIA[1]))
+        v.SetNet(board.FindNet(net))
+        v.SetLocked(True)
+        board.Add(v)
+    return sum(len(j[2]) - 1 for j in jobs), len(PRE_VIAS) + len(PRE_FRONT_VIAS)
+
+
+def has_preroute(board):
+    return any(t.IsLocked() for t in board.GetTracks())
+
+
 def fill(board):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
 
 def prep(dsn):
     board = pcbnew.LoadBoard(BOARD)
+    if board.GetTracks():
+        print("removed %d old tracks and vias" % clear_routing(board))
+        board.Save(BOARD)
+        sys.stdout.flush()
+        # start over in a fresh process: pcbnew crashes when it fills zones in the session that removed the
+        # tracks, and a second LoadBoard in one process hands back an unusable object
+        os.execv(sys.executable, [sys.executable] + sys.argv)
+    print("pre-routed the booster and U1's supply pins: %d tracks, %d vias" % preroute(board))
     add_pours(board)
     if not any(t.IsLocked() and t.GetNetname() == "GND" for t in board.GetTracks()):
         print("%d GND fan-out vias" % gnd_fanout(board))
@@ -196,6 +306,24 @@ def grow(coords, d):
     return "  ".join("%.1f %.1f" % p for p in out)
 
 
+def reverse_nets(text):
+    """Write the nets in reverse order. Freerouting 1.9.0 routes in the order it reads them, and with KiCad's
+    order (and two others tried) it gave up with one net near U1 unrouted; reversed, it finishes."""
+    first = text.index("(net ", text.index("(network"))
+    blocks, pos = [], first
+    while text.startswith("(net ", pos):
+        depth, q = 0, pos
+        while True:
+            depth += {"(": 1, ")": -1}.get(text[q], 0)
+            q += 1
+            if depth == 0:
+                break
+        blocks.append(text[pos:q])
+        end = q
+        pos = q + len(text[q:]) - len(text[q:].lstrip())
+    return text[:first] + "\n    ".join(reversed(blocks)) + text[end:]
+
+
 def dsn_tweaks(text):
     """Small vias (0.5/0.2, in the board's via list) for signals; power and GND keep 0.6/0.3. Pull the outline in
     and push the cut-outs out by EDGE_SHRINK so the copper-to-edge clearance holds."""
@@ -216,6 +344,8 @@ def dsn_tweaks(text):
     # class clearance (0.2) = the board's 0.25 mm copper-to-edge rule
     text = re.sub(r'\(keepout "" \(polygon signal 0([^)]*)\)', lambda m: '(keepout "" (polygon signal 0  %s)'
                   % grow(m.group(1), EDGE_SHRINK * 1000), text)
+
+    text = reverse_nets(text)
 
     i = text.index("(boundary")
     j = text.index(")", text.index("(path pcb 0", i))
@@ -357,14 +487,52 @@ def do_import(ses):
     board = pcbnew.LoadBoard(BOARD)
     if not pcbnew.ImportSpecctraSES(board, ses):
         raise SystemExit("SES import failed")
+    if not has_preroute(board):                     # the session came back without the protected wires
+        print("pre-routes put back: %d tracks, %d vias" % preroute(board))
+    board.Save(BOARD)
+    print("routes imported")
+    finish(None, board)
+
+
+def prune(report):
+    """Remove the tracks a DRC report (kicad-cli pcb drc --format json --severity-all) lists as dangling, then
+    refill. Freerouting cannot split a fixed wire; now and then it joins one mid-way with a short stub that
+    doubles a connection the fixed wire already makes, and KiCad flags the stub. Run DRC and this again until
+    DRC reports none (a stub of two segments takes two rounds)."""
+    import json
+    board = pcbnew.LoadBoard(BOARD)
+    tracks = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and not t.IsLocked()]
+    n = 0
+    for v in json.load(open(report)).get("violations", []):
+        if v["type"] != "track_dangling":
+            continue
+        at = v["items"][0]["pos"]
+        q = pcbnew.VECTOR2I(mm(at["x"]), mm(at["y"]))
+        for t in tracks:
+            c = t.GetCenter()
+            if min(math.hypot(q.x - e.x, q.y - e.y) for e in (t.GetStart(), t.GetEnd(), c)) < mm(0.002) and \
+                    "[%s]" % t.GetNetname() in v["items"][0]["description"]:
+                board.Remove(t)
+                tracks.remove(t)
+                n += 1
+                break
+    board.Save(BOARD)
+    print("%d dangling tracks removed" % n)
+    sys.stdout.flush()
+    if n:   # the pours are refilled in a fresh process, for the same reason as in prep
+        os.execv(sys.executable, [sys.executable, sys.argv[0], "finish", report])
+
+
+def finish(_, board=None):
+    board = board or pcbnew.LoadBoard(BOARD)
     fill(board)
     added = stitch(board)
     fill(board)
     islands = stitch_islands(board)
     fill(board)
     board.Save(BOARD)
-    print("routes imported, %d stitching vias + %d into pour islands, pours refilled" % (added, islands))
+    print("%d stitching vias + %d into pour islands, pours refilled" % (added, islands))
 
 
 if __name__ == "__main__":
-    {"prep": prep, "import": do_import}[sys.argv[1]](sys.argv[2])
+    {"prep": prep, "import": do_import, "prune": prune, "finish": finish}[sys.argv[1]](sys.argv[2])
