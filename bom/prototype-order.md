@@ -22,7 +22,7 @@ Notes
 - **E‑paper:** Good Display GDEY0154D67 (the cost model's example part) and Adafruit 4196 were both out of stock on 12/10. The Waveshare panel is the part named in the Onshape model. Its FPC is 24‑pin 0.5 mm, so the Driver HAT's FFC adapter lets you drive it from the nRF52840 DK before a board exists.
 - **Foam:** 1/32 in (0.79 mm) is thinner than the 1.0 mm in the CAD, so it compresses to 0.6 mm by only ~24 %. Fine for a first fit; stack two layers or source 0.04 in PORON if the panel rattles.
 - **Steel discs:** no 10 × 3 mm steel disc found in small packs, so two 1/16 in discs per 1/8 in pocket. The magnets order includes spares to swap in if the pull test is weak.
-- **Screws:** zinc, not black oxide; McMaster's PT‑style range has no M2. Spec pilot is 1.65 mm; the CAD pilot is 1.7 mm.
+- **Screws:** zinc, not black oxide; McMaster's PT‑style range has no M2. PT‑style M2 × 0.89, pan head 3.5 × 1.3, blunt point. Spec pilot is 1.65 mm; the CAD pilot is 1.7 mm. Modelled as bought since Onshape V29.
 - **Domes:** ship from Snaptron in about 14 days. 100 is the smallest price break and also covers the 25‑tag pilot.
 - **Adhesive:** one 12 × 12 in sheet gives ~60 lens frames; cut whole frames with a knife or a Cricut instead of slitting strips. Uline's 468MP rolls have a 6‑roll minimum.
 - **Stock not shown:** Zoro pages hide stock without sign‑in, and CS Hyde lists no stock (3‑day lead time). Snaptron (7,000), K&J (in stock), Amazing Magnets (299) and Waveshare (add to cart) showed stock.
