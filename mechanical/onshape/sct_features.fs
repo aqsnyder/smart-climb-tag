@@ -35,14 +35,23 @@ const CELL_D = 24.5;
 const BATT_POS_ANG = 135;
 const BATT_POS_R = 13.88;
 const DOOR_R = 13.0;         // battery door (V14): quarter-turn bayonet, outer face flush with the tag back
-const DOOR_T = 2.4;          // door thickness; the coin cell sits on its inner face (V20: 2.0 -> 2.4 lifts the cell to a 0.6 mm
-                             // gap under the PCB, so the Keystone 112 negative spring (1.0 mm free) has 0.4 mm of preload)
+// V26 (Aaron 12/11): the cell sits on a PORON pad on the door (same 1/32 in sheet as the panel pad), not on bare plastic.
+// The pad takes up the print stack-up (+-0.2 mm) so the Keystone 112 never loses the cell, and soaks up knocks. The cell
+// stays where V20 put it (0.6 mm under the PCB, 0.4 mm on the 112); the door gets thinner by the pad's drawn height.
+// Pad and 112 are in series, so they share one force: the 0.39 mm of extra squeeze goes mostly into whichever is softer
+// (guess: the 112, so it ends up near 0.7 of its 1.0 travel and the pad only bottoms it out under a knock). Bench test.
+// Stick the pad to the door with a scrap of the 3M 468MP left from the lens frame so it stays put when the cell comes out.
+const CELL_PAD_T = 0.79;     // PORON microcellular urethane, 1/32 in, free
+const CELL_PAD_C = 0.4;      // as drawn in the assembly (nominal; the real split with the 112 is a guess, see above)
+const CELL_PAD_R = 11.5;     // pad Ø23: inside the door's lugs and the cell bore, cut from the sheet with scissors or a punch
+const DOOR_T = 2.0;          // door thickness (V20 2.4, less CELL_PAD_C; V17 was 2.0 too); the pad sits on its inner face
 const DOOR_CLR = 0.15;       // radial clearance door-to-bore
 const LUG_R = 14.05;         // lug outer radius (groove 14.2: 1.2 mm of wall left to the magnet pockets)
 const LUG_W = 30;            // lug width, degrees (2 lugs at 180)
-const LUG_T = 0.75;          // lug height, flush with the door's inner face
+const LUG_T = 0.75;          // lug height, flush with the door's inner face (so the inner face can print flat on the bed)
 const LUG_LOCK = [90, 270];  // lug centres when locked; they go in at 0 / 180 and turn 90 deg
-const DOOR_LIP = 1.6;        // shell material between the back face and the lug groove (retains the door); V20: + 0.4 with DOOR_T
+const DOOR_LIP = DOOR_T - LUG_T - 0.05;   // shell between the back face and the lug groove (retains the door): 1.2 since V26
+                             // (= MIN_FEAT, which is why the door can't get thinner); the pad + spring push the lugs onto it
 const DOOR_PLAY = 0.3;       // axial play of the lug in its groove (V17: 0.15 needed scraping on the print, Aaron 12/10)
 // colour bezel (V16, Aaron 12/10): twist-lock. A stiff ring (BZ_T thick) sits OUTSIDE the front shell's top edge; 3 lugs on
 // its inside drop down 3 entry slots in the shell wall and turn BZ_TWIST into L-grooves, past a detent bump, to a stop.
@@ -265,7 +274,7 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
     // V20: pocket for the Keystone 122 finger (post at r 13.18, 5.4 mm below the PCB; 0.3 mm clearance each side).
     // Open upward with vertical walls, floor on solid shell outside the door bore, so it prints without support.
     sector(context, o, pid + "c1" + "bpos", (CELL_D + 0.6) / 2 - 0.3, BATT_POS_R + 0.7, BATT_POS_ANG - 9.5, BATT_POS_ANG + 9.5,
-           DOOR_T + 0.05, BACK_H + 1);
+           DOOR_T + CELL_PAD_C + 0.05, BACK_H + 1);
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
         fCone(context, pid + "c1" + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], -0.5), "topCenter" : o + p3(det[i][0], det[i][1], DETENT_H + 0.2),
@@ -420,8 +429,8 @@ function buildDoor(context is Context, o is Vector, pid is Id)
     for (var a in LUG_LOCK)
         sector(context, o, pid + ("lug" ~ a), DOOR_R - 0.1, LUG_R, a - LUG_W / 2, a + LUG_W / 2, DOOR_T - LUG_T, DOOR_T);
     joinAll(context, pid, "a");
-    // coin / screwdriver slot (V17, Aaron 12/10: 0.6 deep was too shallow): 1.9 wide takes a quarter's edge, 1.2 deep
-    // leaves a 0.8 mm floor under the cell. The door can't grow inward because the cell sits on it.
+    // coin / screwdriver slot (V17, Aaron 12/10: 0.6 deep was too shallow): 1.9 wide takes a quarter's edge, 1.2 deep.
+    // Leaves a 0.8 mm floor (same as V17's printed door), backed by the pad and the cell. The door can't grow inward.
     cuboid(context, o, pid + "c1" + "slot", -6.5, -0.95, -1, 6.5, 0.95, 1.2);
     cutNs(context, pid, "c1");
     filletAt(context, o, pid, "Edge", [[DOOR_R * cos(45 * degree), DOOR_R * sin(45 * degree), 0]], 0.4);   // soft outer edge
@@ -536,8 +545,9 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
         cyl(context, o0, id + ("m2_" ~ i) + "shank", scr[i][0], scr[i][1], 1.0, zb + 1.79, zb + 11.8);
         joinAll(context, id + ("m2_" ~ i), "j");
     }
-    // CR2450 resting on the battery door ring
-    cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T, zb + DOOR_T + 5.0);
+    // V26: PORON pad on the door (as fitted), CR2450 on the pad
+    cyl(context, o0, id + "cpad", 0, 0, CELL_PAD_R, zb + DOOR_T, zb + DOOR_T + CELL_PAD_C);
+    cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T + CELL_PAD_C, zb + DOOR_T + CELL_PAD_C + 5.0);
     // Keystone 112 (negative, centre) and 122 (positive, can wall) on the PCB bottom, as fitted: 112 compressed into the
     // 0.6 mm gap, 122 finger deflected onto the can (envelopes; the board's KiCad models are the detailed ones)
     const zpb0 = zf + PCB_TOP - PCB_T;
@@ -719,6 +729,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             }
             finish(context, id + "hw" + "bneg", "HW Battery contact negative (Keystone 112)", color(0.85, 0.72, 0.3), material("Stainless steel, gold flash", 7900 * kilogram / meter ^ 3));
             finish(context, id + "hw" + "bpos", "HW Battery contact positive (Keystone 122)", color(0.85, 0.72, 0.3), material("Stainless steel, gold flash", 7900 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "cpad", "HW Cell pad 23 mm (PORON)", color(0.15, 0.15, 0.17), material("PU foam", 300 * kilogram / meter ^ 3));
             finish(context, id + "hw" + "cell", "HW CR2450 coin cell", color(0.85, 0.86, 0.88), material("Lithium cell", 2900 * kilogram / meter ^ 3));
             finish(context, id + "hw" + "pcb", "HW PCB envelope (1.0 mm FR4)", color(0.12, 0.42, 0.23), material("FR4", 1850 * kilogram / meter ^ 3));
             for (var k = 0; k < 4; k += 1)
@@ -737,6 +748,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
                 info(context, id + "hw" + ("m2_" ~ i), "SCT-305", "Zoro Select", "1PU89", "M2 x 10 thread-forming screw for plastic, pan head, Torx T5 (zinc). https://www.zoro.com/");
             info(context, id + "hw" + "bneg", "SCT-203", "Keystone Electronics", "112", "SMT coin cell negative contact, 20-30 mm cells, 1.0 mm free height; pad 3.56 x 4.0 per catalog p.38. https://www.keyelco.com/product.cfm/product_id/762");
             info(context, id + "hw" + "bpos", "SCT-204", "Keystone Electronics", "122", "SMT coin cell positive contact, tall (3.5-7.7 mm cells); pad 1.4 x 4.0, 11.4 mm from the 112 pad per catalog p.38. https://www.keyelco.com/");
+            info(context, id + "hw" + "cpad", "SCT-308", "Zoro Select", "ZUSA-MCP-93 (PORON 1/32 in sheet)", "Ø23 disc under the CR2450 on the battery door, 0.79 mm free, drawn at 0.4. Stuck to the door with a scrap of 3M 468MP. Same sheet as SCT-302. https://www.zoro.com/zoro-select-foam-sheet-microcellular-12-in-w-12-in-l-132-in-thick-black-zusa-mcp-93/i/G4034484/");
             info(context, id + "hw" + "cell", "SCT-307", "Panasonic / Renata / Energizer", "CR2450", "3 V lithium coin cell, 620 mAh class");
             for (var k = 0; k < 4; k += 1)
                 info(context, id + "hw" + ("dome" ~ k), "SCT-205", "Snaptron (Digi-Key)", "GX05300", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");

@@ -1,5 +1,17 @@
 # Onshape model
 
+## Battery cell pad (V26 `12bbf3adc82a62a484659121`, 12/11, latest)
+
+Aaron asked 12/11 for the coin cell to sit on the same PORON as the panel pad, and for a review of the battery door.
+
+- **Pad:** SCT‑308, Ø23 disc cut from the 1/32 in (0.79 mm) Zoro sheet, drawn at 0.4 mm on the door's inner face and stuck there with 468MP. In the Tag assembly it is in the *Tag body* group, at identity like the rest.
+- **Door:** 2.4 → 2.0 mm (back to V17's thickness), so the coin slot is 1.2 deep with a 0.8 mm floor, as on Aaron's V17 print. The cell's position is unchanged (0.6 mm under the PCB).
+- **Back shell:** the door lip is 1.2 mm (`MIN_FEAT`, was 1.6) and the lug groove and its 45° roof move 0.4 mm toward the back face. The Keystone 122 pocket floor stays at the same height.
+- **Why not a pocket in the door:** its inner face prints on the bed, so a pocket would print as a 23 mm bridge.
+- **Checks (manifold3d on the workspace STLs):** door, pad, cell, contacts, magnets and shell don't overlap. Entry angle: the door slides out freely. Locked: it can push in the full 0.3 mm play. Turning: the lugs hit only the detent ridge (0.1 mm over the play), and turning past lock is blocked. Mates all solve.
+- **Review, no other change needed:** the lugs, play, detent and stop are the V17 ones Aaron printed and liked. A reversed cell can't hurt anything: both contacts land on the can, so VBAT and GND short through the can with no cell in the loop. Locked shows on the back: the slot points at the ±x magnets.
+- **Changed print parts:** back shell, door.
+
 ## Routed KiCad board (V25 `3dd8a08e4f15eb12311e669d`, 12/11)
 
 The routed board STEP (`hw/export/tag-board.step`, PR 17) is imported as the **Tag board (KiCad)** Part Studio (flattened, 41 parts) and placed in the **PCB assembly** tab at z +12 mm (the KiCad export has the board bottom at z = 0, tag centre at x = y = 0). The CAD envelopes in that tab (PCB, FPC connector, Keystone 112/122, domes) are suppressed, not deleted. The board, FH34, 112, 122 and domes carry SCT‑201…205 in their properties. The other components appear under their KiCad footprint names; the electrical BOM comes from KiCad.
@@ -20,7 +32,7 @@ Aaron picked this scheme 12/11. Part numbers come from `info()` in [`onshape/sct
 | SCT‑100 | Tag assembly (top) | |
 | SCT‑101…110 | Made here (printed now, moulded later) | 101 base, 102 back shell, 103 front shell, 104 battery door, 105 bezel ring, 106 button cap, 107 button mark, 108 lens (cut from sheet), 109 start chip S, 110 start chip TOP |
 | SCT‑200 | PCB assembly (own tab, nested in the Tag assembly) | 201 bare PCB (`hw/tag-board`), 202 FPC connector, 203 Keystone 112, 204 Keystone 122, 205 snap dome |
-| SCT‑301…307 | Bought hardware | 301 e‑paper module, 302 foam pad, 303 tag magnet, 304 base steel disc, 305 M2×10 screw, 306 wood screw, 307 CR2450 |
+| SCT‑301…308 | Bought hardware | 301 e‑paper module, 302 foam pad, 303 tag magnet, 304 base steel disc, 305 M2×10 screw, 306 wood screw, 307 CR2450, 308 cell pad (V26) |
 
 The e‑paper FPC tail is excluded from the BOM (part of SCT‑301). Only the parts the CAD models are in SCT‑200; the full electrical BOM comes from KiCad.
 
@@ -30,7 +42,7 @@ The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f49
 
 - **Placement:** every instance sits at its Part Studio position (identity transform). Base is fixed.
 - **Repeated parts:** copy #1 of each (button cap + mark, tag magnet, base disc, snap dome, M2 screw) is inserted N times, rotated about Z (90° steps; 120° for the screws). The Part Studio's copies 2..N aren't used. This makes the BOM roll up to 21 lines with quantities.
-- **Groups:** *Base set* (base, 4 discs, wood screw), *Tag body* (shells, lens, e‑paper, foam, FPC tail, cell, magnets, M2 screws and, since V24, the PCB assembly), *Button 1–4* (cap + mark).
+- **Groups:** *Base set* (base, 4 discs, wood screw), *Tag body* (shells, lens, e‑paper, foam, FPC tail, cell, cell pad (V26), magnets, M2 screws and, since V24, the PCB assembly), *Button 1–4* (cap + mark).
 - **Mates** (connectors on circle centres on the tag axis, z = 4 mm, Z up):
 
 | Mate | Type | Limits | Meaning |
@@ -45,7 +57,7 @@ The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f49
 - **Exploded view:** the API can't create one, so make it in the browser: Exploded view panel → *New* → steps of *Translate along Z*: base set −25 mm; door −15; back shell group stays; front shell + buttons +15; bezel +25; lens/e‑paper/foam +8 (pick per group). Save it as "Exploded".
 - **Making the BOM:** the BOM tab (or Export → BOM CSV, multi‑level) lists part number, name, vendor, vendor part no. (Title 1) and quantity.
 
-**V22 `28816cc6ef3b7cf94bba526f` (12/11, latest):** back shell only. The battery door bore now runs up to the 45° groove roof. Before, a 0.15 mm ring was left floating between the bore top and the roof (V19 + V20; Aaron spotted it). Fit unchanged: door, cell, contacts and shells interference-free.
+**V22 `28816cc6ef3b7cf94bba526f` (12/11):** back shell only. The battery door bore now runs up to the 45° groove roof. Before, a 0.15 mm ring was left floating between the bore top and the roof (V19 + V20; Aaron spotted it). Fit unchanged: door, cell, contacts and shells interference-free.
 
 **V21 `582e0068dca3b21ea359fc26` (12/11):** chalk-proof buttons (Aaron 12/11). Each TPU cap has a 0.6 mm wiper band just under its top, Ø8.0 line-to-line with the shell hole (the stem stays Ø7.6), with a 45° lead to the top so it still prints top-down without support. Cap top fillet 0.3 (was 0.5); the shell's button-hole lead-in fillet is 0.5 (was 1.0) so the band stays in the straight bore over the 0.35 mm press travel. Dome centres, board outline and keep-outs unchanged. Built on V20.
 
