@@ -9,7 +9,7 @@ The board's shape and everything around it come from the Onshape model. This fol
 | `board_interface.png` | Picture of the same data |
 | `export_interface.py` | Makes the three files above from an Onshape version |
 
-Current source: Onshape **V21** `582e0068dca3b21ea359fc26` (see `board_interface.json`; V21 changed only the button caps and the shell hole lead-in, no board change). V20 added `battery_contacts` (Keystone 112 on the cell centre, 122 at 135°) and cut the gap over the cell to 0.6 mm. V14 added a top‑side height limit at the board edge, under the front shell's 45° inner wall (0.45 mm at the edge). V18 added a bottom keep-out sector at +y for the shell clocking key.
+Current source: Onshape **V22** `28816cc6ef3b7cf94bba526f` (see `board_interface.json`; V21 and V22 changed only the button caps, the shell hole lead-in and the door bore, no board change). V20 added `battery_contacts` (Keystone 112 on the cell centre, 122 at 135°) and cut the gap over the cell to 0.6 mm. V14 added a top‑side height limit at the board edge, under the front shell's 45° inner wall (0.45 mm at the edge). V18 added a bottom keep-out sector at +y for the shell clocking key.
 
 ## Who owns what
 
