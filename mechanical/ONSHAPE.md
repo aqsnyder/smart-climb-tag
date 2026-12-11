@@ -1,6 +1,12 @@
 # Onshape model
 
-## Battery cell pad (V26 `12bbf3adc82a62a484659121`, 12/11, latest)
+## Board STEP refresh (V27 `73308f111382d4320d84f048`, 12/11, latest)
+
+The Keystone 122 model in `hw/lib` now has its arm drawn as fitted on a CR2450 (swung back about the top bend until its face is 0.03 mm off the Ø24.5 can). Before, it was in its free state, with the tip 0.8 mm inside the can's radius, which gave the 0.85 mm³ hit in the V25 check below. Re-exported `hw/export/tag-board.step` and updated the **Tag board (KiCad)** tab in place: `POST /blobelements/d/…/w/…/e/c4565569eea30973c2c363fa` with the new file and `translate=true`, `flattenAssemblies=true`. The import feature follows the new blob, and part ids, the SCT numbers, the +12 mm placement and the suppressed envelopes all carry over (41 instances checked). Tag parts are V26's.
+
+Check: 122 against cell, cell pad, door and back shell = 0 mm³. Left on purpose: 112 × cell 1.84 mm³ (the spring preload; the 112 is drawn at free height so this number tracks the cell gap) and FH34 × FPC tail (the tail inside the connector).
+
+## Battery cell pad (V26 `12bbf3adc82a62a484659121`, 12/11)
 
 Aaron asked 12/11 for the coin cell to sit on the same PORON as the panel pad, and for a review of the battery door.
 
@@ -18,10 +24,10 @@ The routed board STEP (`hw/export/tag-board.step`, PR 17) is imported as the **T
 
 Interference check (manifold3d boolean of every board part against the Tag parts in Assembled layout): the board, the module and every passive clear the shells, posts, pins, magnets, screws, foam and e‑paper. Three overlaps, all at contacts:
 - Keystone 112 envelope × CR2450: 1.84 mm³, 0.46 mm deep across the envelope block. This is the designed spring preload (0.4 mm); the envelope is a solid block at free height.
-- Keystone 122 envelope × CR2450: 0.85 mm³, at r ≈ 9.7–12.25 mm, z 7.3–9.0. The real part is a finger that rides on the can, but the KiCad envelope reaches inside the cell's radius. Check the envelope shape against the catalog drawing (the CAD model of the 122 doesn't overlap).
+- (Fixed in V27.) Keystone 122 envelope × CR2450: 0.85 mm³, at r ≈ 9.7–12.25 mm, z 7.3–9.0. The real part is a finger that rides on the can, but the KiCad envelope reaches inside the cell's radius. Check the envelope shape against the catalog drawing (the CAD model of the 122 doesn't overlap).
 - FH34 × e‑paper FPC tail: 1.13 mm³, the tail inside the connector (expected).
 
-To update: re‑export the STEP, then in Onshape right‑click the "Tag board (KiCad)" tab → *Update* with the new file (or re‑import the same way and swap the instances); keep the +12 mm placement.
+To update: re‑export the STEP and update the tab in place (API call under V27 above, or right‑click the "Tag board (KiCad)" tab → *Update* in the browser); the +12 mm placement carries over.
 
 ## Part numbers and BOM (V24 `f1d0897d13cd8739e6f2d25f`, 12/11)
 

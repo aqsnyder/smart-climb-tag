@@ -278,8 +278,12 @@ def fh34_model():
 # Pads from Keystone's catalog p.38 ("Coin cell enclosure contact layouts", 122 & 112): 122 pad 1.4 x 4.0,
 # 112 pad 3.56 x 4.0, L = 11.4 mm between the inner pad edges for a CR2450, the 112 centred under the cell.
 # The vendor STEPs are SnapMagic-licensed (no redistribution, and this repo is public), so these models are
-# light envelopes fitted to them: 122 foot x -2.8..0.62, post at x 0.55..0.7 up to 5.4 mm, sprung arm out to
-# x 2.47 at z 2.9 (cell towards +x); 112 flat foot +-1.78, arms rising to 1.0 mm free height at x +-4.9.
+# light envelopes fitted to them: 122 foot x -2.8..0.62, post at x 0.55..0.7 up to 5.4 mm, sprung arm (free: out
+# to x 2.47 at z 2.9, cell towards +x); 112 flat foot +-1.78, arms rising to 1.0 mm free height at x +-4.9.
+# The 122's arm is drawn AS FITTED on a CR2450 (Aaron 12/11): free, its tip stands 0.8 mm inside the can's radius,
+# which showed up as a false hit in the Onshape interference check. The pad centre is 13.88 mm from the cell
+# centre (catalog layout), the can wall is at 12.25, so the arm is swung back about its top bend until its face
+# is 0.03 mm off the can. The 112 stays at free height: its overlap with the cell IS the preload being checked.
 # Drawn top side; both go on the board bottom.
 def keystone_parts():
     import cadquery as cq
@@ -294,7 +298,11 @@ def keystone_parts():
         return b.translate(((p0[0] + p1[0]) / 2, 0, (p0[1] + p1[1]) / 2))
     # 122: foot, post, top bend, arm
     m = box(-2.8, 0.7, -w / 2, w / 2, 0, t).union(box(0.55, 0.7, -w / 2, w / 2, 0, 5.25)) \
-        .union(box(0.55, 1.3, -w / 2, w / 2, 5.25, 5.4)).union(beam((1.25, 5.25), (2.4, 2.95), w))
+        .union(box(0.55, 1.3, -w / 2, w / 2, 5.25, 5.4))
+    free = (2.4, 2.95)                                   # arm tip with no cell, from the vendor model
+    ln = math.hypot(free[0] - 1.25, free[1] - 5.25)
+    tip_x = (13.88 - 24.5 / 2) - 0.03 - t / 2            # arm face 0.03 mm off a Ø24.5 can
+    m = m.union(beam((1.25, 5.25), (tip_x, 5.25 - math.sqrt(ln ** 2 - (tip_x - 1.25) ** 2)), w))
     export(m, "Keystone_122_CR2450_Pos", (0.85, 0.72, 0.3))
     body = f'''	(pad "1" smd rect (at 0 0) (size 1.4 4.0) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "{u()}"))
 ''' + rect(-2.9, -1.85, 2.55, 1.85, "F.Fab", 0.1) + rect(-3.15, -2.25, 2.8, 2.25, "F.CrtYd", 0.05) + \
