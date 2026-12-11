@@ -1666,7 +1666,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "sct_electromechanical:Keystone_122_CR2450_Pos"
 			(at 38.1 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1721,7 +1721,7 @@
 				)
 			)
 		)
-		(property "Notes" "Positive enclosure contact on the can wall, PCB bottom. Footprint: from Keystone catalog p.38 (pending)"
+		(property "Notes" "Positive enclosure contact on the can wall, PCB bottom. Pad per Keystone catalog p.38; 11.4 mm from the 112 pad (CR2450)"
 			(at 38.1 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1778,7 +1778,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "sct_electromechanical:Keystone_112_CR2450_Neg"
 			(at 38.1 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -1833,7 +1833,7 @@
 				)
 			)
 		)
-		(property "Notes" "Negative enclosure contact on the cell face, PCB bottom. Footprint: from Keystone catalog p.38 (pending)"
+		(property "Notes" "Negative enclosure contact on the cell face, PCB bottom, centred on the cell. Free height 1.0 mm: needs a cell-to-PCB gap under 1.0 mm for contact force"
 			(at 38.1 76.2 0)
 			(hide yes)
 			(show_name no)

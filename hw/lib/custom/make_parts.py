@@ -270,6 +270,47 @@ def fh34_model():
     export(m, "FH34SRJ-24S-0.5SH50", (0.85, 0.82, 0.7))
 
 
+# ---------------------------------------------------------------- Keystone 122 (+) and 112 (-) CR2450 contacts
+# Pads from Keystone's catalog p.38 ("Coin cell enclosure contact layouts", 122 & 112): 122 pad 1.4 x 4.0,
+# 112 pad 3.56 x 4.0, L = 11.4 mm between the inner pad edges for a CR2450, the 112 centred under the cell.
+# The vendor STEPs are SnapMagic-licensed (no redistribution, and this repo is public), so these models are
+# light envelopes fitted to them: 122 foot x -2.8..0.62, post at x 0.55..0.7 up to 5.4 mm, sprung arm out to
+# x 2.47 at z 2.9 (cell towards +x); 112 flat foot +-1.78, arms rising to 1.0 mm free height at x +-4.9.
+# Drawn top side; both go on the board bottom.
+def keystone_parts():
+    import cadquery as cq
+    import math
+    box = lambda x0, x1, y0, y1, z0, z1: cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False) \
+        .translate((x0, y0, z0))
+    t, w = 0.15, 3.5
+    def beam(p0, p1, width, z_axis=True):
+        dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+        ln = math.hypot(dx, dz)
+        b = cq.Workplane("XY").box(ln, width, t).rotate((0, 0, 0), (0, 1, 0), -math.degrees(math.atan2(dz, dx)))
+        return b.translate(((p0[0] + p1[0]) / 2, 0, (p0[1] + p1[1]) / 2))
+    # 122: foot, post, top bend, arm
+    m = box(-2.8, 0.7, -w / 2, w / 2, 0, t).union(box(0.55, 0.7, -w / 2, w / 2, 0, 5.25)) \
+        .union(box(0.55, 1.3, -w / 2, w / 2, 5.25, 5.4)).union(beam((1.25, 5.25), (2.4, 2.95), w))
+    export(m, "Keystone_122_CR2450_Pos", (0.85, 0.72, 0.3))
+    body = f'''	(pad "1" smd rect (at 0 0) (size 1.4 4.0) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "{u()}"))
+''' + rect(-2.9, -1.85, 2.55, 1.85, "F.Fab", 0.1) + rect(-3.15, -2.25, 2.8, 2.25, "F.CrtYd", 0.05) + \
+        f'''	(fp_line (start 0.7 -2.4) (end 2.6 -2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "{u()}"))
+'''
+    footprint("Keystone_122_CR2450_Pos", "sct_electromechanical",
+              "Keystone 122 coin cell positive contact (tall, 3.5-7.7 mm cells), SMT; pad per catalog p.38. Cell is on the +x side",
+              body, "Keystone_122_CR2450_Pos", tags="coin cell battery contact CR2450 Keystone 122")
+    # 112: flat foot, two arms
+    m = box(-1.78, 1.78, -2.0, 2.0, 0, t)
+    for sx in (-1, 1):
+        m = m.union(beam((sx * 1.7, 0.07), (sx * 4.9, 0.9), 4.0))
+    export(m, "Keystone_112_CR2450_Neg", (0.85, 0.72, 0.3))
+    body = f'''	(pad "1" smd rect (at 0 0) (size 3.56 4.0) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "{u()}"))
+''' + rect(-4.95, -2.0, 4.95, 2.0, "F.Fab", 0.1) + rect(-5.2, -2.25, 5.2, 2.25, "F.CrtYd", 0.05)
+    footprint("Keystone_112_CR2450_Neg", "sct_electromechanical",
+              "Keystone 112 coin cell negative contact (20-30 mm cells), SMT; pad per catalog p.38, centred under the cell. Free height 1.0 mm",
+              body, "Keystone_112_CR2450_Neg", tags="coin cell battery contact CR2450 Keystone 112")
+
+
 if __name__ == "__main__":
     dome_footprint()
     dome_model()
@@ -277,3 +318,4 @@ if __name__ == "__main__":
     an_model()
     an_symbol()
     fh34_model()
+    keystone_parts()

@@ -176,12 +176,12 @@ def mf(mpn, mfr, notes=''):
 def draw_power(sh):
     d = Draw(sh)
     sh.block(20.32, 30.48, 135.89, 101.6, 'CR2450 CELL', 'spring contacts on the board bottom; no holder')
-    jp = d.part('J2', 'Connector_Generic:Conn_01x01', 'BAT+ side finger', '', 38.1, 60.96, 0,
-                mf('122', 'Keystone', 'Positive enclosure contact on the can wall, PCB bottom. Footprint: from '
-                   'Keystone catalog p.38 (pending)'), 'left', mirror='y')
-    jn = d.part('J3', 'Connector_Generic:Conn_01x01', 'BAT- centre spring', '', 38.1, 76.2, 0,
-                mf('112', 'Keystone', 'Negative enclosure contact on the cell face, PCB bottom. Footprint: from '
-                   'Keystone catalog p.38 (pending)'), 'left', mirror='y')
+    jp = d.part('J2', 'Connector_Generic:Conn_01x01', 'BAT+ side finger', 'sct_electromechanical:Keystone_122_CR2450_Pos', 38.1, 60.96, 0,
+                mf('122', 'Keystone', 'Positive enclosure contact on the can wall, PCB bottom. Pad per Keystone '
+                   'catalog p.38; 11.4 mm from the 112 pad (CR2450)'), 'left', mirror='y')
+    jn = d.part('J3', 'Connector_Generic:Conn_01x01', 'BAT- centre spring', 'sct_electromechanical:Keystone_112_CR2450_Neg', 38.1, 76.2, 0,
+                mf('112', 'Keystone', 'Negative enclosure contact on the cell face, PCB bottom, centred on the cell. '
+                   'Free height 1.0 mm: needs a cell-to-PCB gap under 1.0 mm for contact force'), 'left', mirror='y')
     for j, net, fy in ((jp, '+BATT', 'up'), (jn, 'GND', 'down')):
         a = j.pin('1')
         sh.wire(a, (a[0] + 7.62, a[1]), (a[0] + 15.24, a[1]))
