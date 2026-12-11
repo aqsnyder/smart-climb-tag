@@ -15,7 +15,7 @@ The e‑paper FPC tail is excluded from the BOM (part of SCT‑301). Only the pa
 
 ## Tag assembly (V23 `3bd9b845ee2634557064a62b`, 12/11)
 
-The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f4900884`) puts the tag on its base for fit checks, motion and the BOM. It references Part Studio 1 in the workspace (Assembled layout), so it follows every new Part Studio change; mates may need a look after big feature changes. Start chips are left out (separate accessory).
+The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f4900884`) puts the tag on its base for fit checks, motion and the BOM. It references the Tag parts Part Studio in the workspace (Assembled layout), so it follows every new Part Studio change; mates may need a look after big feature changes. Start chips are left out (separate accessory).
 
 - **Placement:** every instance sits at its Part Studio position (identity transform). Base is fixed.
 - **Repeated parts:** copy #1 of each (button cap + mark, tag magnet, base disc, snap dome, M2 screw) is inserted N times, rotated about Z (90° steps; 120° for the screws). The Part Studio's copies 2..N aren't used. This makes the BOM roll up to 21 lines with quantities.
@@ -72,7 +72,7 @@ The "Tag assembly" tab (was the empty "Assembly 1", element `709d5cd0f8a72de7f49
 
 To push .fs changes, run `python3 mechanical/onshape/push_fs.py ["version name" "description"]`, which does this: POST the file to `featurestudios/d/{did}/w/{wid}/e/5960096f23379a80f13d9672`, read the new namespace from `.../featurespecs`, then update the Part Studio feature (and its enum parameter) to that namespace.
 
-**Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). Part Studio 1 has one feature, "Smart Climb Tag parts", that builds all the printable parts (plus the HW reference parts in Assembled layout; V3 `ee72ca1edacbaa926e52e2d1` is the latest version). Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
+**Status (12/08):** built. The Feature Studio "SCT features" in Aaron's document holds [`onshape/sct_features.fs`](onshape/sct_features.fs). The "Tag parts" Part Studio (named "the Tag parts Part Studio" until 12/11) has one feature, "Smart Climb Tag parts", that builds all the printable parts (plus the HW reference parts in Assembled layout; V3 `ee72ca1edacbaa926e52e2d1` is the latest version). Its dialog has: layout (Print / Assembled), tag diameter, base diameter, magnet diameter / thickness / pitch radius, and press-fit clearance. Bounding boxes match the CadQuery STLs. To change the code, edit the .fs here, paste it into the Feature Studio, then update the feature to the new version.
 
 ## Original handoff
 
