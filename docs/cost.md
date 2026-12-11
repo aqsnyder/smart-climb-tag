@@ -22,32 +22,31 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 |---|---|---|---|---|---|
 | E‑paper 1.54" B/W, SSD1681 class | Good Display GDEY0154D67 | 1 | 4.28 | 4.28 | quoted (buy‑lcd.com, 0 in stock on check) |
 | E‑paper boost parts (L, FET, diodes, caps) | per panel datasheet | 1 set | 0.40 | 0.40 | *guess* |
-| BLE module, nRF, pre‑certified | Raytac MDBT42Q‑512KV2 (nRF52832) | 1 | 5.40 | 5.40 | quoted (TME @25) |
-| Accelerometer with INT | ST LIS2DH12TR | 1 | 0.63 | 0.63 | quoted (LCSC @30) |
-| CR2450 spring contacts on the PCB bottom (centre spring + side finger; cell loads through the door) | Harwin S1941 class, sized for the 1.0 mm gap | 2 | 0.15 | 0.30 | *guess* |
+| BLE module, nRF, pre‑certified | Raytac AN54LV‑15 (nRF54L15), chosen 12/10 (D‑18) | 1 | 7.00 | 7.00 | *guess* (not yet quoted) |
+| Accelerometer with INT | ST LIS2DS12TR | 1 | 0.63 | 0.63 | *guess* (LIS2DH12 price) |
+| CR2450 contacts on the PCB bottom (side finger on the can + centre spring; cell loads through the door) | Keystone 122 (+) and 112 (−) | 2 | 0.15 | 0.30 | *guess* |
 | CR2450 cell | Panasonic CR2450 bulk | 1 | 1.32 | 1.32 | quoted (Battery Junction, 100 min) |
 | 5 mm metal snap domes (D‑16) | Snaptron GX05300 | 4 | 0.38 | 1.52 | quoted (DigiKey Marketplace @100) |
-| FPC connector 24p 0.5 mm | XFCN/HDGC class | 1 | 0.15 | 0.15 | *guess* |
-| Reverse‑polarity P‑FET | DMG2305UX class | 1 | 0.06 | 0.06 | *guess* |
-| E‑paper rail switch | TPS22916 class | 1 | 0.30 | 0.30 | *guess* |
-| Bulk cap ~220 µF | polymer/tantalum | 1 | 0.25 | 0.25 | *guess* |
+| FPC connector 24p 0.5 mm | Hirose FH34SRJ‑24S‑0.5SH(50) | 1 | 0.15 | 0.15 | *guess* |
+| E‑paper rail switch (P‑FET; no reverse‑polarity FET) | Diodes DMG2305UX‑7 | 1 | 0.06 | 0.06 | *guess* |
+| Bulk caps on the cell | 2 × Murata 47 µF 0805 | 1 | 0.25 | 0.25 | *guess* |
 | Other passives, 32 kHz crystal | misc | 1 | 0.30 | 0.30 | *guess* |
 | Disc magnets ~10 × 3 mm N52 (tag) | K&J D62‑N52 | 4 | 0.92 | 3.68 | quoted (K&J, 1–24 price) |
 | Steel discs (base; magnets if the pull test is weak) | 2 × Amazing Magnets ZNSD063C (3/8 × 1/16 in, zinc) stacked per pocket | 4 | 0.26 | 1.04 | quoted (Amazing Magnets, 100‑pack) |
 | Shell screws M2 × 10, thread‑forming | Zoro Select 1PU89, pan head, Torx T5, zinc (3 since Onshape V11) | 3 | 0.38 | 1.14 | quoted (Zoro, 25‑pack) |
 | Wall screw for the base | #10 × 1‑1/4 in flat head | 1 | 0.10 | 0.10 | *guess* |
-| **Parts per tag** | | | | **20.87** | $1.86 of it guessed |
+| **Parts per tag** | | | | **22.17** | $9.19 of it guessed |
 
 | Batch cost | $ |
 |---|---|
-| Parts for 28 sets | 584 |
+| Parts for 28 sets | 621 |
 | PCBWay boards (30 pcs, ~Ø55 mm, 2‑layer, 1.0 mm) + DHL | 60 *guess* |
 | Stencil | 20 *guess* |
 | Distributor + Good Display shipping | 65 *guess* |
 | Extra panels and modules for rework | 30 *guess* |
 | Polycarbonate lens film (Zoro) + 3M 468MP sheets (CS Hyde) for lens frames | 25 |
 | Snaptron shipping | 15 |
-| **Pilot total** | **≈ 799** (≈ $32 per working tag) |
+| **Pilot total** | **≈ 835** (≈ $33 per working tag) |
 
 {: .guess }
 Run the PCBWay instant quote once the board outline exists; the board, stencil and shipping lines are the biggest unknowns after the panel.
@@ -58,13 +57,13 @@ Assumes runs of 1k+ tags, moulded plastics and turnkey assembly. Parts at 1k+ pr
 
 | | $ / tag |
 |---|---|
-| Parts (same functions as above, 1k+ prices; generic bulk magnets) | 12.22 |
+| Parts (same functions as above, 1k+ prices; generic bulk magnets) | 12.62 |
 | Bare PCB | 0.40 *guess* |
 | SMT assembly, flashing, test | 1.50 *guess* |
 | Moulded shells, door, lens, O‑ring | 2.00 *guess* |
 | Button caps, bezel ring, base, packing | 1.15 *guess* |
 | **Per tag** | **≈ 17** |
-| **Set of 100** | **≈ $1,727** |
+| **Set of 100** | **≈ $1,767** |
 
 Biggest levers, roughly in order:
 - **BLE module (~$4.90).** Chip‑down nRF52805/nRF54L05 would save roughly $2–3 a tag but means RF layout and our own certification (D‑8). nRF54L15 modules (Fanstel BM15M, Raytac AN54LV‑15) are about $5 at 1k, similar to nRF52832 modules.
@@ -82,7 +81,7 @@ This is above the ≤ $15 target in C‑1; the module and panel quotes decide wh
 | Injection mould tooling, 3–4 simple parts, aluminium | 5k–15k | Only after the pilot proves the design |
 | FCC/CE using module's modular approval (unintentional radiator testing, labelling) | 1k–5k | Before selling |
 | Bluetooth SIG qualification / listing | ~ several thousand | Before selling with the Bluetooth name; check current fees |
-| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 799 | See above |
+| Pilot: 25 tags, self‑reflowed, printed enclosures | ≈ 835 | See above |
 
 ## Pricing sanity check
 

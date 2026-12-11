@@ -19,9 +19,9 @@ Each task has a done‑when line so a coding session can pick it up and know whe
 
 ## Phase 1A: firmware on a dev kit
 
-Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDisplay 1.54" 200×200 e‑paper breakout + 3 buttons on a breadboard.
+Hardware: nRF54L15‑DK (the board's module is an nRF54L15, D‑18) + Waveshare/GoodDisplay 1.54" 200×200 e‑paper breakout + 3 buttons on a breadboard.
 
-- [ ] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf52840dk/nrf52840` succeeds in CI.
+- [ ] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf54l15dk/nrf54l15/cpuapp` succeeds in CI.
 - [ ] E‑paper driver + renderer for screens 1–6. **Done when** all six screens render and partial refresh is < 0.6 s.
 - [ ] Pairing QR screen (QR encoder, e.g. a small C QR library) with one‑time nonce.
 - [ ] Accelerometer orientation (90° screen steps) and [install mode](tag-ui.html#install-mode-level-the-base-firmware-note) with a live tilt reading for levelling the base. **Done when** the tag shows the base angle to within ±1° of a digital level at all 4 rotations.
@@ -47,7 +47,9 @@ Hardware: nRF52840‑DK or nRF52832‑DK (or a XIAO nRF52840) + Waveshare/GoodDi
 
 ## Phase 2: custom PCB and pilot (5 → 30 tags)
 
-- [ ] `hardware/` KiCad 8/9 project: round 2‑layer board per [PCB notes](power.html#pcb-notes-for-the-kicad-session). Board outline from the CadQuery STEP.
+- [x] `hw/tag-board/` KiCad 10 project from kicad-project-template; outline, holes and keep‑outs applied from the Onshape interface (`mechanical/ecad/`).
+- [ ] Schematic around the Raytac AN54LV‑15 (D‑18), parts imported with 3D models. **Done when** ERC is clean and Aaron has reviewed it.
+- [ ] Placement and routing per [PCB notes](power.html#pcb-notes-for-the-kicad-session). **Done when** DRC is clean and the board STEP passes the Onshape interference check.
 - [ ] Rev A: 10 boards assembled (JLCPCB or similar), bring‑up checklist, current measurement.
 - [ ] Pilot: 5 tags for one reset cycle, then 30 tags across a zone. Collect votes, battery drop, breakages, setter feedback.
 - [ ] Rev B fixes.

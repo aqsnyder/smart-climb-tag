@@ -1,0 +1,105 @@
+# kicad-part-importer settings for this library (written by kicad-part-importer --init 0.1.0).
+#
+# The tool finds this file by walking up from the current directory, so
+# any command run in this folder or below it works on this library.
+# Paths are relative to this file. Every setting is described in
+# https://github.com/aqsnyder/kicad-part-importer/blob/main/docs/configuration.md
+
+# Category libraries are named <library_prefix><key>:
+# <symbol_dir>/<name>.kicad_sym and <footprint_dir>/<name>.pretty.
+library_prefix = "sct_"
+
+# Folders inside the library root.
+symbol_dir = "lib_sym"
+footprint_dir = "lib_fp"
+model_dir = "3d_models"
+
+# More folders (inside the library root) where --check-3d --fix-3d looks
+# for a model after model_dir, e.g. an old vendor export.
+model_search_dirs = []
+
+# How a project reaches this library in footprint model paths: a KiCad
+# path variable, optionally followed by a path. ${KIPRJMOD}/<folder> for a
+# library inside each project (a git submodule), ${MY_LIB} for a shared one.
+library_mount = "${KIPRJMOD}/../lib"
+
+# The model path --link-3d writes. Default: <library_mount>/<model_dir>.
+# model_prefix = "${KIPRJMOD}/../lib/3d_models"
+
+# Where --add-to-project finds the project's sym-lib-table and fp-lib-table.
+# Default: the folder that holds this library.
+# project_dir = ".."
+
+# Git. git_commit = true commits the library files every command writes
+# (as if --commit were given); git_push = true runs git push afterwards
+# (as if --push). --no-commit / --no-push override them for one run.
+# --dry-run and --check-3d never commit or push, project files (the
+# tables --add-to-project edits) are never committed, and --init commits
+# or pushes only with --commit / --push on its command line.
+git_commit = false
+git_push = false
+# Put in front of every commit message the tool writes, e.g. "parts: ".
+git_message_prefix = ""
+
+# KiCad's own symbol libraries, which --migrate-schematic leaves alone.
+stock_symbol_libraries = [
+    "Device", "power", "Connector", "Connector_Generic", "Switch", "Transistor_FET",
+    "Reference_Voltage", "Analog_DAC", "Analog_ADC", "MCU_ST_STM32", "Interface_USB", "Timer",
+    "Regulator_Linear", "Regulator_Switching", "Logic", "Memory_Flash",
+]
+
+# The categories, in menu order. Each needs a key (letters, digits, _ and -,
+# not starting with a digit); description is optional; name (the library
+# name) defaults to <library_prefix><key>.
+
+[[categories]]
+key = "connectors"
+description = "Connectors, headers, sockets, and interconnects"
+
+[[categories]]
+key = "passives"
+description = "Resistors, capacitors, inductors, and other passive components"
+
+[[categories]]
+key = "semiconductors_discretes"
+description = "Diodes, transistors, and other discrete semiconductors"
+
+[[categories]]
+key = "ics_general"
+description = "General purpose integrated circuits"
+
+[[categories]]
+key = "power_management"
+description = "Power management ICs, regulators, and converters"
+
+[[categories]]
+key = "mcus_soc"
+description = "Microcontrollers, SoCs, and processors"
+
+[[categories]]
+key = "memory_storage"
+description = "Memory devices, storage, and flash"
+
+[[categories]]
+key = "rf_communication"
+description = "RF components, antennas, and communication modules"
+
+[[categories]]
+key = "sensors"
+description = "Sensors, transducers, and measurement devices"
+
+[[categories]]
+key = "optoelectronics_displays"
+description = "LEDs, displays, optocouplers, and optical components"
+
+[[categories]]
+key = "electromechanical"
+description = "Switches, relays, motors, and electromechanical components"
+
+[[categories]]
+key = "protection"
+description = "Protection devices, fuses, and ESD protection"
+
+[[categories]]
+key = "mechanicals_misc"
+description = "Mechanical parts, hardware, and miscellaneous components"

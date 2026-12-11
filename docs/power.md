@@ -18,7 +18,7 @@ flowchart LR
     CAP --> EPD[E‑paper panel<br/>SSD1681‑class driver]
     MCU -- SPI + BUSY/RST/DC --> EPD
     MCU -- GPIO + wake --> BTN[4 sealed buttons]
-    MCU -- I2C/SPI + INT --> ACC[Accelerometer<br/>LIS2DH12 class]
+    MCU -- I2C/SPI + INT --> ACC[Accelerometer<br/>LIS2DS12]
     MCU -- ADC / VDD sense --> BAT
     MCU --- SWD[Tag‑Connect SWD pads]
 ```

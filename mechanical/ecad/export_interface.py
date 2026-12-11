@@ -162,6 +162,12 @@ epd = bboxes("HW E-paper 1.54in")[0]
 fpc = bboxes("HW E-paper FPC")[0]
 zif = bboxes("HW FPC connector")[0]
 cell = bboxes("HW CR2450")[0]
+bneg = bboxes("HW Battery contact negative")
+bpos = bboxes("HW Battery contact positive")
+# 122 pad centre: direction from the part's bbox (symmetric about its angle), radius from the feature source
+_fs = (HERE.parent / "onshape" / "sct_features.fs").read_text()
+BATT_R = float(__import__("re").search(r"const BATT_POS_R = ([\d.]+);", _fs).group(1))
+BATT_ANG = round(math.degrees(math.atan2((bpos[0]["lowY"] + bpos[0]["highY"]) / 2, (bpos[0]["lowX"] + bpos[0]["highX"]) / 2)) % 360, 2) if bpos else None
 lens = bboxes("Lens")[0]
 m2 = bboxes("HW M2x10")
 ceiling = epd["highZ"]  # the panel sits against the lens, at the shell ceiling
@@ -219,7 +225,14 @@ data = {
     "foam_pad_top": {"bbox": rect(foam), "z": [foam["lowZ"], foam["highZ"]],
                      "rule": "no top-side parts under the foam pad"},
     "coin_cell": {"centre": ctr(cell), "d": round(cell["highX"] - cell["lowX"], 3), "z": [cell["lowZ"], cell["highZ"]],
-                  "note": "CR2450 sits on the battery door below the board, negative face up. Contacts on the PCB bottom: a centre spring on the negative face and a side finger on the can wall (positive); a reversed cell then touches only positive, so it cannot short. Parts not chosen."},
+                  "note": "CR2450 sits on the battery door below the board, negative face up. Contacts on the PCB bottom: a centre spring on the negative face and a side finger on the can wall (positive); a reversed cell touches neither terminal pair, so it cannot short."},
+    "battery_contacts": {
+        "negative": [{"x": ctr(b)[0], "y": ctr(b)[1], "part": "Keystone 112", "pad": [3.56, 4.0],
+                      "note": "centred on the cell, arms along the radius to the 122; free height 1.0, compressed into the cell gap"} for b in bneg],
+        "positive": [{"x": round(BATT_R * math.cos(math.radians(BATT_ANG)), 3), "y": round(BATT_R * math.sin(math.radians(BATT_ANG)), 3),
+                      "angle_deg": BATT_ANG, "part": "Keystone 122", "pad": [1.4, 4.0],
+                      "note": "pad centre; the finger leans in toward the cell centre and stands 5.4 mm below the board in a back-shell pocket"} for b in bpos],
+        "rule": "Keystone catalog p.38: 11.4 mm between the inner pad edges for a CR2450"},
     "height_keepouts": {
         "top": [{"region": "general", "max_height": round(ceiling - pcb_top, 3)},
                 {"region": "foam pad", "bbox": rect(foam), "max_height": 0.0},

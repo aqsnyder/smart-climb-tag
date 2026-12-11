@@ -33,7 +33,7 @@ Answer these before or during the prototype. Record answers in [Decisions](decis
 | Q‑15 | Do the ring magnet or the steel ring detune the module antenna? | Compare RSSI with and without the base |
 | Q‑16 | Vote cooldown: 15 s, 60 s, or per‑session? | Pilot data + climber feedback |
 | Q‑17 | Median vs trimmed mean for the community figure? | Simulate with pilot votes |
-| Q‑18 | nRF52832 module vs nRF54L module: price, availability, NCS support today? | Check distributors and Nordic docs |
+| Q‑18 | ~~nRF52832 module vs nRF54L module?~~ Answered 12/10: Raytac AN54LV‑15 (nRF54L15), see [D‑18](decisions.html) | |
 
 ## Product / business
 

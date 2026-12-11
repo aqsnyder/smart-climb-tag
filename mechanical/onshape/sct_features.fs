@@ -29,14 +29,20 @@ const WALL = 1.6;
 const BACK_FLOOR = 4.0;
 const TOP = 2.0;
 const CELL_D = 24.5;
+// V20 battery contacts (Keystone catalog p.38, CR2450 pair): 112 negative spring centred on the PCB bottom, 122 positive
+// finger whose pad centre is 13.88 mm out (11.4 mm between the inner pad edges); it stands 5.4 mm below the board and
+// springs onto the can wall, so the back shell has a pocket for it. 135 deg is clear of the lug grooves and entry notches.
+const BATT_POS_ANG = 135;
+const BATT_POS_R = 13.88;
 const DOOR_R = 13.0;         // battery door (V14): quarter-turn bayonet, outer face flush with the tag back
-const DOOR_T = 2.0;          // door thickness; the coin cell sits on its inner face
+const DOOR_T = 2.4;          // door thickness; the coin cell sits on its inner face (V20: 2.0 -> 2.4 lifts the cell to a 0.6 mm
+                             // gap under the PCB, so the Keystone 112 negative spring (1.0 mm free) has 0.4 mm of preload)
 const DOOR_CLR = 0.15;       // radial clearance door-to-bore
 const LUG_R = 14.05;         // lug outer radius (groove 14.2: 1.2 mm of wall left to the magnet pockets)
 const LUG_W = 30;            // lug width, degrees (2 lugs at 180)
 const LUG_T = 0.75;          // lug height, flush with the door's inner face
 const LUG_LOCK = [90, 270];  // lug centres when locked; they go in at 0 / 180 and turn 90 deg
-const DOOR_LIP = 1.2;        // shell material between the back face and the lug groove (retains the door)
+const DOOR_LIP = 1.6;        // shell material between the back face and the lug groove (retains the door); V20: + 0.4 with DOOR_T
 const DOOR_PLAY = 0.3;       // axial play of the lug in its groove (V17: 0.15 needed scraping on the print, Aaron 12/10)
 // colour bezel (V16, Aaron 12/10): twist-lock. A stiff ring (BZ_T thick) sits OUTSIDE the front shell's top edge; 3 lugs on
 // its inside drop down 3 entry slots in the shell wall and turn BZ_TWIST into L-grooves, past a detent bump, to a stop.
@@ -241,8 +247,20 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
         sector(context, o, pid + "c1" + ("notch" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a - 90 + LUG_W / 2 + 2, -1, DOOR_LIP + 0.01);
         sector(context, o, pid + "c1" + ("gv" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a + LUG_W / 2 + 1, DOOR_LIP, DOOR_LIP + LUG_T + DOOR_PLAY);
     }
+    // V19 (Aaron 12/10: the flat groove roof strung as a bridge): the roof over the door bore and the lug grooves is
+    // a 45 deg cone from the groove's outer edge up to the cell pocket, so it prints as a wall, not a bridge.
+    // Nothing bears on it: the cell's spring loads the lugs against the lip below.
+    const gr = LUG_R + DOOR_CLR;
+    const z0 = DOOR_LIP + LUG_T + DOOR_PLAY;
+    const zr = z0 + gr - (CELL_D + 0.6) / 2 + 0.05;
+    fCone(context, pid + "c1" + "roof", { "bottomCenter" : o + p3(0, 0, z0 - 0.01), "topCenter" : o + p3(0, 0, zr),
+                "bottomRadius" : mm(gr + 0.01), "topRadius" : mm(gr - (zr - z0)) });
     for (var i = 0; i < size(magPts); i += 1)
         cyl(context, o, pid + "c1" + ("mag" ~ i), magPts[i][0], magPts[i][1], magR, -1, magT + 0.1);
+    // V20: pocket for the Keystone 122 finger (post at r 13.18, 5.4 mm below the PCB; 0.3 mm clearance each side).
+    // Open upward with vertical walls, floor on solid shell outside the door bore, so it prints without support.
+    sector(context, o, pid + "c1" + "bpos", (CELL_D + 0.6) / 2 - 0.3, BATT_POS_R + 0.7, BATT_POS_ANG - 9.5, BATT_POS_ANG + 9.5,
+           DOOR_T + 0.05, BACK_H + 1);
     const det = polar(DETENT_R, [45, 135, 225, 315]);
     for (var i = 0; i < 4; i += 1)
         fCone(context, pid + "c1" + ("det" ~ i), { "bottomCenter" : o + p3(det[i][0], det[i][1], -0.5), "topCenter" : o + p3(det[i][0], det[i][1], DETENT_H + 0.2),
@@ -509,6 +527,14 @@ function buildHardware(context is Context, id is Id, tagR is number, magPts is a
     }
     // CR2450 resting on the battery door ring
     cyl(context, o0, id + "cell", 0, 0, CELL_D / 2, zb + DOOR_T, zb + DOOR_T + 5.0);
+    // Keystone 112 (negative, centre) and 122 (positive, can wall) on the PCB bottom, as fitted: 112 compressed into the
+    // 0.6 mm gap, 122 finger deflected onto the can (envelopes; the board's KiCad models are the detailed ones)
+    const zpb0 = zf + PCB_TOP - PCB_T;
+    cuboid(context, o0, id + "bneg", -4.9, -2.0, zpb0 - 0.55, 4.9, 2.0, zpb0);
+    sector(context, o0, id + "bpos" + "post", BATT_POS_R - 0.7, BATT_POS_R - 0.55, BATT_POS_ANG - 7.6, BATT_POS_ANG + 7.6, zpb0 - 5.4, zpb0);
+    sector(context, o0, id + "bpos" + "foot", BATT_POS_R - 0.7, BATT_POS_R + 2.8, BATT_POS_ANG - 7.6, BATT_POS_ANG + 7.6, zpb0 - 0.15, zpb0);
+    sector(context, o0, id + "bpos" + "arm", CELL_D / 2 + 0.02, BATT_POS_R - 0.7, BATT_POS_ANG - 7.6, BATT_POS_ANG + 7.6, zpb0 - 5.4, zpb0 - 2.9);
+    joinAll(context, id + "bpos", "j");
     // PCB (M2 clearance holes, clamped boss-to-post) + 4 snap domes
     cyl(context, o0, id + "pcb" + "main", 0, 0, tagR - WALL - 0.4, zf + PCB_TOP - PCB_T, zf + PCB_TOP);
     for (var i = 0; i < size(SCREW_ANG); i += 1)
@@ -668,6 +694,8 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             {
                 finish(context, id + "hw" + ("m2_" ~ i), "HW M2x10 self-tapping screw " ~ (i + 1), metal, steel);
             }
+            finish(context, id + "hw" + "bneg", "HW Battery contact negative (Keystone 112)", color(0.85, 0.72, 0.3), material("Stainless steel, gold flash", 7900 * kilogram / meter ^ 3));
+            finish(context, id + "hw" + "bpos", "HW Battery contact positive (Keystone 122)", color(0.85, 0.72, 0.3), material("Stainless steel, gold flash", 7900 * kilogram / meter ^ 3));
             finish(context, id + "hw" + "cell", "HW CR2450 coin cell", color(0.85, 0.86, 0.88), material("Lithium cell", 2900 * kilogram / meter ^ 3));
             finish(context, id + "hw" + "pcb", "HW PCB envelope (1.0 mm FR4)", color(0.12, 0.42, 0.23), material("FR4", 1850 * kilogram / meter ^ 3));
             for (var k = 0; k < 4; k += 1)
@@ -684,6 +712,8 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             info(context, id + "hw" + "wood", "#10 x 1-1/4 in flat head wood screw", "Any hardware store", "Countersunk, 82 deg head; setters already carry these");
             for (var i = 0; i < size(SCREW_ANG); i += 1)
                 info(context, id + "hw" + ("m2_" ~ i), "M2 x 10 thread-forming screw for plastic, pan head", "McMaster-Carr", "Pick M2 x 10 from https://www.mcmaster.com/pt-style-screws");
+            info(context, id + "hw" + "bneg", "112", "Keystone Electronics", "SMT coin cell negative contact, 20-30 mm cells, 1.0 mm free height; pad 3.56 x 4.0 per catalog p.38. https://www.keyelco.com/product.cfm/product_id/762");
+            info(context, id + "hw" + "bpos", "122", "Keystone Electronics", "SMT coin cell positive contact, tall (3.5-7.7 mm cells); pad 1.4 x 4.0, 11.4 mm from the 112 pad per catalog p.38. https://www.keyelco.com/");
             info(context, id + "hw" + "cell", "CR2450", "Panasonic / Renata / Energizer", "3 V lithium coin cell, 620 mAh class");
             for (var k = 0; k < 4; k += 1)
                 info(context, id + "hw" + ("dome" ~ k), "GX05300", "Snaptron (Digi-Key)", "5 mm 4-leg metal snap dome, guess at force; check the datasheet. https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493");

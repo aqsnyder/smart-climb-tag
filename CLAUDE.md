@@ -34,16 +34,16 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
   - `app/`: Flutter setter app (`flutter_blue_plus`, Drift).
   - `tools/`: Python scripts (`bleak`) for talking to a tag from a laptop; shared HMAC test vectors.
   - `mechanical/`: CadQuery scripts → STEP/STL.
-  - `hardware/`: KiCad project.
+  - `hw/`: KiCad 10 boards, laid out by [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) (`hw/tag-board/` is the tag PCB, `hw/lib/` the part library). See *ECAD tools* below.
   - `renders/`: Blender (`bpy`) concept model + render script; output in `docs/assets/renders/`. Update it when D‑13 geometry changes, or replace it with renders from the real CAD.
 - Protocol changes: update `docs/ble-protocol.md` in the same commit as the firmware or app change, and bump the protocol version byte.
 
 ## Suggested first session (pick one track)
 
-1. **Firmware track** (Roadmap 1A): NCS skeleton for `nrf52840dk/nrf52840`, SSD16xx e‑paper on SPI, render screen 1 from `docs/assets/img/tag-screens.svg`, button state machine with ztest tests.
+1. **Firmware track** (Roadmap 1A): NCS skeleton for `nrf54l15dk/nrf54l15/cpuapp` (D‑18), SSD16xx e‑paper on SPI, render screen 1 from `docs/assets/img/tag-screens.svg`, button state machine with ztest tests.
 2. **Protocol track**: write `tools/tagproto.py` that encodes/decodes the advert and signed GATT writes, plus test vectors in `tools/vectors.json`. Both firmware and app test against these.
 3. **Mechanical track** (Roadmap 1C): CadQuery base + tag shell with bayonet and magnet pockets, parameterised.
-4. **Hardware track** (Roadmap 2): only after Aaron confirms the display size (Q‑11) and module (Q‑18). Start with schematic, not layout.
+4. **Hardware track** (Roadmap 2): module is chosen (D‑18, Raytac AN54LV‑15). Board project is `hw/tag-board/`; read *ECAD tools* first.
 
 ## BOM and cost files are placeholders
 
@@ -58,8 +58,24 @@ Onshape is the source of truth for mechanics (`mechanical/ONSHAPE.md`). After ev
 
 A KiCad change goes back the other way: export a STEP, check it against the shells in Onshape, and record both version ids (`mechanical/ecad/README.md`).
 
+## ECAD tools (KiCad sessions)
+
+Use Aaron's own KiCad 10 tools for every board. Each repo's README is the manual; don't reinvent what they do.
+
+| Tool | Use it for |
+|---|---|
+| [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) | Already applied (`init-repo`, `new-board hw/tag-board`). Gives the title block, front pages (`hw/tools/frontpages.py`), fab switching and checks (`hw/fab.py`), net classes, the `hardware` CI workflow, and `hw/tools/schdraw.py` for drawing schematic sheets from a script. Don't edit the copied files in `hw/` (`hw/tools/check_copies.py` fails); change the template and run `update-repo`. |
+| [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) | Every non‑stock part: import the vendor zip (Ultra Librarian, SamacSys, SnapEDA) into `hw/lib` with `--link-3d`, then `kicad-part-importer --check-3d`. Every part needs a 3D model, because the board STEP goes back to Onshape for the interference check. Stock KiCad symbols are fine for passives and generic parts. |
+| [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings, pick list and order sheet for the hand‑built prototypes. |
+| [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git commit (Gerbers, drills, BOM, STEP, manifest). Runs in CI on `hw-v*` tags. |
+
+- Pinned versions: `pip install -r hw/requirements-tools.txt`.
+- MCAD→ECAD on this board: `mechanical/ecad/apply_to_kicad.py` (outline, holes, rule areas, height map, origin; `--place` locks the domes and FPC connector at the interface positions). Run it in KiCad's Python after every new interface file.
+- In a cloud session KiCad isn't installed and the KiCad PPA is blocked. Use the official image instead: `sudo dockerd &`, `docker pull kicad/kicad:10.0-full`, then run `kicad-cli` and Python scripts that need `pcbnew` through `docker run --rm -u 0 -v $PWD:$PWD -w $PWD kicad/kicad:10.0-full …`.
+- Vendor CAD zips need a login, so Aaron downloads them into `Downloads\sct-parts\` on his PC and the session stages them from there.
+
 ## Things to check with Aaron before doing
 
-- Choosing a specific module or display part (both open: Q‑11, Q‑18).
+- Choosing a specific display part (Q‑11), or changing the module (D‑18).
 - Anything that costs money (ordering boards/parts) or publishes (repo visibility, app store).
 - Changing a Proposed decision.
