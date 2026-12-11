@@ -241,6 +241,14 @@ function buildBack(context is Context, o is Vector, pid is Id, tagR is number, m
         sector(context, o, pid + "c1" + ("notch" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a - 90 + LUG_W / 2 + 2, -1, DOOR_LIP + 0.01);
         sector(context, o, pid + "c1" + ("gv" ~ a), DOOR_R, LUG_R + DOOR_CLR, a - 90 - LUG_W / 2 - 2, a + LUG_W / 2 + 1, DOOR_LIP, DOOR_LIP + LUG_T + DOOR_PLAY);
     }
+    // V19 (Aaron 12/10: the flat groove roof strung as a bridge): the roof over the door bore and the lug grooves is
+    // a 45 deg cone from the groove's outer edge up to the cell pocket, so it prints as a wall, not a bridge.
+    // Nothing bears on it: the cell's spring loads the lugs against the lip below.
+    const gr = LUG_R + DOOR_CLR;
+    const z0 = DOOR_LIP + LUG_T + DOOR_PLAY;
+    const zr = z0 + gr - (CELL_D + 0.6) / 2 + 0.05;
+    fCone(context, pid + "c1" + "roof", { "bottomCenter" : o + p3(0, 0, z0 - 0.01), "topCenter" : o + p3(0, 0, zr),
+                "bottomRadius" : mm(gr + 0.01), "topRadius" : mm(gr - (zr - z0)) });
     for (var i = 0; i < size(magPts); i += 1)
         cyl(context, o, pid + "c1" + ("mag" ~ i), magPts[i][0], magPts[i][1], magR, -1, magT + 0.1);
     const det = polar(DETENT_R, [45, 135, 225, 315]);
