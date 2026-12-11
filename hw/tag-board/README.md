@@ -15,7 +15,8 @@ The PCB inside the tag: nRF54L15 module, 1.54" SSD1681 e‑paper on a 24‑pin F
 | Parts and nets into the board, then the fixed placements | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/tag.net hw/tag-board/tag-board.kicad_sch`, `kipy hw/tag-board/scripts/import_netlist.py /tmp/tag.net`, `kipy mechanical/ecad/apply_to_kicad.py hw/tag-board/tag-board.kicad_pcb --place` (or Update PCB from Schematic in the GUI, then the last command) |
 | Free parts onto the board | `kipy hw/tag-board/scripts/place_parts.py` (positions in the interface frame, with the reasons; passive designators go to Fab) |
 | Height check against the CAD keep-outs | `kipy hw/tag-board/scripts/check_heights.py` (courtyards vs `height_keepouts` in `board_interface.json`; DRC can't see heights) |
-| Routing (first pass) | `kipy hw/tag-board/scripts/route_board.py prep /tmp/tag-board.dsn`, then Freerouting 1.9.0 headless (`xvfb-run -a java -jar freerouting-1.9.0.jar -de /tmp/tag-board.dsn -do /tmp/tag-board.ses -mp 100 -mt 1`), then `kipy hw/tag-board/scripts/route_board.py import /tmp/tag-board.ses` (GND pours both layers, stitching vias). The script header lists what it changes in the DSN and why. |
+| Routing (first pass) | `kipy hw/tag-board/scripts/route_board.py prep /tmp/tag-board.dsn`, then Freerouting 1.9.0 headless (`xvfb-run -a java -jar freerouting-1.9.0.jar -de /tmp/tag-board.dsn -do /tmp/tag-board.ses -mp 100 -mt 1`), then `kipy hw/tag-board/scripts/route_board.py import /tmp/tag-board.ses` (GND pours both layers, stitching vias). `prep` first draws the tracks that matter by fixed geometry and locks them (booster hot loops, U1's supply loop, the reset line), so the autorouter only fills in the rest. If DRC then lists dangling tracks, `route_board.py prune <drc.json>` removes them. The script header has the details. |
+| Loop inductance of the switching loops | `kicad-loop-inductance hw/tag-board/tag-board.kicad_pcb` ([kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance); `kicad-loop-inductance-fasthenry` builds the solver once). Loops and their limits are in `tag-board.loops.toml`; about 15 seconds. CI runs it on every push that touches `hw/` (`.github/workflows/loops.yml`) and fails when a loop is open or over its limit. |
 | Board STEP for the Onshape PCB assembly | `kicad-cli pcb export step --subst-models --grid-origin -f -o hw/export/tag-board.step hw/tag-board/tag-board.kicad_pcb`: tag centre at x = y = 0, board bottom at z = 0, so it goes into Onshape 12.0 mm up (`board.z_bottom`). Every part has a model; the Keystone contacts and FH34 are envelopes (vendor STEPs aren't redistributable). |
 | Checks | ERC, DRC, `kicad-part-importer --check-3d` in `hw/lib`, `python3 hw/tools/check_copies.py` |
 
@@ -38,7 +39,7 @@ Parts were picked on engineering merit; `bom/parts.csv` follows them. Values mar
 | Q1, R1 | Diodes DMG2305UX‑7 + 1 MΩ | Switches the panel rail (+EPD) off between refreshes. EPD_PWR_N low = panel on. No reverse‑polarity FET: the door only takes the cell one way up. Firmware drives every EPD line low before switching the rail off, so the panel isn't back‑powered. |
 | JP1, TP6, TP1 | Solder jumper (bridged), test points | Cell current: cut JP1 and put the meter across TP6 (VBAT) and TP1 (+BATT). Not in the BOM. |
 | C1, C2 | 2 × Murata 47 µF 0805 | Bulk on the cell for refresh and radio peaks. Size is a *guess* (Q‑13). |
-| J2, J3 | Keystone 122 (+, side finger on the can), 112 (−, centre spring) | Keystone's catalog pair for CR2450. Pads from catalog p.38: 122 1.4 × 4.0, 112 3.56 × 4.0, 11.4 mm between the inner pad edges, 112 centred under the cell. Models are envelopes fitted to the vendor STEPs (those are SnapMagic‑licensed, no redistribution). Onshape V20 fits them: the cell now sits 0.6 mm under the board (0.4 mm preload on the 112, *guess* at the right working height) and the back shell has a pocket for the 122 finger at 135°. `apply_to_kicad.py --place` puts J3 on the cell centre and J2 at 135°. |
+| J2, J3 | Keystone 122 (+, side finger on the can), 112 (−, centre spring) | Keystone's catalog pair for CR2450. Pads from catalog p.38: 122 1.4 × 4.0, 112 3.56 × 4.0, 11.4 mm between the inner pad edges, 112 centred under the cell. Models are envelopes fitted to the vendor STEPs (those are SnapMagic‑licensed, no redistribution). The 122's arm is drawn as fitted on the CR2450 can; the 112 is at free height, so its overlap with the cell in the Onshape check is the preload. Onshape V20 fits them: the cell now sits 0.6 mm under the board (0.4 mm preload on the 112, *guess* at the right working height) and the back shell has a pocket for the 122 finger at 135°. `apply_to_kicad.py --place` puts J3 on the cell centre and J2 at 135°. |
 | SW1–SW4 | Snaptron GX05300, 5 mm 4‑leg domes | Buttons at the edge midpoints (D‑16). Footprint pads are a *guess* from the dome size; `apply_to_kicad.py --place` locks them at the CAD positions (SW1 E, SW2 N, SW3 W, SW4 S). |
 | J5 | Tag‑Connect TC2030‑NL pads | SWD, reset and SWO on the board bottom. Not fitted, not in the BOM. |
 
@@ -55,9 +56,29 @@ Parts were picked on engineering merit; `bom/parts.csv` follows them. Values mar
 
 Unused pins are marked no‑connect. P1.02/P1.03 are the NFC pins.
 
+## Switching loops
+
+`kicad-loop-inductance`, 10 MHz, pours meshed at 0.5 mm. Each number is the inductance of the board copper the switch sees, parts shorted pad to pad.
+
+| Loop | First autoroute (a89349a) | Now | Limit in CI |
+|---|---|---|---|
+| EPD boost: Q2, D1, VGH cap C14 | 51.6 nH, 238 mΩ | 4.8 nH, 20 mΩ | 7 nH |
+| EPD pump, VGL: Q2, C18, D3, VGL cap C15 | 39.3 nH, 201 mΩ | 9.0 nH, 30 mΩ | 12 nH |
+| EPD pump, clamp: Q2, C18, D2 | 9.3 nH, 60 mΩ | 5.9 nH, 24 mΩ | 8 nH |
+| Module supply: U1 VDD, C5 (100n) | 3.5 nH, 15 mΩ | 4.1 nH, 16 mΩ | 6 nH |
+| Module supply: U1 VDD, C4 (4.7u) | 3.6 nH, 17 mΩ | 5.0 nH, 21 mΩ | 7 nH |
+
+What changed (12/11):
+
+- **Booster.** In the first autoroute Q2, L2, D1–D3, C18 and R2 sat right of the FPC connector and their reservoir caps C14, C15 and C17 left of it, so the boost and VGL loops ran about 30 mm each way. Now the booster is one cluster around Q2 on the bottom at (17.3, −13.2), with the caps at the switch: the boost ring on Q2's connector side, the pump's two diodes antiparallel with C15 across their far ends, L2 above the switch node with C17 at its supply end. Its tracks are drawn by `route_board.py` (`PRE_TRACKS`) and locked.
+- **Module supply.** U1's ground pin 15 is a corner pin and the autorouter once walled it in, so pins 15 and 20 now go to C5 by locked tracks. Pins 16 and 18 sit between the two supply pins and have to leave through vias inside that loop, which is why C5 stands 2.9 mm off the pad row and the loop is 0.6 nH larger than before. C4 moved behind C5, out of the lane pins 22–30 leave through. The module has its own decoupling inside, so 4 to 5 nH here is fine (*guess*: no figure from Raytac).
+- **Limits** sit about a third above the measured values: enough room for routing changes, but a part moved away from its loop or a cut return path fails CI.
+
+The VGL pump is the largest loop because it runs through four parts (C18, D3, C15 and back through R2). A tight loop of these part sizes is 2 to 6 nH (*guess*, typical two‑layer layouts).
+
 ## Open items
 
 - R2 (RESE): 3 Ω or 0.47 Ω, depending on which HAT setting the 1.54" panel uses.
 - Crystal load capacitance vs the nRF54L15 internal caps.
-- Routing is an autorouted first pass (12/11): it proves the board routes on two layers, not a finished layout. Worth a hand pass in the GUI: the DCC/DECD loop to L1, the booster loop (L2, Q2, R2, D1), the long top-side button runs across the panel area, and copper near the antenna end of U1.
+- Routing is an autorouted first pass (12/11) around hand‑defined critical tracks: it proves the board routes on two layers, not a finished layout. Still worth a hand pass in the GUI: the DCC/DECD loop to L1, the long top-side button runs across the panel area, and copper near the antenna end of U1. The corner of U1 at pins 15–31 is the crowded spot: Freerouting left one net unrouted there in several tries, and only finishes with the nets written in reverse order (`reverse_nets` in `route_board.py`).
 - Crystal Y1 and its DNP load caps sit below U1; check against the AN54LV-15 layout guide before ordering.

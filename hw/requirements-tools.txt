@@ -5,3 +5,5 @@ kicad-part-importer @ git+https://github.com/aqsnyder/kicad-part-importer@v0.1.0
 kicad-fab-package[toml] @ git+https://github.com/aqsnyder/kicad-fab-package@v0.1.0
 # For the one-file assembly PDF and its designator check, use kicad-fab-package[toml,pdf]
 # (adds pypdf and PyMuPDF; PyMuPDF is AGPL-3.0).
+# Loop inductance of the switching loops (hw/<board>/<board>.loops.toml), run by .github/workflows/loops.yml.
+kicad-loop-inductance @ git+https://github.com/aqsnyder/kicad-loop-inductance@v0.1.1

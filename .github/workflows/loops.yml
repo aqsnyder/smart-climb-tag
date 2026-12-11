@@ -1,0 +1,42 @@
+# Loop inductance of each board's switching loops, solved from the copper with FastHenry
+# (aqsnyder/kicad-loop-inductance). Fails when a loop listed in hw/<board>/<board>.loops.toml is open or over its
+# max_nH. The table of loops goes to the run summary. No KiCad needed: only the board file is read.
+# Kept apart from hardware.yml, which is a copy from kicad-project-template.
+name: loops
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["hw/**", ".github/workflows/loops.yml"]
+  pull_request:
+    paths: ["hw/**", ".github/workflows/loops.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loops:
+    name: switching loop inductance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r hw/requirements-tools.txt
+      - name: Build FastHenry
+        run: kicad-loop-inductance-fasthenry
+      - name: Loop inductance
+        shell: bash
+        run: |
+          shopt -s nullglob
+          status=0
+          for loops in hw/*/*.loops.toml; do
+            board="${loops%.loops.toml}.kicad_pcb"
+            echo "### $board" | tee -a "$GITHUB_STEP_SUMMARY"
+            kicad-loop-inductance "$board" --jobs 4 | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+            echo | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          exit $status
