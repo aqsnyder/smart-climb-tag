@@ -46,7 +46,7 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 2. The tag drops into the base lip at all 4 rotations and the detents click.
 3. Pull‑off force feels right (target ≥ 30 N, which is about a 3 kg pull). Too strong: use steel discs in the base. Too weak: use magnets in both.
 4. The lens sits flush in its pocket, and the 1.54" e‑paper active area is centred in the window.
-5. Button caps move freely and click the domes on your PCB or perfboard.
+5. Button caps move freely and click the domes on your PCB or perfboard. (V21) The cap's wiper band just touches the shell hole all round, with no visible gap, and doesn't stick.
 6. The bezel ring drops on, twists 30° to a click and a stop, doesn't rattle, and twists back off.
 7. (V13) The back-shell lip slides into the front shell by hand and the halves sit centred with no rock before the screws go in. (V18) Line up the outside ticks: the key tab drops into the lip notch, the screw holes line up, and turned any other way the halves stand 0.8 mm apart.
 8. (V14) The battery door drops in, turns 90° with a coin, clicks shut, and survives 50 open/close cycles without the lugs or the ridge wearing smooth.

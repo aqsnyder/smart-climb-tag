@@ -89,6 +89,7 @@ const PLUNGER_GAP = 0.1;
 const MARK_R = 1.4;         // button tip inlay
 const MARK_T = 0.6;           // bezel snap bead / groove depth
 const BTN_D = 8.0;
+const WIPE_H = 0.6;          // button cap chalk-wiper band height (V21)
 const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
 const LIP_W = 2.5;
@@ -391,7 +392,7 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     var bh = [];
     for (var b in polar(BTN_R + BTN_D / 2, BTN_ANG))
         bh = append(bh, [b[0], b[1], bodyH]);
-    filletAt(context, o, pid, "Btn", bh, 1.0);   // finger lead-in to the recessed cap
+    filletAt(context, o, pid, "Btn", bh, 0.5);   // finger lead-in to the recessed cap (V21: 0.5, was 1.0, so the cap's wiper band stays in the straight bore)
     filletAt(context, o, pid, "LipIn", [[tagR - WALL, 0, 0]], 0.3);   // lead-in for the back-shell alignment lip
     // clocking key tab: fills the lip gap at KEY_ANG for LIP_T, then a 45 deg underside up to the wall (prints face
     // down, so that face would otherwise overhang); r - z = KEY_R0 - LIP_T on the underside
@@ -467,11 +468,17 @@ function buildButton(context is Context, o is Vector, pid is Id)
     const stemTop = 0.8 + TOP - BTN_RECESS;
     cyl(context, o, pid + "flange", 0, 0, 5.0, 0, 0.8);
     cyl(context, o, pid + "stem", 0, 0, r, 0.79, stemTop);
+    // chalk wiper (V21, Aaron 12/11): a band just under the top is line-to-line with the shell hole (TPU prints a hair
+    // over, so it touches), which closes the 0.2 mm gap where chalk got in. 45 deg lead from the top so it prints
+    // top-down without support; the band stays in the bore over the full press travel.
+    cyl(context, o, pid + "wipe", 0, 0, BTN_D / 2, stemTop - WIPE_H - 0.2, stemTop - 0.2);
+    fCone(context, pid + "wipeC", { "bottomCenter" : o + p3(0, 0, stemTop - 0.21), "topCenter" : o + p3(0, 0, stemTop),
+                "bottomRadius" : mm(BTN_D / 2), "topRadius" : mm(r - 0.01) });
     const ceil0 = FRONT_H - 0.4 - TOP;
     const plungerLen = (ceil0 - 0.8) - (PCB_TOP + DOME_H + PLUNGER_GAP);
     cyl(context, o, pid + "plunger", 0, 0, 1.5, -plungerLen, 0.01);
     joinAll(context, pid, "a");
-    filletAt(context, o, pid, "Top", [[r, 0, stemTop]], 0.5);
+    filletAt(context, o, pid, "Top", [[r - 0.01, 0, stemTop]], 0.3);
 }
 
 // contrast-colour inlay in the cap tip: a separate part so a multicolour printer can give it its own filament

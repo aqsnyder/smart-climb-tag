@@ -63,8 +63,17 @@ The battery door faces the base, so nobody on the mat can open it. Pulling the t
 - **Click and rebound: 5 mm metal snap domes** on the PCB, one under each button. A TPU cap with a short plunger presses the dome, which buckles with a crisp click (about 0.2 mm travel, 1.6–2.5 N, a few hundred thousand cycles is typical for stainless domes, *guess* until a part is picked) and snaps back, pushing the cap up. Domes come on adhesive sheets, so they also seal the contact pads from chalk. Low‑profile SMD tact switches (for example 6 × 6 mm, 2.5 N) are the fallback if domes are hard to source.
 - In the prototype the cap is a printed TPU 95A part, and the model leaves 0.1 mm between the plunger and the dome. Production would use one moulded silicone keypad, like a car key fob.
 - Capacitive touch is cheaper and has no moving parts, but chalk, sweat and gloves make it unreliable, and it costs idle current. Keep it as a fallback idea only.
-- Capacitive touch is cheaper and has no moving parts, but chalk, sweat and gloves make it unreliable, and it costs idle current. Keep it as a fallback idea only.
-- O‑ring on the battery door and a gasket around the lens give splash resistance if someone wipes the tags down.
+
+### Chalk (Aaron, 12/11)
+
+Climbers' hands are chalky (magnesium carbonate dust), so the rule is: no open path to the board, and faces that wipe clean.
+
+- **Buttons (V21):** the TPU cap has a 0.6 mm wiper band just under its top, line‑to‑line with the Ø8 shell hole, so the 0.2 mm gap that used to lead straight to the domes is closed. The band stays in the straight bore over the full press travel (the hole's finger lead‑in is 0.5 mm, was 1.0). Chalk can only sit in the small rounded groove at the top, which a brush clears. *Guess:* contact depends on how the TPU prints; if a cap drags, sand the band lightly, if chalk gets past, we add 0.05 mm. Production: a moulded silicone keypad with a sealed membrane.
+- **Lens:** bonded with a closed 468MP frame all the way round, no gaps.
+- **Shell seam:** the back‑shell lip (V13) sits inside the front‑shell wall, so there's no straight path in. The 1.6 mm front wall is too thin for a gasket groove. If dust gets in during the chalk test, a 0.5 mm closed‑cell foam ring stuck to the back‑shell rim seals it without a CAD change.
+- **Battery door and bezel:** outside the electronics; their gaps lead nowhere.
+- **Surfaces:** the front face prints face down, so it is smooth from the plate and wipes clean; the window well has rounded corners (no dust corners).
+- **Cleaning:** dry soft brush or a damp cloth. No compressed air, which drives dust into gaps.
 
 ## Start markers
 

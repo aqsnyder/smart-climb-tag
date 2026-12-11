@@ -294,12 +294,12 @@ def v_buttons(version):
         ("PCB", at(0, y + 8, 12.5, "HW PCB", E, L), "R"),
         ("Plunger nub rests on the dome", at(0, y, 13.6, "Button cap", E, L), "L"),
         ("Flange stops under the shell ceiling", at(0, y - 5.0, 14.2, "Button cap", E, L), "L"),
-        ("TPU cap, flat top 0.3 mm below the shell face", at(0, y + 3.6, 15.6, "Button cap", E, L), "R"),
+        ("TPU cap: chalk wiper band seals the hole", at(0, y + 3.6, 15.6, "Button cap", E, L), "R"),
         ("Contrast dot", at(0, y, 16.25, "Button mark", E, L), "R"),
         ("Front shell, Ø8 hole", at(0, y + 4.2, 15.5, "Tag front shell", E, L), "R"),
-        ("Snap groove in the step", at(0, -32.2, 16.1, "Tag front shell", E, L), "L"),
-        ("Bezel bead with 45° lead-in", at(0, -32.35, 15.9, "Bezel ring", E, L), "L"),
-        ("Colour bezel ring (PETG)", at(0, -34.0, 17.0, "Bezel ring", E, L), "R"),
+        ("Bezel lug groove (twist-lock)", at(0, -32.2, 16.1, "Tag front shell", E, L), "L"),
+        ("Bezel lug, 45° underside", at(0, -32.35, 15.9, "Bezel ring", E, L), "L"),
+        ("Twist-lock colour bezel (PETG)", at(0, -34.0, 17.0, "Bezel ring", E, L), "R"),
     ]
     annotate(OUT / "button-stack-v3.jpg", cam, pts)
     caption(OUT / "button-stack-v3.jpg", f"Section through one button, from Onshape version {version[:8]}")
