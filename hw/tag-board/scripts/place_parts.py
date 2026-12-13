@@ -92,6 +92,9 @@ def main():
                 m = pcbnew.FP_3DMODEL()
                 m.m_Filename = MODEL_AT[f.GetReference()]
                 f.Add3DModel(m)
+        if f.IsDNP():   # no solder paste where nothing is placed (kicad-fab-export checks this)
+            for pad in f.Pads():
+                pad.SetLayerSet(pad.GetLayerSet().RemoveLayer(pcbnew.F_Paste).RemoveLayer(pcbnew.B_Paste))
         if f.GetReference() in REF_AT:
             x, y = REF_AT[f.GetReference()]
             ref.SetPosition(pcbnew.VECTOR2I(mm(CX + x), mm(CY - y)))
