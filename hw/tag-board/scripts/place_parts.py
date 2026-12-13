@@ -38,11 +38,12 @@ PLACE = {
     # e-paper supply switch, bottom, between the cell contacts and J1's +EPD pins
     "Q1": (-13.6, -9.0, 0, "B"), "R1": (-16.4, -9.0, 90, "B"), "C3": (-8.8, -10.6, 90, "B"),
     "TP3": (-16.4, -11.6, 0, "B"),
-    # panel rail caps, bottom, left of J1 (pins 18-24 are its left end)
-    "C10": (-9.6, -13.4, 0, "B"), "C11": (-9.6, -15.0, 0, "B"),
-    "C13": (-9.6, -18.2, 0, "B"), "C16": (-12.8, -15.0, 0, "B"),
-    "C12": (11.0, -17.4, 90, "B"),
-    # booster, bottom, right of J1 (pins 2 GDR, 3 RESE are its right end). One tight cluster around Q2, laid out for
+    # panel rail caps, bottom, right of J1: panel pins 18-24 (VDD .. VCOM) sit on J1 pins 7-1, its right end, since the
+    # tail folds back (J1 pin j = panel pin 25 - j). C12 (VSH2, panel pin 5 = J1 pin 20) goes left of J1.
+    "C10": (9.6, -13.4, 0, "B"), "C11": (10.6, -15.0, 0, "B"),       # C11 clear of J1's pin-1 mark
+    "C13": (9.6, -18.2, 0, "B"), "C16": (12.6, -16.6, 0, "B"),
+    "C12": (-9.6, -15.0, 0, "B"),
+    # booster, bottom, right of J1 (GDR and RESE come from J1's left end, panel pins 2 and 3). One tight cluster around Q2, laid out for
     # loop inductance (kicad-loop-inductance, tag-board.loops.toml): the reservoir caps C14 (VGH), C15 (VGL) and the
     # input cap C17 sit AT the booster, not at the connector (12/11: 30 mm away they made 52 nH and 39 nH loops).
     #   boost ring:  Q2 drain -> D1 -> C14 -> GND -> R2 -> Q2 source, on Q2's connector side
@@ -59,7 +60,7 @@ PLACE = {
 
 FAB_REFS = ("C", "R", "L", "D", "Q", "Y", "JP")
 FAB_ALSO = ("U1", "U2", "J1")        # designators that sit on their own pads or the module outline
-REF_AT = {"TP6": (-15.6, 15.3)}
+REF_AT = {"TP6": (-15.6, 15.3), "TP4": (11.3, -10.55)}
 # stock footprints whose stock 3D model KiCad 10 doesn't ship: point them at our envelope (hw/lib/custom/make_parts.py)
 MODEL_AT = {"Y1": "${KIPRJMOD}/../lib/3d_models/Crystal_SMD_2012-2Pin_2.0x1.2mm.step"}      # silk designators moved clear of a neighbour (front-view mm)
 

@@ -30,10 +30,16 @@
   ],
   "revisions": [
     [
+      "0.1",
+      "First draft; placed and autorouted (12/11). Not ordered: J1 was mirrored to the panel.",
+      "2026-12-10",
+      "PCBWay standard; draft"
+    ],
+    [
       "${REVISION}",
-      "First draft.",
+      "J1 remapped (pin j = panel pin 25 - j, the tail folds back through the slot); panel rail caps moved; re-routed. R2 2.2 ohm per the GDEY0154D67 reference.",
       "${RELEASE_DATE}",
-      "${FAB}; draft"
+      "${FAB}"
     ]
   ],
   "sheets": {

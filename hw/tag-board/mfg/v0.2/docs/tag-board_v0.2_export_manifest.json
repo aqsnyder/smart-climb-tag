@@ -1,0 +1,1410 @@
+{
+ "name": "tag-board_v0.2",
+ "board": "Tag board",
+ "revision": "0.2",
+ "release_date": "2026-12-12",
+ "commit": "a8d273ca1306fe8661d25c4e9e5def6f747fd0fa",
+ "subject": "Tag board v0.2: J1 remapped to the folded panel tail, re-routed (Onshape V30)",
+ "commit_date": "2026-12-13T01:03:27Z",
+ "refs_containing_commit": [
+  "refs/heads/claude/project-thread-mqqv3o"
+ ],
+ "kicad": "KiCad 10.0.8",
+ "generator": "export_fab.py",
+ "upload_base": "tag-board_v0_2",
+ "ibom": null,
+ "library": "library: none configured",
+ "xyrs_origin_kicad_mm": [
+  92.0,
+  158.0
+ ],
+ "board_size_mil": [
+  2598.43,
+  2598.43
+ ],
+ "board_size_mm": [
+  66.0,
+  66.0
+ ],
+ "aux_origin_mm_not_used": [
+  125.0,
+  125.0
+ ],
+ "plot_params": {
+  "layerselection": "0x00000000_00000000_55555555_5755f5ff",
+  "plot_on_all_layers_selection": "0x00000000_00000000_00000000_00000000",
+  "disableapertmacros": "no",
+  "usegerberextensions": "no",
+  "usegerberattributes": "no",
+  "usegerberadvancedattributes": "no",
+  "creategerberjobfile": "yes",
+  "dashed_line_dash_ratio": "12",
+  "dashed_line_gap_ratio": "3",
+  "svgprecision": "4",
+  "plotframeref": "no",
+  "mode": "1",
+  "useauxorigin": "no",
+  "pdf_front_fp_property_popups": "yes",
+  "pdf_back_fp_property_popups": "yes",
+  "pdf_metadata": "yes",
+  "pdf_single_document": "no",
+  "dxfpolygonmode": "yes",
+  "dxfimperialunits": "yes",
+  "dxfusepcbnewfont": "yes",
+  "psnegative": "no",
+  "psa4output": "no",
+  "plot_black_and_white": "yes",
+  "sketchpadsonfab": "no",
+  "plotpadnumbers": "no",
+  "hidednponfab": "no",
+  "sketchdnponfab": "yes",
+  "crossoutdnponfab": "yes",
+  "subtractmaskfromsilk": "no",
+  "outputformat": "1",
+  "mirror": "no",
+  "drillshape": "1",
+  "scaleselection": "1",
+  "outputdirectory": "\"\""
+ },
+ "forced_x1": false,
+ "layer_map": [
+  {
+   "layer": "F.Cu",
+   "board_name": "F.Cu",
+   "function": "Copper,L1,Top",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-F_Cu.gbr",
+   "fab_file": "tag-board_v0.2_F_Cu.gbr",
+   "upload_file": "tag-board_v0_2.GTL"
+  },
+  {
+   "layer": "B.Cu",
+   "board_name": "B.Cu",
+   "function": "Copper,L2,Bot",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-B_Cu.gbr",
+   "fab_file": "tag-board_v0.2_B_Cu.gbr",
+   "upload_file": "tag-board_v0_2.GBL"
+  },
+  {
+   "layer": "F.Paste",
+   "board_name": "F.Paste",
+   "function": "SolderPaste,Top",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-F_Paste.gbr",
+   "fab_file": "tag-board_v0.2_F_Paste.gbr",
+   "upload_file": "tag-board_v0_2.GTP"
+  },
+  {
+   "layer": "B.Paste",
+   "board_name": "B.Paste",
+   "function": "SolderPaste,Bot",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-B_Paste.gbr",
+   "fab_file": "tag-board_v0.2_B_Paste.gbr",
+   "upload_file": "tag-board_v0_2.GBP"
+  },
+  {
+   "layer": "F.Silkscreen",
+   "board_name": "F.Silkscreen",
+   "function": "Legend,Top",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-F_Silkscreen.gbr",
+   "fab_file": "tag-board_v0.2_F_Silkscreen.gbr",
+   "upload_file": "tag-board_v0_2.GTO"
+  },
+  {
+   "layer": "B.Silkscreen",
+   "board_name": "B.Silkscreen",
+   "function": "Legend,Bot",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-B_Silkscreen.gbr",
+   "fab_file": "tag-board_v0.2_B_Silkscreen.gbr",
+   "upload_file": "tag-board_v0_2.GBO"
+  },
+  {
+   "layer": "F.Mask",
+   "board_name": "F.Mask",
+   "function": "SolderMask,Top",
+   "polarity": "Negative",
+   "kicad_file": "tag-board-F_Mask.gbr",
+   "fab_file": "tag-board_v0.2_F_Mask.gbr",
+   "upload_file": "tag-board_v0_2.GTS"
+  },
+  {
+   "layer": "B.Mask",
+   "board_name": "B.Mask",
+   "function": "SolderMask,Bot",
+   "polarity": "Negative",
+   "kicad_file": "tag-board-B_Mask.gbr",
+   "fab_file": "tag-board_v0.2_B_Mask.gbr",
+   "upload_file": "tag-board_v0_2.GBS"
+  },
+  {
+   "layer": "Edge.Cuts",
+   "board_name": "Edge.Cuts",
+   "function": "Profile",
+   "polarity": "Positive",
+   "kicad_file": "tag-board-Edge_Cuts.gbr",
+   "fab_file": "tag-board_v0.2_Edge_Cuts.gbr",
+   "upload_file": "tag-board_v0_2.BOR"
+  }
+ ],
+ "filled_vias": [],
+ "fiducials": [],
+ "xyrs_omitted": [],
+ "board_only_logos": [],
+ "paste": {
+  "populate0_checked": 10,
+  "board_sources": {
+   "C6": [
+    "2 pads on a paste layer (1 F.Paste, 2 F.Paste)"
+   ],
+   "C7": [
+    "2 pads on a paste layer (1 F.Paste, 2 F.Paste)"
+   ]
+  },
+  "plotted_inside_pad_box": {
+   "C6": {
+    "flash": 2
+   },
+   "C7": {
+    "flash": 2
+   }
+  },
+  "accepted": [],
+  "fitted_smt_without_paste": [
+   "SW1",
+   "SW2",
+   "SW3",
+   "SW4"
+  ],
+  "gerber_objects": {
+   "F": {
+    "flashes": 67,
+    "regions": 0,
+    "draws": 0
+   },
+   "B": {
+    "flashes": 92,
+    "regions": 0,
+    "draws": 0
+   }
+  }
+ },
+ "xyrs_body_offsets": {},
+ "xyrs_pad1": {
+  "C1": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -37.4
+   ],
+   "pad1_gerber_mm": [
+    106.0,
+    -113.95
+   ]
+  },
+  "C2": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -37.4
+   ],
+   "pad1_gerber_mm": [
+    106.0,
+    -117.75
+   ]
+  },
+  "C3": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    116.2,
+    -136.08
+   ]
+  },
+  "C4": {
+   "xyrs_rot": 90,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    141.2,
+    -112.88
+   ]
+  },
+  "C5": {
+   "xyrs_rot": 90,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    142.4,
+    -112.88
+   ]
+  },
+  "C6": {
+   "xyrs_rot": 90,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    143.4,
+    -122.68
+   ]
+  },
+  "C7": {
+   "xyrs_rot": 90,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    144.9,
+    -122.68
+   ]
+  },
+  "C10": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -18.9,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    134.12,
+    -138.4
+   ]
+  },
+  "C11": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -30.51,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    134.825,
+    -140.0
+   ]
+  },
+  "C12": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -30.51,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    114.625,
+    -140.0
+   ]
+  },
+  "C13": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -30.51,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    133.825,
+    -143.2
+   ]
+  },
+  "C14": {
+   "xyrs_rot": 90,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    30.51
+   ],
+   "pad1_gerber_mm": [
+    138.5,
+    -137.475
+   ]
+  },
+  "C15": {
+   "xyrs_rot": 0,
+   "side": 2,
+   "pad1_offset_mil": [
+    30.51,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    147.075,
+    -142.05
+   ]
+  },
+  "C16": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -30.51,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    136.825,
+    -141.6
+   ]
+  },
+  "C17": {
+   "xyrs_rot": 0,
+   "side": 2,
+   "pad1_offset_mil": [
+    18.9,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    140.98,
+    -132.0
+   ]
+  },
+  "C18": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -37.4,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    143.25,
+    -135.6
+   ]
+  },
+  "C20": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    140.6,
+    -120.88
+   ]
+  },
+  "C21": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -18.9
+   ],
+   "pad1_gerber_mm": [
+    144.4,
+    -120.88
+   ]
+  },
+  "D1": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -64.96,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    138.5,
+    -135.6
+   ]
+  },
+  "D2": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -64.96
+   ],
+   "pad1_gerber_mm": [
+    145.15,
+    -140.6
+   ]
+  },
+  "D3": {
+   "xyrs_rot": 90,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    64.96
+   ],
+   "pad1_gerber_mm": [
+    147.45,
+    -137.3
+   ]
+  },
+  "J1": {
+   "xyrs_rot": 0,
+   "side": 2,
+   "pad1_offset_mil": [
+    226.38,
+    49.21
+   ],
+   "pad1_gerber_mm": [
+    130.75,
+    -140.005
+   ]
+  },
+  "J2": {
+   "xyrs_rot": 135,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    115.185,
+    -115.185
+   ]
+  },
+  "J3": {
+   "xyrs_rot": 135,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    125.0,
+    -125.0
+   ]
+  },
+  "J5": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -50.0,
+    25.0
+   ],
+   "pad1_gerber_mm": [
+    136.23,
+    -102.865
+   ]
+  },
+  "JP1": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -25.59
+   ],
+   "pad1_gerber_mm": [
+    109.4,
+    -115.25
+   ]
+  },
+  "L1": {
+   "xyrs_rot": 90,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    -31.0
+   ],
+   "pad1_gerber_mm": [
+    144.0,
+    -117.7875
+   ]
+  },
+  "L2": {
+   "xyrs_rot": 90,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    35.43
+   ],
+   "pad1_gerber_mm": [
+    142.3,
+    -132.0
+   ]
+  },
+  "Q1": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -36.91,
+    -37.4
+   ],
+   "pad1_gerber_mm": [
+    110.4625,
+    -134.95
+   ]
+  },
+  "Q2": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    25.59,
+    -34.94
+   ],
+   "pad1_gerber_mm": [
+    142.95,
+    -139.0875
+   ]
+  },
+  "R1": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -20.08
+   ],
+   "pad1_gerber_mm": [
+    108.6,
+    -134.51
+   ]
+  },
+  "R2": {
+   "xyrs_rot": 90,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    32.48
+   ],
+   "pad1_gerber_mm": [
+    140.21,
+    -137.425
+   ]
+  },
+  "R3": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -20.08
+   ],
+   "pad1_gerber_mm": [
+    140.6,
+    -124.31
+   ]
+  },
+  "R4": {
+   "xyrs_rot": 270,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    -20.08
+   ],
+   "pad1_gerber_mm": [
+    144.4,
+    -124.31
+   ]
+  },
+  "R5": {
+   "xyrs_rot": 0,
+   "side": 2,
+   "pad1_offset_mil": [
+    20.08,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    143.01,
+    -140.2
+   ]
+  },
+  "SW1": {
+   "xyrs_rot": 0,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    150.5,
+    -125.0
+   ]
+  },
+  "SW2": {
+   "xyrs_rot": 0,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    125.0,
+    -99.5
+   ]
+  },
+  "SW3": {
+   "xyrs_rot": 0,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    99.5,
+    -125.0
+   ]
+  },
+  "SW4": {
+   "xyrs_rot": 0,
+   "side": 1,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    125.0,
+    -150.5
+   ]
+  },
+  "TP1": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    109.4,
+    -118.0
+   ]
+  },
+  "TP2": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    106.0,
+    -120.4
+   ]
+  },
+  "TP3": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    108.6,
+    -136.6
+   ]
+  },
+  "TP4": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    136.3,
+    -137.0
+   ]
+  },
+  "TP5": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    150.0,
+    -139.0
+   ]
+  },
+  "TP6": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    0.0,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    109.4,
+    -111.4
+   ]
+  },
+  "U1": {
+   "xyrs_rot": 295,
+   "side": 1,
+   "pad1_offset_mil": [
+    -14.6,
+    106.81
+   ],
+   "pad1_gerber_mm": [
+    149.4537,
+    -110.5959
+   ]
+  },
+  "U2": {
+   "xyrs_rot": 180,
+   "side": 2,
+   "pad1_offset_mil": [
+    -32.0,
+    -29.53
+   ],
+   "pad1_gerber_mm": [
+    141.6872,
+    -122.75
+   ]
+  },
+  "Y1": {
+   "xyrs_rot": 0,
+   "side": 1,
+   "pad1_offset_mil": [
+    -27.56,
+    0.0
+   ],
+   "pad1_gerber_mm": [
+    144.5,
+    -120.1
+   ]
+  }
+ },
+ "models": {
+  "entries": 38,
+  "missing_entries": 10,
+  "missing_files": [
+   "SW1: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "SW2: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "SW3: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "SW4: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "Y1: ${KIPRJMOD}/../lib/3d_models/Crystal_SMD_2012-2Pin_2.0x1.2mm.step",
+   "U1: ${KIPRJMOD}/../lib/3d_models/Raytac_AN54LV-15.step",
+   "J3: ${KIPRJMOD}/../lib/3d_models/Keystone_112_CR2450_Neg.step",
+   "J1: ${KIPRJMOD}/../lib/3d_models/FH34SRJ-24S-0.5SH50.step",
+   "J2: ${KIPRJMOD}/../lib/3d_models/Keystone_122_CR2450_Pos.step",
+   "U2: ${KIPRJMOD}/../lib/3d_models/LGA-12_2X2X0P86_STM.step"
+  ],
+  "fitted_parts_without_model": [],
+  "parts_with_every_model_missing": [
+   "SW1",
+   "SW2",
+   "SW3",
+   "SW4",
+   "Y1",
+   "U1",
+   "J3",
+   "J1",
+   "J2",
+   "U2"
+  ],
+  "parts_with_the_same_model_twice": [],
+  "flat_copies_added": [],
+  "kicad_cli_could_not_add": [
+   "SW1 ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "SW2 ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "SW3 ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "SW4 ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step",
+   "Y1 ${KIPRJMOD}/../lib/3d_models/Crystal_SMD_2012-2Pin_2.0x1.2mm.step",
+   "U1 ${KIPRJMOD}/../lib/3d_models/Raytac_AN54LV-15.step",
+   "J3 ${KIPRJMOD}/../lib/3d_models/Keystone_112_CR2450_Neg.step",
+   "J1 ${KIPRJMOD}/../lib/3d_models/FH34SRJ-24S-0.5SH50.step",
+   "J2 ${KIPRJMOD}/../lib/3d_models/Keystone_122_CR2450_Pos.step",
+   "U2 ${KIPRJMOD}/../lib/3d_models/LGA-12_2X2X0P86_STM.step"
+  ],
+  "parts_in_step": 28,
+  "library": "no library 3-D models (no library folder configured)"
+ },
+ "counts": {
+  "gerber_files": 9,
+  "silk_draws_under_0.127mm": {
+   "F.Silkscreen": {
+    "0.120": 22
+   },
+   "B.Silkscreen": {
+    "0.120": 90
+   }
+  },
+  "drill_pth": 222,
+  "drill_filled": 0,
+  "drill_npth": 3,
+  "drill_tools": {
+   "pth": [
+    "0.200 x212",
+    "0.200 x4",
+    "0.300 x6"
+   ],
+   "filled": [],
+   "npth": [
+    "0.991 x3"
+   ]
+  },
+  "xyrs_rows": 48,
+  "fitted": 38,
+  "pop0": 10,
+  "fitted_top": 9,
+  "fitted_bottom": 29,
+  "rows_top": 11,
+  "rows_bottom": 37,
+  "pth_parts": [],
+  "populate0": [
+   "C6",
+   "C7",
+   "J5",
+   "JP1",
+   "TP1",
+   "TP2",
+   "TP3",
+   "TP4",
+   "TP5",
+   "TP6"
+  ],
+  "pos_rows": 46,
+  "paste_F": {
+   "flashes": 67,
+   "regions": 0,
+   "draws": 0
+  },
+  "paste_B": {
+   "flashes": 92,
+   "regions": 0,
+   "draws": 0
+  },
+  "schematic_pages": 8,
+  "step_mb": 0.7
+ },
+ "notes": [
+  "Silk strokes under 0.127 mm (MacroFab 5 mil minimum; known item for the DFM email): F.Silkscreen 22 x 0.120 mm; B.Silkscreen 90 x 0.120 mm",
+  "KiCad pos.csv: --exclude-dnp (a pos file has no Populate column, so DNP parts are left out); it keeps the parts excluded from the BOM but not DNP (test points, for example), fiducials and mounting holes; Gerber frame (Y negative); raw KiCad rotation. Reference only: MacroFab reads the XYRS.",
+  "XYRS position is the pad-box centre; footprints whose origin is > 0.05 mm away from it: J1 0.20 mm, U1 0.17 mm",
+  "XYRS point vs courtyard-box (body) centre, parts more than 0.25 mm apart (the XYRS keeps the pad-pattern centre, as MacroFab's generator does): "
+ ],
+ "steps": [
+  [
+   "project copy",
+   "ok",
+   "git archive a8d273ca1306fe8661d25c4e9e5def6f747fd0fa; 8 sheets; library: none configured; no library 3-D models (no library folder configured)"
+  ],
+  [
+   "board facts",
+   "ok",
+   "NAME tag-board_v0.2, REVISION 0.2, RELEASE_DATE 2026-12-12, 2 copper layers, 218 vias (0 filled+capped)"
+  ],
+  [
+   "pcbnew facts",
+   "ok",
+   "edge centre line x 92.0000..158.0000 y 92.0000..158.0000 mm (2598.43 x 2598.43 mil); 48 footprints, 218 vias"
+  ],
+  [
+   "schematic facts",
+   "ok",
+   "48 schematic symbols (netlist), 38 refs in the kicad-cli BOM"
+  ],
+  [
+   "gerbers",
+   "ok",
+   "9 Gerbers from --board-plot-params; gbrjob cut to them"
+  ],
+  [
+   "drill",
+   "ok",
+   "PTH 222 + FILLED 0 (from 222), NPTH 3; F.Cu: 222/222 plated hits on a flash; B.Cu: 222/222 plated hits on a flash"
+  ],
+  [
+   "placement (XYRS, pos)",
+   "ok",
+   "XYRS 48 rows (38 Populate 1: 9 top / 29 bottom; 10 Populate 0); omitted ; pos.csv 46 rows"
+  ],
+  [
+   "paste on unplaced parts",
+   "ok",
+   "F.Paste {'flashes': 67, 'regions': 0, 'draws': 0}, B.Paste {'flashes': 92, 'regions': 0, 'draws': 0}; 10 Populate 0 parts: PASTE on C6, C7"
+  ],
+  [
+   "schematic PDF",
+   "ok",
+   "8 pages"
+  ],
+  [
+   "assembly PDF",
+   "ok",
+   "two files (no pypdf)"
+  ],
+  [
+   "STEP",
+   "ok",
+   "0.7 MB; 38 model entries, 10 unresolved (SW1: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step; SW2: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step; SW3: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step; SW4: ${KIPRJMOD}/../lib/3d_models/SnapDome_Snaptron_GX05300_5mm_4Leg.step; Y1: ${KIPRJMOD}/../lib/3d_models/Crystal_SMD_2012-2Pin_2.0x1.2mm.step; U1: ${KIPRJMOD}/../lib/3d_models/Raytac_AN54LV-15.step; J3: ${KIPRJMOD}/../lib/3d_models/Keystone_112_CR2450_Neg.step; J1: ${KIPRJMOD}/../lib/3d_models/FH34SRJ-24S-0.5SH50.step; J2: ${KIPRJMOD}/../lib/3d_models/Keystone_122_CR2450_Pos.step; U2: ${KIPRJMOD}/../lib/3d_models/LGA-12_2X2X0P86_STM.step); fitted parts without a model: none; origin 92x158mm"
+  ],
+  [
+   "ODB++",
+   "ok",
+   "105 members, 48 components, filling layer 0 pads"
+  ],
+  [
+   "iBOM",
+   "ok",
+   "skipped"
+  ]
+ ],
+ "commands": [
+  "kicad-python -I <export_fab.py> --pcbnew-dump <work>/proj/hw/tag-board/tag-board.kicad_pcb <work>/pcbnew_dump.json",
+  "kicad-cli sch export netlist --format kicadxml -o <work>/netlist.xml <work>/proj/hw/tag-board/tag-board.kicad_sch",
+  "kicad-cli sch export bom --fields Reference,Value,Footprint,MPN,Manufacturer,MANUFACTURER --labels Reference,Value,Footprint,MPN,Manufacturer,MANUFACTURER --group-by \"\" --ref-range-delimiter \"\" -o <work>/bom_perref.csv <work>/proj/hw/tag-board/tag-board.kicad_sch",
+  "kicad-cli pcb export gerbers --board-plot-params -o <work>/gerber_bpp/ <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts --no-x2 --no-netlist --no-protel-ext --precision 6 -o <work>/gerber_pinned/ <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export drill --format excellon --excellon-units mm --excellon-zeros-format decimal --drill-origin absolute --excellon-oval-format route --excellon-separate-th --generate-map --map-format pdf --generate-report --report-path <work>/drill/drill_report.rpt -o <work>/drill/ <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export pos --format csv --units mm --side both --exclude-dnp -o <out>/assembly/tag-board_v0.2_pos.csv <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli sch export pdf --theme _builtin_default -o <out>/docs/tag-board_v0.2_schematic.pdf <work>/proj/hw/tag-board/tag-board.kicad_sch",
+  "kicad-cli pcb export pdf -l F.Fab,Edge.Cuts --mode-single --include-border-title --black-and-white --sketch-DNP-footprints-on-fab-layers --crossout-DNP-footprints-on-fab-layers --drill-shape-opt 0 --scale 1 --theme _builtin_default -D \"DOC_TYPE=Top Assembly\" -o <work>/assembly_top.pdf <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export pdf -l B.Fab,Edge.Cuts --mode-single --include-border-title --black-and-white --sketch-DNP-footprints-on-fab-layers --crossout-DNP-footprints-on-fab-layers --drill-shape-opt 0 --scale 1 --theme _builtin_default --mirror -D \"DOC_TYPE=Bottom Assembly\" -o <work>/assembly_bottom.pdf <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export step --force --subst-models --min-distance 0.01mm --user-origin 92x158mm --no-dnp -o <out>/docs/tag-board_v0.2.step <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export step --force --board-only --user-origin 92x158mm -o <work>/board_only.step <work>/proj/hw/tag-board/tag-board.kicad_pcb",
+  "kicad-cli pcb export odb --compression zip --units mm --precision 2 -o <out>/fab/tag-board_v0.2_odb.zip <work>/proj/hw/tag-board/tag-board.kicad_pcb"
+ ],
+ "upload_zip": {
+  "path": "tag-board_v0.2_macrofab_upload.zip",
+  "members": [
+   "tag-board_v0_2.GTL",
+   "tag-board_v0_2.GBL",
+   "tag-board_v0_2.GTP",
+   "tag-board_v0_2.GBP",
+   "tag-board_v0_2.GTO",
+   "tag-board_v0_2.GBO",
+   "tag-board_v0_2.GTS",
+   "tag-board_v0_2.GBS",
+   "tag-board_v0_2.BOR",
+   "tag-board_v0_2_PTH.XLN",
+   "tag-board_v0_2_PTH_FILLED.XLN",
+   "tag-board_v0_2_NPTH.XLN",
+   "tag-board_v0_2.XYRS",
+   "tag-board_v0_2_macrofab.xlsx"
+  ],
+  "bytes": 92781,
+  "sha256": "8987aeee41cdea35ed43a124621759e0461ac0610829ff93da213bdf91e1262d"
+ },
+ "checks": [
+  {
+   "name": "board: unique references on footprints with pads",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "board plot params: X2 attributes off (usegerberattributes no)",
+   "level": "warn",
+   "ok": true,
+   "detail": "usegerberattributes=no"
+  },
+  {
+   "name": "board plot params: netlist attributes off (usegerberadvancedattributes no)",
+   "level": "warn",
+   "ok": true,
+   "detail": "usegerberadvancedattributes=no"
+  },
+  {
+   "name": "board plot params: absolute origin (useauxorigin no)",
+   "level": "error",
+   "ok": true,
+   "detail": "useauxorigin=no"
+  },
+  {
+   "name": "gerbers: 2 copper + 7 fab layers in the gbrjob",
+   "level": "error",
+   "ok": true,
+   "detail": {
+    "Copper": 2,
+    "SolderPaste,Top": 1,
+    "SolderPaste,Bot": 1,
+    "Legend,Top": 1,
+    "Legend,Bot": 1,
+    "SolderMask,Top": 1,
+    "SolderMask,Bot": 1,
+    "Profile": 1
+   }
+  },
+  {
+   "name": "gerbers: X2 off in all 9 files (no %TF/%TA/%TO/%TD lines)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gerbers: --board-plot-params output identical to the pinned flags (--no-x2 --no-netlist --no-protel-ext --precision 6)",
+   "level": "warn",
+   "ok": true,
+   "detail": "9/9 identical except dates"
+  },
+  {
+   "name": "outline: Edge.Cuts Gerber extents = pcbnew centre-line box (Y negated)",
+   "level": "error",
+   "ok": true,
+   "detail": "Gerber X 92.0000..158.0000 Y -158.0000..-92.0000, max diff 0.0000 mm"
+  },
+  {
+   "name": "drill: Excellon header has METRIC and FMAT,2",
+   "level": "error",
+   "ok": true,
+   "detail": "M48 / ; DRILL file KiCad 10.0.8 date 2026-12-13T01:04:04 / ; FORMAT={-:-/ absolute / metric / decimal} / ; #@! TF.CreationDate,2026-12-13T01:04:04+00:00 / ; #@! TF.GenerationSoftware,Kicad,Pcbnew,10.0.8 / ; #@! TF.FileFunction,Plated,1,2,PTH / FMAT,2 / METRIC"
+  },
+  {
+   "name": "drill: no slots / routed holes (MacroFab wants slots on Edge.Cuts)",
+   "level": "error",
+   "ok": true,
+   "detail": "0 drill-file lines, pads []"
+  },
+  {
+   "name": "drill: every via is a through via F.Cu-B.Cu",
+   "level": "error",
+   "ok": true,
+   "detail": "0 others"
+  },
+  {
+   "name": "drill: pcbnew and the board text list the same number of vias",
+   "level": "error",
+   "ok": true,
+   "detail": "218 vs 218"
+  },
+  {
+   "name": "drill: pcbnew sees the same filled vias (one filling/capping mode group = the board-text set)",
+   "level": "error",
+   "ok": true,
+   "detail": "0/0:218"
+  },
+  {
+   "name": "drill: protected vias are all filled AND capped (Type VII)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drill: each filled via found exactly once in the PTH file",
+   "level": "error",
+   "ok": true,
+   "detail": "0 of 0"
+  },
+  {
+   "name": "drill: PTH + filled = KiCad PTH (222 + 0 = 222)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drill: all 225 hits inside the outline (same absolute frame as the Gerbers)",
+   "level": "error",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "drill/Gerber line-up on F.Cu: every plated hit sits on a copper flash",
+   "level": "error",
+   "ok": true,
+   "detail": "F.Cu: 222/222 plated hits on a flash"
+  },
+  {
+   "name": "drill/Gerber line-up on B.Cu: every plated hit sits on a copper flash",
+   "level": "error",
+   "ok": true,
+   "detail": "B.Cu: 222/222 plated hits on a flash"
+  },
+  {
+   "name": "XYRS: every row inside 0..2598.43 x 0..2598.43 mil (no negatives)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "XYRS: board and schematic agree (DNP, BOM exclusion, value, footprint, MPN; MPN on fitted parts; ASCII)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "XYRS: Populate 1 set = the kicad-cli BOM refs (38)",
+   "level": "error",
+   "ok": true,
+   "detail": "only XYRS: []; only BOM: []"
+  },
+  {
+   "name": "XYRS: 48 data rows, 12 tab fields each",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pos: rows = footprints not excluded from pos files and not DNP (46)",
+   "level": "error",
+   "ok": true,
+   "detail": "extra [] missing []"
+  },
+  {
+   "name": "pos: absolute frame = Gerber frame (PosX = x, PosY = -y of the footprint origin)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "XYRS vs KiCad pos: same frame on the 44 parts whose origin is the pad centre (max diff 0.000 mil)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "XYRS vs KiCad pos: rotation = pos Rot (top) / pos Rot + 180 (bottom) on all 46 shared parts",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "paste: no paste in the board on the 10 Populate 0 parts (no pad on F/B.Paste, no footprint graphic on F/B.Paste)",
+   "level": "error",
+   "ok": false,
+   "detail": "C6: 2 pads on a paste layer (1 F.Paste, 2 F.Paste); C7: 2 pads on a paste layer (1 F.Paste, 2 F.Paste)"
+  },
+  {
+   "name": "paste: no paste flash, region or draw inside a Populate 0 part's pad box (its own side)",
+   "level": "error",
+   "ok": false,
+   "detail": "C6: 2 flash; C7: 2 flash"
+  },
+  {
+   "name": "paste: every fitted SMT (Type 1) row has paste in its pad box (control: the check above sees paste)",
+   "level": "warn",
+   "ok": false,
+   "detail": "SW1 SW2 SW3 SW4"
+  },
+  {
+   "name": "paste: no board-level (non-footprint) graphics on F/B.Paste",
+   "level": "warn",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "schematic PDF: 8 pages >= 8 hierarchy sheets",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "assembly PDF: pypdf missing, written as two files",
+   "level": "warn",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "assembly PDF: designators not checked (no PyMuPDF)",
+   "level": "warn",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "STEP: components in the file = parts with a resolved model (28)",
+   "level": "warn",
+   "ok": true,
+   "detail": "only STEP []; missing []"
+  },
+  {
+   "name": "STEP: every placed part with a model entry gets a model",
+   "level": "error",
+   "ok": false,
+   "detail": "SW1 SW2 SW3 SW4 Y1 U1 J3 J1 J2 U2"
+  },
+  {
+   "name": "STEP: origin = XYRS corner (board spans 0..66.000 x 0..66.000 mm)",
+   "level": "error",
+   "ok": false,
+   "detail": "board-only STEP x 0.000..66.000 y 0.000..57.950"
+  },
+  {
+   "name": "ODB++: components = placed footprints (48)",
+   "level": "warn",
+   "ok": true,
+   "detail": "48 CMP records"
+  },
+  {
+   "name": "ODB++: filling layer carries the filled vias",
+   "level": "warn",
+   "ok": true,
+   "detail": "0 pads in []"
+  },
+  {
+   "name": "iBOM: skipped (no --ibom-pkg)",
+   "level": "warn",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "source commit is on a branch or tag (its hash and subject go into the XYRS header, the manifest and the zip dates)",
+   "level": "warn",
+   "ok": true,
+   "detail": "refs/heads/claude/project-thread-mqqv3o"
+  },
+  {
+   "name": "upload zip: member names are flat, start with tag-board_v0_2 and have exactly one dot (before the extension)",
+   "level": "error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "xlsx vs XYRS: same designators (48), unique, same Populate",
+   "level": "error",
+   "ok": true,
+   "detail": "only xlsx []; only XYRS []; duplicates 0; Populate differs []"
+  },
+  {
+   "name": "upload zip: 14 members, CRC ok, byte-identical to the package files, no PDF / ODB++ / gbrjob",
+   "level": "error",
+   "ok": true,
+   "detail": "tag-board_v0_2.GTL, tag-board_v0_2.GBL, tag-board_v0_2.GTP, tag-board_v0_2.GBP, tag-board_v0_2.GTO, tag-board_v0_2.GBO, tag-board_v0_2.GTS, tag-board_v0_2.GBS, tag-board_v0_2.BOR, tag-board_v0_2_PTH.XLN, tag-board_v0_2_PTH_FILLED.XLN, tag-board_v0_2_NPTH.XLN, tag-board_v0_2.XYRS, tag-board_v0_2_macrofab.xlsx"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "assembly/tag-board_v0.2.XYRS",
+   "bytes": 4739,
+   "sha256": "e14dde2afa60daf07b7f3d9da729b29d99cff9f93d1eb4a62cb793673379cee0"
+  },
+  {
+   "path": "assembly/tag-board_v0.2_assembly_bottom.pdf",
+   "bytes": 92589,
+   "sha256": "2dc092814d066effe545374c042241398d0d1e24d3c26e8f843cfefddb322bfb"
+  },
+  {
+   "path": "assembly/tag-board_v0.2_assembly_top.pdf",
+   "bytes": 56472,
+   "sha256": "e4582e717de8fa5fd5b4c30159fcb12f47489967badad7b94e0417f8dabf3f97"
+  },
+  {
+   "path": "assembly/tag-board_v0.2_pos.csv",
+   "bytes": 3553,
+   "sha256": "178039ffc55251862494ba29c54b19bca20365c13769ff01b83f8814d2ca175c"
+  },
+  {
+   "path": "docs/tag-board_v0.2.step",
+   "bytes": 745511,
+   "sha256": "99d8084d5e86e5cf37687dec2489d43e01edfcb9f3481ce72c2bc551199f2dbc"
+  },
+  {
+   "path": "docs/tag-board_v0.2_schematic.pdf",
+   "bytes": 1740886,
+   "sha256": "2f8a17d1a2886503e46759189df721a99a510f574930fb96b6ecff8efd3faca7"
+  },
+  {
+   "path": "fab/tag-board_v0.2_B_Cu.gbr",
+   "bytes": 154233,
+   "sha256": "378c237d2752f26c8f3a788a0609e993412425f590ea165c0b1a4c0cf8aa1ef5"
+  },
+  {
+   "path": "fab/tag-board_v0.2_B_Mask.gbr",
+   "bytes": 7490,
+   "sha256": "b98c80d796e30f4fe0a9f666b088a4ae250be69668ddda2600e59bc78bbe5160"
+  },
+  {
+   "path": "fab/tag-board_v0.2_B_Paste.gbr",
+   "bytes": 5770,
+   "sha256": "67c3e03ff4c3ca299db42b8d5ad59f59f88eacabc1767429d5c46c8a34c8d90e"
+  },
+  {
+   "path": "fab/tag-board_v0.2_B_Silkscreen.gbr",
+   "bytes": 23910,
+   "sha256": "2a3d953c8fd2bc9647b2d3ffc93df488edcf9f2ed9f000e917aa12dcef8b1fde"
+  },
+  {
+   "path": "fab/tag-board_v0.2_Edge_Cuts.gbr",
+   "bytes": 1832,
+   "sha256": "0bae33437497092cc495deef9d514584c14979eae74909972a780833c6be87af"
+  },
+  {
+   "path": "fab/tag-board_v0.2_F_Cu.gbr",
+   "bytes": 105023,
+   "sha256": "66826474790c105a05d88d53ac6d005c525017ad25a4dc71562869241dfcbcc6"
+  },
+  {
+   "path": "fab/tag-board_v0.2_F_Mask.gbr",
+   "bytes": 5992,
+   "sha256": "015b0d119d29ce95f0d530ba3e5618d2f0b7d564bb536a7470e8858c9961d2db"
+  },
+  {
+   "path": "fab/tag-board_v0.2_F_Paste.gbr",
+   "bytes": 3446,
+   "sha256": "5f2ee41e947a6d712d80f564d93075cd339b24bb4f6f47868ce0511a315462fe"
+  },
+  {
+   "path": "fab/tag-board_v0.2_F_Silkscreen.gbr",
+   "bytes": 8518,
+   "sha256": "3811a45e11c473810ed8c930b38e25534381be1bb880d223fe5dafd10f1702d1"
+  },
+  {
+   "path": "fab/tag-board_v0.2_NPTH.drl",
+   "bytes": 377,
+   "sha256": "286daf5cb1c0ba9386b7b664d3bfee65176dfd95cd5e12f61e9fcb67bffc9123"
+  },
+  {
+   "path": "fab/tag-board_v0.2_NPTH_drl_map.pdf",
+   "bytes": 12681,
+   "sha256": "e83619d8e1dae919e81c521c8ba769736d9955a112a3e031579efdd28ea905ea"
+  },
+  {
+   "path": "fab/tag-board_v0.2_PTH.drl",
+   "bytes": 3754,
+   "sha256": "5ff41cbfea6982c0140528e5c828085c78b01be8fa289f075543cff02266094f"
+  },
+  {
+   "path": "fab/tag-board_v0.2_PTH_FILLED.drl",
+   "bytes": 394,
+   "sha256": "8095c4cbf2929bea9b368a1295a4662cd1d7f7d1fad1b2d18dd03953de491f28"
+  },
+  {
+   "path": "fab/tag-board_v0.2_PTH_drl_map.pdf",
+   "bytes": 18474,
+   "sha256": "3c10b434d6b379f89c2dbf8419d03871cb251431be108350656ae272aea6b4f9"
+  },
+  {
+   "path": "fab/tag-board_v0.2_drill_report.txt",
+   "bytes": 1539,
+   "sha256": "fe14cce40b8546053858488f99ba825e842ac295235b96932d26c7a2cfc2bc48"
+  },
+  {
+   "path": "fab/tag-board_v0.2_job.gbrjob",
+   "bytes": 2743,
+   "sha256": "cd7b74fc6fde6158e6f5afac6dc5a6f3d200af6d41b66f0c3165c4b78b861939"
+  },
+  {
+   "path": "fab/tag-board_v0.2_layer_map.csv",
+   "bytes": 1377,
+   "sha256": "896431bb38d503c4b43de6f900d9bc0a8a8a6e85235dbdffd11eab4f07fd61fa"
+  },
+  {
+   "path": "fab/tag-board_v0.2_odb.zip",
+   "bytes": 146386,
+   "sha256": "97a0be4e9e803f28d4ac85b71801315c22c1708bc392087c4a95314d100975b8"
+  },
+  {
+   "path": "tag-board_v0.2_macrofab_upload.zip",
+   "bytes": 92781,
+   "sha256": "8987aeee41cdea35ed43a124621759e0461ac0610829ff93da213bdf91e1262d"
+  }
+ ],
+ "other_files": [
+  {
+   "path": "bom/tag-board_v0.2_bom.csv",
+   "bytes": 2052,
+   "sha256": "5b2e37bec0eed61b7fcaeaba19eedebcb668b25937448f7eee933305ccf00d3b"
+  },
+  {
+   "path": "bom/tag-board_v0.2_bom_checks.md",
+   "bytes": 5534,
+   "sha256": "179629874b45cb3aa415bbd527f90ddab5645be01ca981994446fab3dd1d69f5"
+  },
+  {
+   "path": "bom/tag-board_v0.2_bom_perref.csv",
+   "bytes": 3859,
+   "sha256": "9000d89596fb8fbb01966aca619a02732754a80b64eed927acd95691af2e2302"
+  },
+  {
+   "path": "bom/tag-board_v0.2_macrofab.xlsx",
+   "bytes": 7397,
+   "sha256": "1cd7678dbce4228dd944ae1495ec905353b96fae9846fb267ffb43d200626ab3"
+  }
+ ]
+}

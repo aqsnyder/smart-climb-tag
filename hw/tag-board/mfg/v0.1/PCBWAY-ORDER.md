@@ -1,5 +1,7 @@
 # Tag board v0.1: PCBWay order
 
+> **Superseded, do not order.** J1 is mirrored to the panel (panel VCOM would land on J1 pin 1). Use [v0.2](../v0.2/PCBWAY-ORDER.md).
+
 Manufacturing data for the tag board, built with kicad-fab-package from commit `822e10b` (12/11).
 Checked against PCBWay's standard limits: DRC 0 violations / 0 unconnected / 0 schematic parity issues,
 ERC 0 errors, `hw/fab.py check` ok (pcbway-standard).

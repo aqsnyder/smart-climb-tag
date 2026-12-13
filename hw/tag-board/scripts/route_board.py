@@ -373,6 +373,10 @@ def stitch(board):
             p = pcbnew.VECTOR2I(mm(CX + x), mm(CY - y))
             if (p.x, p.y) in have:   # kept from an earlier pass
                 continue
+            # not on top of a routed via: the fill flows round a GND via, so the disc test alone passes next to one
+            # (v0.2: a stitch landed 0.28 mm from a routed GND via, a hole_to_hole warning)
+            if any(math.hypot(p.x - q[0], p.y - q[1]) < mm(1.0) for q in have):
+                continue
             ok = True
             for layer, z in zones.items():
                 fp = z.GetFilledPolysList(layer)
