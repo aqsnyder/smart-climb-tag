@@ -49,3 +49,23 @@ Differences from the list above:
 - **3M 468MP:** 1 sheet, not 2. One sheet still gives ~60 frames.
 - **CR2450:** one Philips 5‑pack from Amazon instead of 2 Panasonic 5‑packs from Zoro: one cell per tag, no spares.
 - **Wall screws:** not ordered; use the gym's stock.
+
+## Ordered 2026‑12‑12: tag boards (PCBWay)
+
+Aaron paid on 12/12 (8:34 PM ET). Bare boards only: no assembly, no stencil. The order is board **v0.2** (PR 22, `main` at `309f931`); v0.1 was never ordered because J1 was mirrored. Fab data and the settings used are in [`hw/tag-board/mfg/v0.2/`](../hw/tag-board/mfg/v0.2/PCBWAY-ORDER.md); the git tag for this order is `hw-v0.2`.
+
+| Item | Product no. | Spec | Qty | Build | Est. ship / arrival |
+|---|---|---|---|---|---|
+| Tag board v0.2, `tag-board_v0.2_pcbway_gerbers.zip` | W734828ASI31 | 66 mm round, 2 layers, FR‑4 TG130, 1.0 mm, ENIG 1U", 1 oz, green / white, tented vias | 10 | 3–4 days | ships ~12/17, arrives ~12/20 |
+
+| Line | $ |
+|---|---|
+| Boards | 49.32 |
+| DHL DTP (2–4 business days, duties prepaid) | 31.16 |
+| 3 % member discount | −1.48 |
+| Bank handling fee | 4.98 |
+| Duty & tax (prepaid at PCBWay's 30–73 % tariff rate) | 17.94 |
+| DTP service fee | 7.00 |
+| **Paid** | **108.92** |
+
+The quote on 12/12 was $74.39 with plain DHL. Checkout only offered DHL as DTP (duties prepaid), which added the duty, the DTP fee and the bank fee.
