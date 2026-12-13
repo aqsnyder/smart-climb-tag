@@ -2261,7 +2261,7 @@
 		)
 		(uuid "46ef097c-8222-5988-bdcc-258715b22e9b")
 	)
-	(text "Spare GPIOs are no-connect. P1.02/P1.03 are the NFC pins (unused).\nSPIM00 on its dedicated P2 pins drives the panel (DCX in hardware on P2.00).\nButtons sit on P0 (low-power domain) and wake the SoC from System OFF."
+	(text "Spare GPIOs are no-connect. P1.02/P1.03 are the NFC pins (unused).\nSPIM00 on its dedicated P2 pins drives the panel; DC is a GPIO (P2.09). P2 has no GPIOTE:\nfirmware polls EPD_BUSY. Buttons (P0) and ACC_INT (P1) wake the SoC from System OFF."
 		(exclude_from_sim no)
 		(at 22.86 132.08 0)
 		(effects

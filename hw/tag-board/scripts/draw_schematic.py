@@ -335,8 +335,8 @@ def draw_mcu(sh):
     sh.note('L1 is mandatory: U1 runs\nin DC/DC mode. The DECD\ncap (2.2 uF) is in U1.', 104.14, 45.72)
     d.pwr(u, 'GND', 'GND', 1)
     sh.note('Spare GPIOs are no-connect. P1.02/P1.03 are the NFC pins (unused).\n'
-            'SPIM00 on its dedicated P2 pins drives the panel (DCX in hardware on P2.00).\n'
-            'Buttons sit on P0 (low-power domain) and wake the SoC from System OFF.', 22.86, 132.08)
+            'SPIM00 on its dedicated P2 pins drives the panel; DC is a GPIO (P2.09). P2 has no GPIOTE:\n'
+            'firmware polls EPD_BUSY. Buttons (P0) and ACC_INT (P1) wake the SoC from System OFF.', 22.86, 132.08)
     co(sh, 'LAYOUT: U1 AT THE BOARD EDGE\nAntenna end out (import_netlist.py puts U1 at 25 deg, r 27.3). No '
        'copper under\nthe antenna on either layer (rule area in the footprint); keep the screws,\nthe cell can '
        'and the 122 contact away from it. L1 right at the DCC and DECD pins.', 22.86, 140.97, 'layout')
@@ -395,10 +395,18 @@ def draw_display(sh):
     sh.block(101.6, 27.94, 279.4, 118.11, 'PANEL CONNECTOR AND RAILS',
              '1.54 in 200 x 200 SSD1681 panel (GDEY0154D67 class), 24-pin 0.5 mm FPC')
     jx = 248.92
+    # The panel's tail folds back through the PCB slot into J1 on the board bottom. In the panel drawing (GDEY0154D67
+    # p.6, front view, FPC at the bottom) pin 1 is on the left; the fold keeps it there, and J1's pad 1 is on the
+    # right (front view). So J1 pin j carries panel pin 25 - j (12/12 review; v0.1 had them 1:1, mirrored). The
+    # symbol is mirrored top to bottom, so the panel pins still read 1..24 down the page.
     j = d.part('J1', 'sct_connectors:FH34SRJ-24S-0.5SH50', 'FH34SRJ-24S-0.5SH(50)',
-               'sct_connectors:CONN24x1_FH34SRJ-24S-0.5SH50_HIR', jx, 38.1, 0,
+               'sct_connectors:CONN24x1_FH34SRJ-24S-0.5SH50_HIR', jx, 38.1 + 23 * 2.54, 0,
                mf('FH34SRJ-24S-0.5SH(50)', 'Hirose', '1.0 mm tall, top+bottom contact, board BOTTOM at the FPC '
-                  'slot; placed by apply_to_kicad.py --place'), 'tr')
+                  'slot; placed by apply_to_kicad.py --place. Pin j = panel pin 25 - j (the tail folds back)'), 'tr',
+               mirror='x')
+
+    def jp(k):                                     # J1 pin carrying panel pin k (25, 26: the connector's tabs)
+        return k if k in ('25', '26') else str(25 - int(k))
     pins = {'1': None, '2': 'GDR', '3': 'RESE', '4': None, '5': 'VSH2', '6': None, '7': None, '8': 'GND',
             '9': 'EPD_BUSY', '10': 'EPD_RST', '11': 'EPD_DC', '12': 'EPD_CS', '13': 'EPD_SCK', '14': 'EPD_MOSI',
             '15': '+EPD', '16': '+EPD', '17': 'GND', '18': 'VDD_EPD', '19': None, '20': 'VSH1',
@@ -415,19 +423,19 @@ def draw_display(sh):
         '5': ('C12', 154.94, '1u', '25 V', C0603, 'GRM188R61E105KA12'),
     }
     glob = {'EPD_BUSY', 'EPD_RST', 'EPD_DC', 'EPD_CS', 'EPD_SCK', 'EPD_MOSI'}
-    for pin, net in pins.items():
-        p = j.pin(pin)
+    for pin, net in pins.items():                  # keyed by PANEL pin; jp() gives J1's pin
+        p = j.pin(jp(pin))
         if net is None:
-            d.nc(j, pin)
+            d.nc(j, jp(pin))
         elif pin in ('8', '17'):
             sh.wire(p, (p[0] - 2.54, p[1]))
             sh.power('GND', (p[0] - 2.54, p[1]), 'left')
         elif pin in ('25', '26', '15'):
             sh.wire(p, (p[0] - 2.54, p[1]))
         elif net in glob:
-            d.lab(j, pin, net, 12, glob=True, shape='output' if net == 'EPD_BUSY' else 'input')
+            d.lab(j, jp(pin), net, 12, glob=True, shape='output' if net == 'EPD_BUSY' else 'input')
         elif pin in ('2', '3'):
-            d.lab(j, pin, net, 2)
+            d.lab(j, jp(pin), net, 2)
         if pin in caps:
             ref, x, val, volt, fp, mpn = caps[pin]
             c = d.part(ref, 'Device:C', val, fp, x, cy, 0, mf(mpn, 'Murata', '%s, as on the Waveshare e-Paper '
@@ -439,13 +447,14 @@ def draw_display(sh):
                 sh.glabel('+EPD', (x - 2.54, p[1]), 'left', 'input')
             else:
                 sh.label(net, (x + 2.54, p[1]), 'right')
-    a, b = j.pin('15'), j.pin('16')
+    a, b = j.pin(jp('15')), j.pin(jp('16'))
     sh.wire((a[0] - 2.54, a[1]), (b[0] - 2.54, b[1]))
-    a, b = j.pin('25'), j.pin('26')
-    sh.wire((a[0] - 2.54, a[1]), (b[0] - 2.54, b[1] + 2.54))
-    sh.power('GND', (b[0] - 2.54, b[1] + 2.54), 'down')
-    sh.note('BS1 (pin 8) low = 4-wire SPI. TSCL/TSDA open:\nthe panel uses its internal temperature sensor.\n'
-            'Pin names: Good Display / Waveshare interface table.', 104.14, 38.1)
+    a, b = j.pin('25'), j.pin('26')                # the tabs sit above the pin row (symbol mirrored)
+    sh.wire((b[0] - 2.54, b[1]), (a[0] - 2.54, a[1]), (a[0] - 7.62, a[1]))
+    sh.power('GND', (a[0] - 7.62, a[1]), 'down')
+    sh.note('BS1 (panel pin 8) low = 4-wire SPI. TSCL/TSDA open:\nthe panel uses its internal temperature sensor.\n'
+            'Pin names: Good Display GDEY0154D67 interface table.', 104.14, 38.1)
+
     sh.note('Caps from the Waveshare e-Paper Driver HAT:\nC10 10 V, C11 to C15 25 V, C16 (VCOM) 50 V.\n'
             'C17 decouples VCI and VDDIO.', 104.14, 88.9)
 
@@ -475,9 +484,9 @@ def draw_display(sh):
                 'left')
     sh.wire(r5.pin('1'), (40.64, g[1]))
     d.pwr(r5, '2', 'GND', 1)
-    r2 = d.part('R2', 'Device:R', '3', 'Resistor_SMD:R_0603_1608Metric', s[0], s[1] + 3.81, 0,
-                mf('RC0603FR-073RL', 'Yageo', 'RESE current sense: Waveshare HAT uses 3 ohm (setting A) or 0.47 '
-                   'ohm (setting B) per panel. Confirm the 1.54 in panel setting'), 'left')
+    r2 = d.part('R2', 'Device:R', '2.2', 'Resistor_SMD:R_0603_1608Metric', s[0], s[1] + 3.81, 0,
+                mf('RC0603FR-072R2L', 'Yageo', 'RESE current sense: 2.2 ohm per the GDEY0154D67 reference circuit '
+                   '(datasheet p.28; Waveshare HAT: 3 or 0.47 ohm)'), 'left')
     sh.wire(s, (s[0] + 5.08, s[1]))
     sh.label('RESE', (s[0] + 5.08, s[1]), 'right')
     d.pwr(r2, '2', 'GND', 1)
@@ -504,11 +513,13 @@ def draw_display(sh):
     for s_, kind in (('BRING-UP: GATE VOLTAGES\nDuring a full refresh, scope VGH at TP4 and VGL at TP5\n(about '
                       '+20 V and -20 V for SSD1681, guess). A slow or low\nVGH points at L2 saturating or at the R2 '
                       'value.', 'bringup'),
-                     ('CAUTION: R2 (RESE) sets the booster current limit. Waveshare\nfits 3 ohm (setting A) or 0.47 '
-                      'ohm (B) per panel: confirm\nthe setting for this panel before ordering.', 'caution'),
+                     ('CAUTION: R2 (RESE) sets the booster current limit: 2.2 ohm\nper the GDEY0154D67 reference '
+                      '(Good Display also fits\n47 uH there; L2 is the HAT\'s 10 uH). Scope TP4/TP5.', 'caution'),
                      ('LAYOUT: Keep the booster loop (L2, Q2, R2, D1,\nC14) tight and the SW node copper small. '
-                      'RESE\nruns straight from R2 to J1 pin 3. J1 sits on\nthe board bottom at the FPC slot.',
-                      'layout')):
+                      'J1 sits\non the board bottom at the FPC slot.', 'layout'),
+                     ('CRITICAL: J1 PIN j = PANEL PIN 25 - j\nThe tail folds back through the slot: panel\npin 1 '
+                      '(left in the GDEY0154D67 front view)\nlands on J1 pin 24. Nets follow panel pins.',
+                      'critical')):
         lines = s_.split('\n')
         w = snap_up(max(len(ln) for ln in lines) * (1.2 if D.CALLOUT[kind][3] else 1.05) + 4.0)
         co(sh, s_, x, 121.92, kind, w)

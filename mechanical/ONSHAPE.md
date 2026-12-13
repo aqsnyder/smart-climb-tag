@@ -1,6 +1,14 @@
 # Onshape model
 
-## Shell screw as bought (V29 `9f11186f1343d775c16894f5`, 12/11, latest)
+## Tag board v0.2 STEP (V30 `93aafcb062b2e4bebac7f621`, 12/12, latest)
+
+The 12/12 review before ordering found J1 mirrored to the panel: in the GDEY0154D67 drawing (datasheet p.6, front view, FPC at the bottom) panel pin 1 is on the left, the tail's fold back through the slot keeps it there, and J1's pad 1 is on the right. The board now wires J1 pin j to panel pin 25 − j, the panel rail caps moved to J1's right end, and it was re‑routed (`hw/tag-board/README.md`). `hw/export/tag-board.step` was re‑exported and the **Tag board (KiCad)** tab updated in place as for V27; 41 parts. Tag parts are V29's (unchanged).
+
+Check (every board part against every tag part, manifold3d on the workspace tessellation, board at +12 mm): no overlap with the shells, door, magnets, screws, panel, foam or cell pad. Overlaps left on purpose, as in V28: 112 × cell 1.84 mm³, FH34 × FPC tail 1.13 mm³, and each board part against its own envelope in *Tag parts*.
+
+Not modelled yet: the panel's tail is 14.3 mm long past the panel edge (drawing p.6), but the envelope's path from the slot into J1 is about 9.5 mm, so a real tail leaves about 5 mm of slack that loops under the board between the slot and J1. Check it with the first real panel.
+
+## Shell screw as bought (V29 `9f11186f1343d775c16894f5`, 12/11)
 
 Aaron asked whether the M2 screw model matched what was bought and whether the self-tapping point was accounted for. The bought screw is Zoro Select [1PU89](https://www.zoro.com/i/G0593013/) (Grainger MPN): a PT-style thread-forming screw for thermoplastics, M2 × 0.89 (Zoro lists 0.91), pan head 3.5 × 1.3, Torx T5, blunt point, 1.65 mm recommended pilot, ASME B18.6.3. A PT-style M2 has thread major Ø2.00–2.14, core Ø1.15, head Ø3.22–3.50 × 1.20–1.40 (CDE Fasteners Type PT pan head spec, Dec 2020). V26 drew it as a Ø2.0 flat-ended cylinder with a Ø3.8 × 1.5 head.
 

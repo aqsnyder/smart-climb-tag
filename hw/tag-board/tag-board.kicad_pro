@@ -690,9 +690,9 @@
     "DESIGNER": "Aaron Snyder",
     "FAB": "PCBWay standard",
     "PROJECT_NAME": "Smart climb tag",
-    "RELEASE_DATE": "2026-12-10",
+    "RELEASE_DATE": "2026-12-12",
     "REVIEWER": "",
-    "REVISION": "0.1",
+    "REVISION": "0.2",
     "VARIANT": ""
   },
   "tuning_profiles": {
