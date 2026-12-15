@@ -1,6 +1,16 @@
 # Onshape model
 
-## Tag board v0.2 STEP (V30 `93aafcb062b2e4bebac7f621`, 12/12, latest)
+## Magnet pockets for the parts as bought (V31 `e7ff26ca5c76a14e280e8afd`, 12/15, latest)
+
+Aaron's K&J D62‑N52 magnets sat loose in the printed back shell. The model was still on its first guess, a Ø10 × 3 mm magnet with 0.2 mm clearance, so the pockets were Ø10.2; the D62 is 3/8 × 1/8 in = Ø9.525 × 3.175 mm, which left about 0.34 mm a side. The base takes two stacked 3/8 × 1/16 in steel discs (Amazing Magnets ZNSD063C), the same 9.525 × 3.175.
+
+- **Feature defaults and instance:** magnet diameter 9.525, thickness 3.175, and the clearance (`fit`, only used for these pockets; the door bore has its own `DOOR_CLR`) is now 0.1 mm on diameter, relabelled *Magnet pocket clearance (on diameter)*. Pockets are Ø9.625 × 3.275 deep in the back shell and the base, so the parts sit 0.1 mm below the face. Printed holes come out about 0.1 mm small, so this prints near line‑to‑line: a snug press, still glued.
+- **Walls:** the back‑shell skin over each pocket is 0.725 mm (was 0.9); it carries no load, because the magnet pulls toward the base. The wall to the door groove grows from 1.2 to about 1.5 mm.
+- **HW parts:** "HW Magnet 3/8 x 1/8 in N52 (tag)" and "HW Steel discs 2 x 3/8 x 1/16 in (base)", with SCT‑304 now listing ZNSD063C. Part ids unchanged, so the Tag assembly follows.
+- **Checks:** magnets and discs clear the shell and base (manifold3d on the workspace tessellation, 0 mm³); ray probes give pocket radius 4.812 at every height; volume change of each part is exactly the four pockets (60.06 mm³). Only the back shell and base STLs changed; the board interface is unchanged apart from its version id. Renders not re‑made (below render scale).
+- **Print set v13:** back shell + base.
+
+## Tag board v0.2 STEP (V30 `93aafcb062b2e4bebac7f621`, 12/12)
 
 The 12/12 review before ordering found J1 mirrored to the panel: in the GDEY0154D67 drawing (datasheet p.6, front view, FPC at the bottom) panel pin 1 is on the left, the tail's fold back through the slot keeps it there, and J1's pad 1 is on the right. The board now wires J1 pin j to panel pin 25 − j, the panel rail caps moved to J1's right end, and it was re‑routed (`hw/tag-board/README.md`). `hw/export/tag-board.step` was re‑exported and the **Tag board (KiCad)** tab updated in place as for V27; 41 parts. Tag parts are V29's (unchanged).
 

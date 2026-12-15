@@ -31,7 +31,7 @@ Aaron orders bare boards from PCBWay, reflows them himself and prints the shells
 | E‑paper rail switch (P‑FET; no reverse‑polarity FET) | Diodes DMG2305UX‑7 | 1 | 0.06 | 0.06 | *guess* |
 | Bulk caps on the cell | 2 × Murata 47 µF 0805 | 1 | 0.25 | 0.25 | *guess* |
 | Other passives, 32 kHz crystal | misc | 1 | 0.30 | 0.30 | *guess* |
-| Disc magnets ~10 × 3 mm N52 (tag) | K&J D62‑N52 | 4 | 0.92 | 3.68 | quoted (K&J, 1–24 price) |
+| Disc magnets 3/8 × 1/8 in N52 (tag) | K&J D62‑N52 | 4 | 0.92 | 3.68 | quoted (K&J, 1–24 price) |
 | Steel discs (base; magnets if the pull test is weak) | 2 × Amazing Magnets ZNSD063C (3/8 × 1/16 in, zinc) stacked per pocket | 4 | 0.26 | 1.04 | quoted (Amazing Magnets, 100‑pack) |
 | Shell screws M2 × 10, thread‑forming | Zoro Select 1PU89, pan head, Torx T5, zinc (3 since Onshape V11) | 3 | 0.38 | 1.14 | quoted (Zoro, 25‑pack) |
 | Wall screw for the base | #10 × 1‑1/4 in flat head | 1 | 0.10 | 0.10 | *guess* |

@@ -26,7 +26,7 @@ GROUPS = [  # (name prefix, material key, explode factor)
     ("Base", "base", 0.0),
     ("HW Wood screw", "zinc", 0.0),
     ("HW Steel disc", "steel", 0.07),
-    ("HW Magnet 10x3", "nickel", 0.17),
+    ("HW Magnet 3/8", "nickel", 0.17),
     ("HW M2x10", "blackox", 0.17),  # black-oxide, so they don't read as magnets from the back
     ("Tag back shell", "shell", 0.30),
     ("Battery door", "shell", 0.30),
@@ -154,7 +154,7 @@ def v_base(version):
     rt.render("base-on-wall-v3")
 
 
-TAG_PARTS = ("HW Magnet 10x3", "HW M2x10", "Tag back shell", "Battery door", "HW CR2450", "HW PCB", "HW Metal snap dome", "HW Foam pad", "HW FPC connector",
+TAG_PARTS = ("HW Magnet 3/8", "HW M2x10", "Tag back shell", "Battery door", "HW CR2450", "HW PCB", "HW Metal snap dome", "HW Foam pad", "HW FPC connector",
              "HW E-paper", "Lens", "Button cap", "Button mark", "Tag front shell", "Bezel ring")
 BASE_PARTS = ("Base", "HW Wood screw", "HW Steel disc")
 
@@ -247,7 +247,7 @@ def v_exploded(version):
         ("Detent bump (4): tag clicks in at 90° steps", at(22.5 * c45, -22.5 * c45, 4.8, "Base", E, L), "L"),
         ("Wood screw, countersunk", at(0, -4.4, 3.3, "HW Wood screw", E, L), "L"),
         ("Steel disc (4) in the base", at(20.5, 0, 3.9, "HW Steel disc", E, L), "R"),
-        ("Disc magnet (4), Ø10×3 N52", at(20.5, 0, 7.0, "HW Magnet 10x3", E, L), "R"),
+        ("Disc magnet (4), 3/8 × 1/8 in N52", at(20.5, 0, 7.0, "HW Magnet 3/8", E, L), "R"),
         ("M2 screw (3), black oxide, from the back", at(-27.53, 7.38, 6.0, "HW M2x10", E, L), "L"),
         ("Back shell", at(35, 0, 9.0, "Tag back shell", E, L), "R"),
         ("CR2450 coin cell", at(-12.25, 0, 9.0, "HW CR2450", E, L), "L"),
