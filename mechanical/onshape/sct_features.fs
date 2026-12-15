@@ -17,10 +17,14 @@ export enum SctLayout
 
 const TAG_D_BOUNDS = { (millimeter) : [40, 70, 150] } as LengthBoundSpec;
 const BASE_D_BOUNDS = { (millimeter) : [40, 76, 160] } as LengthBoundSpec;
-const MAG_D_BOUNDS = { (millimeter) : [2, 10, 30] } as LengthBoundSpec;
-const MAG_T_BOUNDS = { (millimeter) : [0.5, 3, 10] } as LengthBoundSpec;
+// V31 (Aaron 12/15): defaults are the K&J D62-N52 as bought, 3/8 x 1/8 in = 9.525 x 3.175 (base: 2 stacked 3/8 x 1/16 in
+// steel discs, same size). Before V31 the model used 10 x 3, so the pockets were Ø10.2 and the real magnets sat loose.
+const MAG_D_BOUNDS = { (millimeter) : [2, 9.525, 30] } as LengthBoundSpec;
+const MAG_T_BOUNDS = { (millimeter) : [0.5, 3.175, 10] } as LengthBoundSpec;
 const MAG_R_BOUNDS = { (millimeter) : [5, 20.5, 60] } as LengthBoundSpec;
-const FIT_BOUNDS = { (millimeter) : [0, 0.2, 2] } as LengthBoundSpec;
+// magnet pocket diametral clearance. Only the magnet/disc pockets use it. 0.1 on Ø9.525 is a snug press on an FDM print
+// (printed holes come out about 0.1 mm small); still glue the magnets. Was 0.2 on a Ø10 magnet before V31.
+const FIT_BOUNDS = { (millimeter) : [0, 0.1, 2] } as LengthBoundSpec;
 
 // fixed dimensions (mm)
 const BACK_H = 6.5;
@@ -640,7 +644,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         annotation { "Name" : "Magnet pitch radius" }
         isLength(definition.magR, MAG_R_BOUNDS);
 
-        annotation { "Name" : "Press-fit clearance" }
+        annotation { "Name" : "Magnet pocket clearance (on diameter)" }
         isLength(definition.fit, FIT_BOUNDS);
     }
     {
@@ -731,8 +735,8 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             const metal = color(0.72, 0.74, 0.77);
             for (var i = 0; i < size(magPts); i += 1)
             {
-                finish(context, id + "hw" + ("magTag" ~ i), "HW Magnet 10x3 N52 (tag) " ~ (i + 1), color(0.8, 0.8, 0.82), ndfeb);
-                finish(context, id + "hw" + ("magBase" ~ i), "HW Steel disc 10x3 (base) " ~ (i + 1), color(0.55, 0.57, 0.6), steel);
+                finish(context, id + "hw" + ("magTag" ~ i), "HW Magnet 3/8 x 1/8 in N52 (tag) " ~ (i + 1), color(0.8, 0.8, 0.82), ndfeb);
+                finish(context, id + "hw" + ("magBase" ~ i), "HW Steel discs 2 x 3/8 x 1/16 in (base) " ~ (i + 1), color(0.55, 0.57, 0.6), steel);
             }
             finish(context, id + "hw" + "wood", "HW Wood screw #10 / 5 mm countersunk", metal, steel);
             for (var i = 0; i < size(SCREW_ANG); i += 1)
@@ -752,8 +756,8 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             finish(context, id + "hw" + "zif", "HW FPC connector 24p 0.5 mm (envelope)", color(0.2, 0.2, 0.22), material("LCP", 1600 * kilogram / meter ^ 3));
             for (var i = 0; i < size(magPts); i += 1)
             {
-                info(context, id + "hw" + ("magTag" ~ i), "SCT-303", "K&J Magnetics", "D62-N52", "3/8 x 1/8 in (9.5 x 3.2 mm) N52 disc. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
-                info(context, id + "hw" + ("magBase" ~ i), "SCT-304", "generic", "Steel disc 10 x 3 mm, zinc plated", "Low-carbon steel, pressed in flush. Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magTag" ~ i), "SCT-303", "K&J Magnetics", "D62-N52", "3/8 x 1/8 in (9.525 x 3.175 mm) N52 disc, glued into a Ø9.625 pocket. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magBase" ~ i), "SCT-304", "Amazing Magnets", "ZNSD063C (x2 per pocket)", "Two 3/8 x 1/16 in zinc-plated steel discs stacked (9.525 x 3.175 mm), pressed in 0.1 below the floor. https://amazingmagnets.com/ZNSD063C-Zinc-plated-steel-disc . Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
             }
             info(context, id + "hw" + "wood", "SCT-306", "Any hardware store", "#10 x 1-1/4 in flat head wood screw", "Countersunk, 82 deg head; setters already carry these");
             for (var i = 0; i < size(SCREW_ANG); i += 1)

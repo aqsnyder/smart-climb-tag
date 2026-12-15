@@ -23,8 +23,8 @@ nav_order: 5
 | Anti‑rotation | None while the base is 3D printed (Aaron 12/09): spurs would need supports. Add double‑sided tape or a second screw if a base spins; revisit spurs for the moulded base | One screw alone could let the base spin |
 | Alt. fixing | 3/8"‑16 socket cap bolt into an existing T‑nut | Zero drilling; uses the hold grid (P‑7) |
 | Retention | **Magnet only**: 4 disc magnets in the tag snap onto 4 discs in the base floor. No twist, no alignment. | Setter just slaps it on (Aaron's idea, D‑13; discs from D‑16) |
-| Magnet | 4 × Ø10 × 3 mm N52 discs (K&J D62‑N52) on a 20.5 mm pitch radius at N/E/S/W, in pockets open to the back. 1.8 mm wall to the battery‑door recess | Stock parts; a ring magnet is a rarer part and chips easily. At r = 19 mm (Onshape V4) the wall to the door recess was only 0.3 mm, so V5 moved them out |
-| Base discs | 4 × Ø10 × 3 mm discs flush in the base floor under the tag magnets. **Steel** (Aaron, 12/09), with magnets as the fallback if the pull test is weak | Steel keeps magnets off the wall, where they would collect screws and chalk; magnet‑to‑magnet pulls harder and helps square the tag |
+| Magnet | 4 × 3/8 × 1/8 in (Ø9.525 × 3.175 mm) N52 discs (K&J D62‑N52) on a 20.5 mm pitch radius at N/E/S/W, in Ø9.625 pockets open to the back (snug press plus glue; V31, Aaron 12/15: the model had Ø10 × 3 until then, so the pockets were Ø10.2 and the magnets sat loose). About 1.5 mm wall to the battery‑door groove | Stock parts; a ring magnet is a rarer part and chips easily. At r = 19 mm (Onshape V4) the wall to the door recess was only 0.3 mm, so V5 moved them out |
+| Base discs | 4 stacks of two 3/8 × 1/16 in steel discs (same 9.525 × 3.175 mm as the magnet), 0.1 mm below the base floor under the tag magnets. **Steel** (Aaron, 12/09), with magnets as the fallback if the pull test is weak | Steel keeps magnets off the wall, where they would collect screws and chalk; magnet‑to‑magnet pulls harder and helps square the tag |
 | Side load | Base is a shallow **cup with a 2 mm lip**; the tag nests inside it | Kicks and brushes push against the lip instead of shearing the magnet. A magnet holds far less in shear (friction only) than in pull |
 | Rotation | 4 soft detents (bumps on the base, dimples on the tag) so the tag settles at a 90° step; a TPU friction ring stops it spinning. V13: each bump is a Ø4 × 0.8 mm rounded frustum (was a Ø2.4 spike), each dimple a 45° cone with 0.3 mm clearance | The screen rotates in 90° steps, so the tag only has to land roughly square |
 | Orientation | **Accelerometer** on the tag reads gravity and rotates the screen and button roles (see [On‑tag UI](tag-ui.html#orientation)) | No "UP" arrow, no twisting, any of 4 positions works |
@@ -103,7 +103,7 @@ Printing: the front shell still prints face down with no supports. The slots ope
 
 ## Printable prototype
 
-First printable parts (CadQuery, STL + STEP) are in [`mechanical/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/mechanical), with a parts and hardware list. The print version uses 4 × Ø10 × 3 mm disc magnets (D‑16), which replaced the ring magnet first proposed in D‑13.
+First printable parts (CadQuery, STL + STEP) are in [`mechanical/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/mechanical), with a parts and hardware list. The print version uses 4 disc magnets (Ø10 × 3 mm in D‑16; 3/8 × 1/8 in since V31), which replaced the ring magnet first proposed in D‑13.
 
 ## Design rules for the CAD
 

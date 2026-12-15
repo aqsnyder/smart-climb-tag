@@ -1,6 +1,6 @@
 # Printable prototype parts
 
-**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V12 PCB sandwich clamp** (`8da0325e68dabc0a496ce1a9`). Get STEP files straight from Onshape (right-click a part → Export).
+**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V31 magnet pockets for 3/8 x 1/8 in** (`e7ff26ca5c76a14e280e8afd`). Get STEP files straight from Onshape (right-click a part → Export).
 
 Every change goes in as a new Onshape version, and the STLs here are re-exported from that version. The version history in Onshape is the change log for the geometry. [`tag_parts.py`](tag_parts.py) is the earlier CadQuery version, kept for reference only.
 
@@ -29,8 +29,8 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 
 | Qty | Part | Part number / source | Notes |
 |---|---|---|---|
-| 4 | Tag magnets | [K&J D62‑N52](https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet), 3/8 × 1/8 in (9.5 × 3.2 mm) N52 | Glue in |
-| 4 | Base steel discs | 10 × 3 mm (or 3/8 × 1/8 in) zinc‑plated steel discs. Fallback if the pull test is weak: the same magnet, polarity **attracting** the tag's | Press in flush |
+| 4 | Tag magnets | [K&J D62‑N52](https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet), 3/8 × 1/8 in (9.525 × 3.175 mm) N52 | Snug press, plus a drop of superglue or epoxy |
+| 8 | Base steel discs | [Amazing Magnets ZNSD063C](https://amazingmagnets.com/ZNSD063C-Zinc-plated-steel-disc), 3/8 × 1/16 in zinc‑plated steel, two stacked per pocket. Fallback if the pull test is weak: the same magnet, polarity **attracting** the tag's | Press in flush |
 | 1 | Wood screw | #10 × 1‑1/4 in flat head (82°), any hardware store | Base to wall |
 | 3 | Shell screws | Black‑oxide M2 × 10 thread‑forming screws for plastic, pan head, from [McMaster PT‑style screws](https://www.mcmaster.com/pt-style-screws) | Join the shells from the back, at 120° |
 | 4 | Snap domes | [Snaptron GX05300](https://www.digikey.com/en/products/detail/snaptron/GX05300/20376493) (5 mm, 4‑leg), *guess* at the force: check the datasheet | Button click. Low‑profile SMD tact switches as a fallback |
@@ -42,7 +42,7 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 
 ## Fit checks for the first print
 
-1. Magnets press into their pockets (adjust `FIT`, default 0.2 mm).
+1. Magnets and disc stacks are a snug press into their Ø9.625 pockets and sit about 0.1 mm below the face; glue them anyway. Too tight or too loose: change *Magnet pocket clearance* in the feature dialog (on diameter, default 0.1 mm since V31; it was 0.2 on a Ø10 magnet, which left the real 3/8 in magnets loose). Point the same pole outward on all four tag magnets.
 2. The tag drops into the base lip at all 4 rotations and the detents click.
 3. Pull‑off force feels right (target ≥ 30 N, which is about a 3 kg pull). Too strong: use steel discs in the base. Too weak: use magnets in both.
 4. The lens sits flush in its pocket, and the 1.54" e‑paper active area is centred in the window.
