@@ -1,6 +1,10 @@
 # Onshape model
 
-## Magnet pockets for the parts as bought (V31 `e7ff26ca5c76a14e280e8afd`, 12/15, latest)
+## Back-shell pocket clearance (V32 `103c0b520a382c985f73d2dd` + V33 `d95226d9992915777b6c3aab`, 12/17, latest)
+
+Aaron printed the full v14 set from V31: the base pockets (0.1 mm clearance) were a perfect press, the back-shell pockets needed a hair more. The back shell now has its own dialog parameter, *Back-shell pocket clearance (on diameter)* (`fitTag`, 0.2 mm), so its pockets are Ø9.725 × 3.275; the base keeps *Base pocket clearance* (`fit`, 0.1 mm, Ø9.625). Check: ray probes give r 4.862 in the shell and 4.812 in the base at every height; the shell's volume drops by exactly the four pocket rings (19.9 mm³). Only `tag_back_shell.stl` changed; board interface unchanged apart from its version id. V33 only fixes the SCT‑303 description to the new pocket size; same geometry, and the files here are exported from V33. Print set v15: back shell.
+
+## Magnet pockets for the parts as bought (V31 `e7ff26ca5c76a14e280e8afd`, 12/15)
 
 Aaron's K&J D62‑N52 magnets sat loose in the printed back shell. The model was still on its first guess, a Ø10 × 3 mm magnet with 0.2 mm clearance, so the pockets were Ø10.2; the D62 is 3/8 × 1/8 in = Ø9.525 × 3.175 mm, which left about 0.34 mm a side. The base takes two stacked 3/8 × 1/16 in steel discs (Amazing Magnets ZNSD063C), the same 9.525 × 3.175.
 

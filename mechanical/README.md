@@ -1,6 +1,6 @@
 # Printable prototype parts
 
-**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V31 magnet pockets for 3/8 x 1/8 in** (`e7ff26ca5c76a14e280e8afd`). Get STEP files straight from Onshape (right-click a part → Export).
+**Source of truth: the Onshape model** ([document](https://cad.onshape.com/documents/d04091a63351f1b3ff3ee3be/w/544c42834ff5139bca040221/e/15bdec0e9a38072be9418483)), built by one custom feature from [`onshape/sct_features.fs`](onshape/sct_features.fs). The STLs in [`stl/`](stl/) are exported from Onshape version **V33** (`d95226d9992915777b6c3aab`; geometry from V32 back-shell pocket clearance). Get STEP files straight from Onshape (right-click a part → Export).
 
 Every change goes in as a new Onshape version, and the STLs here are re-exported from that version. The version history in Onshape is the change log for the geometry. [`tag_parts.py`](tag_parts.py) is the earlier CadQuery version, kept for reference only.
 
@@ -42,7 +42,7 @@ Each bought part is also in the Onshape model (Assembled layout, "HW" parts) wit
 
 ## Fit checks for the first print
 
-1. Magnets and disc stacks are a snug press into their Ø9.625 pockets and sit about 0.1 mm below the face; glue them anyway. Too tight or too loose: change *Magnet pocket clearance* in the feature dialog (on diameter, default 0.1 mm since V31; it was 0.2 on a Ø10 magnet, which left the real 3/8 in magnets loose). Point the same pole outward on all four tag magnets.
+1. Magnets and disc stacks are a snug press into their pockets (base Ø9.625, back shell Ø9.725) and sit about 0.1 mm below the face; glue them anyway. Too tight or too loose: change *Base pocket clearance* or *Back-shell pocket clearance* in the feature dialog (on diameter; 0.1 and 0.2 since V32, from Aaron's v14 print). Point the same pole outward on all four tag magnets.
 2. The tag drops into the base lip at all 4 rotations and the detents click.
 3. Pull‑off force feels right (target ≥ 30 N, which is about a 3 kg pull). Too strong: use steel discs in the base. Too weak: use magnets in both.
 4. The lens sits flush in its pocket, and the 1.54" e‑paper active area is centred in the window.
