@@ -16,3 +16,5 @@
 3. Rerun `bom_cost.py` and paste the output into `docs/cost.md`.
 
 Scope of the pilot numbers: Aaron orders bare boards from PCBWay, reflows himself, and prints shells, caps and bases from filament he already owns, so the pilot counts only boards, components, magnets and cells.
+
+Order lists: [`prototype-order.md`](prototype-order.md) (mechanical parts and boards bought so far) and [`tag-board-v0.2-order.md`](tag-board-v0.2-order.md) (DigiKey parts to populate the 10 v0.2 boards).
