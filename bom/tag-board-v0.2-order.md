@@ -86,3 +86,20 @@ What's on hand comes from [`prototype-order.md`](prototype-order.md). Prices are
 | Steel disc, 8 per base | 80 | 100 | – | |
 | M2 × 10 screw, 3 per tag | 30 | 50 | – | |
 | Snap dome GX05300, 4 per board | 40 | 100 | – | |
+
+## Ordered 2026‑12‑18
+
+Aaron placed the cart above unchanged on 12/18 (9:30 AM CT), all 23 lines at the quantities listed. DigiKey Web ID **381063545**. The estimated tariff is settled when the order ships.
+
+| Sales order | Lines | Shipped by | Method | Expected |
+|---|---|---|---|---|
+| 103665491 | 22 (everything except U1) | DigiKey, Thief River Falls MN | FedEx Ground | in stock, ships now |
+| 103665490 | AN54LV‑15 × 12 | Raytac, New Taipei City TW (Marketplace) | Express | ships in ~14 days |
+
+| Line | $ |
+|---|---|
+| Parts | 161.87 |
+| Shipping (FedEx Ground 8.49 + Raytac Express 25.00) | 33.49 |
+| Tariff (estimate) | 12.62 |
+| Sales tax | 12.49 |
+| **Total** | **220.47** |
