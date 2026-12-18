@@ -25,6 +25,9 @@ const MAG_R_BOUNDS = { (millimeter) : [5, 20.5, 60] } as LengthBoundSpec;
 // magnet pocket diametral clearance. Only the magnet/disc pockets use it. 0.1 on Ø9.525 is a snug press on an FDM print
 // (printed holes come out about 0.1 mm small); still glue the magnets. Was 0.2 on a Ø10 magnet before V31.
 const FIT_BOUNDS = { (millimeter) : [0, 0.1, 2] } as LengthBoundSpec;
+// V32 (Aaron 12/17, v14 print): the base pockets at 0.1 were a perfect press, the back-shell pockets needed a hair more.
+// So the back shell has its own clearance: 0.2 on diameter (Ø9.725).
+const FIT_TAG_BOUNDS = { (millimeter) : [0, 0.2, 2] } as LengthBoundSpec;
 
 // fixed dimensions (mm)
 const BACK_H = 6.5;
@@ -644,14 +647,18 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
         annotation { "Name" : "Magnet pitch radius" }
         isLength(definition.magR, MAG_R_BOUNDS);
 
-        annotation { "Name" : "Magnet pocket clearance (on diameter)" }
+        annotation { "Name" : "Base pocket clearance (on diameter)" }
         isLength(definition.fit, FIT_BOUNDS);
+
+        annotation { "Name" : "Back-shell pocket clearance (on diameter)" }
+        isLength(definition.fitTag, FIT_TAG_BOUNDS);
     }
     {
         const tagD = definition.tagD / millimeter;
         const baseD = definition.baseD / millimeter;
         const fit = definition.fit / millimeter;
-        const magR = (definition.magD / millimeter + fit) / 2;
+        const magR = (definition.magD / millimeter + fit) / 2;                              // base pockets
+        const magRTag = (definition.magD / millimeter + definition.fitTag / millimeter) / 2;  // back-shell pockets
         const magT = definition.magT / millimeter;
         if (baseD - 2 * LIP_W < tagD + 0.5)
             throw regenError("Base diameter must be at least tag diameter + 5.5 mm so the tag fits inside the lip.", ["baseD"]);
@@ -679,7 +686,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
                 off["button" ~ i] = [30 + i * 15, -g, 3];
         }
         try { buildBase(context, ov(off["base"]), id + "base", baseD / 2, magPts, magR, magT); } catch (e) { throw regenError("base: " ~ toString(e)); }
-        try { buildBack(context, ov(off["back"]), id + "back", tagR, magPts, magR, magT, fit); } catch (e) { throw regenError("back: " ~ toString(e)); }
+        try { buildBack(context, ov(off["back"]), id + "back", tagR, magPts, magRTag, magT, fit); } catch (e) { throw regenError("back: " ~ toString(e)); }
         try { buildFront(context, ov(off["front"]), id + "front", tagR, bezelId); } catch (e) { throw regenError("front: " ~ toString(e)); }
         try { buildDoor(context, ov(off["door"]), id + "door"); } catch (e) { throw regenError("door: " ~ toString(e)); }
         try { buildBezel(context, ov(off["bezel"]), id + "bezel", tagR); } catch (e) { throw regenError("bezel: " ~ toString(e)); }
@@ -756,7 +763,7 @@ export const smartClimbTagParts = defineFeature(function(context is Context, id 
             finish(context, id + "hw" + "zif", "HW FPC connector 24p 0.5 mm (envelope)", color(0.2, 0.2, 0.22), material("LCP", 1600 * kilogram / meter ^ 3));
             for (var i = 0; i < size(magPts); i += 1)
             {
-                info(context, id + "hw" + ("magTag" ~ i), "SCT-303", "K&J Magnetics", "D62-N52", "3/8 x 1/8 in (9.525 x 3.175 mm) N52 disc, glued into a Ø9.625 pocket. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
+                info(context, id + "hw" + ("magTag" ~ i), "SCT-303", "K&J Magnetics", "D62-N52", "3/8 x 1/8 in (9.525 x 3.175 mm) N52 disc, glued into a Ø9.725 back-shell pocket. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
                 info(context, id + "hw" + ("magBase" ~ i), "SCT-304", "Amazing Magnets", "ZNSD063C (x2 per pocket)", "Two 3/8 x 1/16 in zinc-plated steel discs stacked (9.525 x 3.175 mm), pressed in 0.1 below the floor. https://amazingmagnets.com/ZNSD063C-Zinc-plated-steel-disc . Fallback if the pull test is weak: K&J D62-N52 magnet, polarity attracting the tag's. https://www.kjmagnetics.com/d62-n52-neodymium-disc-magnet");
             }
             info(context, id + "hw" + "wood", "SCT-306", "Any hardware store", "#10 x 1-1/4 in flat head wood screw", "Countersunk, 82 deg head; setters already carry these");
