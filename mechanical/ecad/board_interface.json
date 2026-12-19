@@ -2,7 +2,7 @@
  "source": {
   "onshape_document": "d04091a63351f1b3ff3ee3be",
   "element": "15bdec0e9a38072be9418483",
-  "version": "d95226d9992915777b6c3aab",
+  "version": "cfdcb610e1c9369f6a1f464e",
   "generated_by": "mechanical/ecad/export_interface.py",
   "units": "mm",
   "frame": "front view (display side), tag centre = 0,0; z = height above the wall in the Assembled layout"
@@ -300,22 +300,22 @@
      {
       "x": 25.5,
       "y": 0.0,
-      "r": 5.0
+      "r": 4.65
      },
      {
       "x": 0.0,
       "y": 25.5,
-      "r": 5.0
+      "r": 4.65
      },
      {
       "x": -25.5,
       "y": 0.0,
-      "r": 5.0
+      "r": 4.65
      },
      {
       "x": 0.0,
       "y": -25.5,
-      "r": 5.0
+      "r": 4.65
      }
     ],
     "max_height": 0.45,

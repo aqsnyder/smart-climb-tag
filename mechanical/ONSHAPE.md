@@ -1,6 +1,16 @@
 # Onshape model
 
-## Back-shell pocket clearance (V32 `103c0b520a382c985f73d2dd` + V33 `d95226d9992915777b6c3aab`, 12/17, latest)
+## Button cap clearance and cone flange (V34 `cfdcb610e1c9369f6a1f464e`, 12/18, latest)
+
+Aaron's v14 caps (V31, the V21 design) bound in the front shell, and the flat flange printed badly top-down. Two causes in the model: the Ø8.0 wiper band was line-to-line with the Ø8.0 hole (printed holes come out about 0.1 small and TPU prints a hair over, so it was an interference fit), and the Ø10 flange sat only 0.15 mm off the screw bosses at 165° and 285°, so caps 3 and 4 could also rub there. The flange's 1.2 mm flat ring was an unsupported overhang in TPU.
+
+- **Stem:** Ø7.6, `BTN_CLR` 0.4 on diameter under the hole, no wiper band. Expect about 0.2 left after print tolerances.
+- **Flange:** Ø9.2 (`BTN_FL_R` 4.6, was Ø10), 0.2 straight rim, then a 45° cone up to the stem. The cone passes the hole radius exactly at the ceiling plane, so at rest the dome pushes the cap onto the hole's inner edge all round: that ring contact does the chalk sealing the V21 band did, and the cap is free once pressed. A 45° half-angle is above TPU's friction angle (about 31 to 39°), so it can't wedge.
+- **Unchanged:** cap top 0.3 below the face, plunger, travel, mark inlay, front shell (the hole is still Ø8.0 with its 0.5 lead-in).
+- **Checks** (manifold3d and surface sampling on the workspace tessellation, all 4 caps): no overlap with the front shell at rest or pressed 0.35; at rest the only contact is the cone on the hole edge; pressed, 0.20 radial in the bore and 0.55 to the nearest boss; plunger tip 0.10 above the PCB at full press, as before. In print orientation (top down) the only down-facing face above the bed is the mark pocket's roof, which the contrast mark fills.
+- Only `button_cap_tpu.stl` and `button_mark_tpu.stl` changed. Board interface: the cap keep-out circles shrink from r 5.0 to 4.65; the board isn't affected. Renders not re-made (the cutaway labels still say *wiper band*; next render pass). Print set v16: caps + marks.
+
+## Back-shell pocket clearance (V32 `103c0b520a382c985f73d2dd` + V33 `d95226d9992915777b6c3aab`, 12/17)
 
 Aaron printed the full v14 set from V31: the base pockets (0.1 mm clearance) were a perfect press, the back-shell pockets needed a hair more. The back shell now has its own dialog parameter, *Back-shell pocket clearance (on diameter)* (`fitTag`, 0.2 mm), so its pockets are Ø9.725 × 3.275; the base keeps *Base pocket clearance* (`fit`, 0.1 mm, Ø9.625). Check: ray probes give r 4.862 in the shell and 4.812 in the base at every height; the shell's volume drops by exactly the four pocket rings (19.9 mm³). Only `tag_back_shell.stl` changed; board interface unchanged apart from its version id. V33 only fixes the SCT‑303 description to the new pocket size; same geometry, and the files here are exported from V33. Print set v15: back shell.
 
