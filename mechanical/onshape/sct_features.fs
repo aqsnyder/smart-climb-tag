@@ -113,7 +113,12 @@ const PLUNGER_GAP = 0.1;
 const MARK_R = 1.4;         // button tip inlay
 const MARK_T = 0.6;           // bezel snap bead / groove depth
 const BTN_D = 8.0;
-const WIPE_H = 0.6;          // button cap chalk-wiper band height (V21)
+// button cap (V34, Aaron 12/18: V21 caps bound in the shell and their flat Ø10 flange printed badly top-down).
+// Stem BTN_CLR under the Ø8 hole on diameter, no wiper band. The flange top is a 45 deg cone that seats on the hole's
+// inner edge at rest (closes the chalk path like the V21 band did) and prints top-down with no flat overhang.
+const BTN_CLR = 0.4;         // stem-to-hole clearance on diameter (printed hole ~0.1 small, TPU ~0.1 over: ~0.2 left)
+const BTN_FL_R = 4.6;        // flange (cone base) radius: 0.6 retention lip past the hole; was 5.0, 0.15 off the 165/285 deg screw bosses
+const BTN_FL_T = 0.2;        // straight rim under the cone
 const BASE_FLOOR = 4.0;
 const LIP_H = 2.0;
 const LIP_W = 2.5;
@@ -420,7 +425,7 @@ function buildFront(context is Context, o is Vector, pid is Id, tagR is number, 
     var bh = [];
     for (var b in polar(BTN_R + BTN_D / 2, BTN_ANG))
         bh = append(bh, [b[0], b[1], bodyH]);
-    filletAt(context, o, pid, "Btn", bh, 0.5);   // finger lead-in to the recessed cap (V21: 0.5, was 1.0, so the cap's wiper band stays in the straight bore)
+    filletAt(context, o, pid, "Btn", bh, 0.5);   // finger lead-in to the recessed cap (0.5 since V21)
     filletAt(context, o, pid, "LipIn", [[tagR - WALL, 0, 0]], 0.3);   // lead-in for the back-shell alignment lip
     // clocking key tab: fills the lip gap at KEY_ANG for LIP_T, then a 45 deg underside up to the wall (prints face
     // down, so that face would otherwise overhang); r - z = KEY_R0 - LIP_T on the underside
@@ -491,22 +496,23 @@ function buildBezel(context is Context, o is Vector, pid is Id, tagR is number)
 
 function buildButton(context is Context, o is Vector, pid is Id)
 {
-    const r = (BTN_D - 0.4) / 2;
+    const r = (BTN_D - BTN_CLR) / 2;
     // low profile (Aaron 12/09): flat top BTN_RECESS below the shell face, so a foot can't snag or shear it
     const stemTop = 0.8 + TOP - BTN_RECESS;
-    cyl(context, o, pid + "flange", 0, 0, 5.0, 0, 0.8);
-    cyl(context, o, pid + "stem", 0, 0, r, 0.79, stemTop);
-    // chalk wiper (V21, Aaron 12/11): a band just under the top is line-to-line with the shell hole (TPU prints a hair
-    // over, so it touches), which closes the 0.2 mm gap where chalk got in. 45 deg lead from the top so it prints
-    // top-down without support; the band stays in the bore over the full press travel.
-    cyl(context, o, pid + "wipe", 0, 0, BTN_D / 2, stemTop - WIPE_H - 0.2, stemTop - 0.2);
-    fCone(context, pid + "wipeC", { "bottomCenter" : o + p3(0, 0, stemTop - 0.21), "topCenter" : o + p3(0, 0, stemTop),
-                "bottomRadius" : mm(BTN_D / 2), "topRadius" : mm(r - 0.01) });
+    // local z 0.8 is the shell ceiling underside. Rim to BTN_FL_T, then 45 deg up to the stem; the cone passes the
+    // hole radius (BTN_D / 2) at z 0.8, so it rests on the hole's inner edge. Half-angle 45 deg > TPU friction angle,
+    // so it can't wedge.
+    const coneTop = 0.8 + (BTN_D / 2 - r);
+    const coneBot = 0.8 - (BTN_FL_R - BTN_D / 2);
+    cyl(context, o, pid + "flange", 0, 0, BTN_FL_R, 0, coneBot + 0.01);
+    fCone(context, pid + "flangeC", { "bottomCenter" : o + p3(0, 0, coneBot), "topCenter" : o + p3(0, 0, coneTop + 0.01),
+                "bottomRadius" : mm(BTN_FL_R), "topRadius" : mm(r - 0.01) });
+    cyl(context, o, pid + "stem", 0, 0, r, coneTop, stemTop);
     const ceil0 = FRONT_H - 0.4 - TOP;
     const plungerLen = (ceil0 - 0.8) - (PCB_TOP + DOME_H + PLUNGER_GAP);
     cyl(context, o, pid + "plunger", 0, 0, 1.5, -plungerLen, 0.01);
     joinAll(context, pid, "a");
-    filletAt(context, o, pid, "Top", [[r - 0.01, 0, stemTop]], 0.3);
+    filletAt(context, o, pid, "Top", [[r, 0, stemTop]], 0.3);
 }
 
 // contrast-colour inlay in the cap tip: a separate part so a multicolour printer can give it its own filament
