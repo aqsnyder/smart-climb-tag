@@ -16,12 +16,12 @@ nav_order: 9
 | | Setter app | Climber page |
 |---|---|---|
 | Who | Setters, head setter | Anyone with a phone |
-| Platform | Native app (Flutter + `flutter_blue_plus`) | Climber app or web page, used off the mat |
+| Platform | Native app (Flutter + `universal_ble`, D‑20) | Climber app or web page, used off the mat |
 | Talks to | Tags over BLE (signed writes) | Cloud DB only (phase 3); never the tags directly |
 | v1? | **Yes** | No, phase 3 |
 
 {: .decision }
-Flutter for the setter app: one codebase for iOS and Android, a mature BLE plugin, and good offline storage (SQLite/Drift). React Native + `react-native-ble-plx` is a fine alternative if Aaron prefers TypeScript.
+Flutter for the setter app: one codebase for iOS and Android, a mature BLE plugin, and good offline storage. React Native + `react-native-ble-plx` is a fine alternative if Aaron prefers TypeScript.
 
 ## Visual style
 
@@ -40,6 +40,8 @@ Rules: grades are set in a heavy display weight and are the biggest thing on eve
 
 ## Setter app screens
 
+The first version is in [`app/`](https://github.com/aqsnyder/smart-climb-tag/tree/main/app) and covers 1 to 5. Differences from the mockups: Reset night has its own tab in place of Stats (6, not built), and Scan is the orange button on the Wall tab.
+
 1. **Scan tag** (primary): a big button opens the camera; scanning the tag's pairing QR connects straight to it. **Nearby tags** (fallback and inventory): built from passive advert scans, sorted by signal strength. Badges: pairing, low battery, drift alert, unassigned. Doubles as a wall inventory.
 2. **New problem / Edit**: grade chips (scale from gym settings), colour swatches, zone, setter (defaults to me), auto number and date. One big **Write to tag** button. The tag flashes its screen to confirm.
 3. **Route detail**: setter vs community, histogram, ascents, votes over time. Actions: Edit, Clear votes, Retire.
@@ -52,14 +54,14 @@ Rules: grades are set in a heavy display weight and are the biggest thing on eve
 - **Big targets, one hand.** Setters hold a drill in the other hand.
 - **Offline first.** Everything works with no signal. Sync is a later add‑on.
 - **Scan, don't hunt.** Nobody should type or read a tag ID, or guess which of 20 nearby tags is the right one. Pairing is "hold ✓ on the tag" + "scan the QR" (D‑14).
-- **Undo.** Retire and Clear votes get a 10 s undo snackbar; archived data stays on the phone.
+- **Undo.** Retire gets a 10 s undo. It puts the problem back with no votes, because the tag has already forgotten them; the old votes stay in the phone's archive. Clear votes can't be undone on the tag, so it asks first.
 - **Batch safety.** No "retire everything in range" without a confirm that names the count and zone.
 
 ## Sharing the gym key between setters
 
 - The head setter's phone creates the gym key at first launch.
 - Adding a setter: head setter shows a QR containing the gym key (encrypted with a short PIN), new setter scans it.
-- Losing a phone: rotate the key from the app; the app re‑signs a `REKEY` to each tag on the next pass (tags accept a signed rekey from the old key).
+- Losing a phone: rotate the key from the app; the app re‑signs a `REKEY` to each tag on the next pass (tags accept a signed rekey from the old key). Not in the app yet.
 
 {: .question }
 Does the gym want multi‑setter sync (shared history across phones) in v1? If yes, a small hosted backend (Supabase or Firebase) comes in earlier. See [Open questions](open-questions.html).
