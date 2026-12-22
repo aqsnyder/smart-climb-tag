@@ -93,7 +93,7 @@ The histogram always shows the setter grade ±3 steps, clipped to the scale.
 
 ## Screen layout rules (for the renderer)
 
-- 200 × 200 px, 1‑bit. Two fonts: a heavy one for grades (digits 70 px high, stepping down to 46 or 28 px for long labels) and a small one for text. 70 px is about 9.5 mm on the 1.54" panel, **short of the 14 mm in F‑1**: next to the histogram there is no room for more. Judge it from the mat on the first board (Q‑11).
+- 200 × 200 px, 1‑bit. Two fonts: a heavy one for grades (digits 70 px high, stepping down to 46 or 28 px for long labels) and a small one for text. 70 px is about 9.5 mm on the 1.54" panel, **short of the 14 mm in F‑1**: at 14 mm even "V5" is wider than the screen, and 70 px is the most that fits "V10". Judge it from the mat on the first board (Q‑11).
 - Top line: colour name + wall zone (left), setter initials + date (right).
 - Grade block: centred, takes the top ~55% of the screen.
 - Community line: "Community V4.5" (12 px bold) + "23 votes" (10 px, right‑aligned) on one 200 px line. Fits up to "Community V10.5 · 99 votes" with a 5 px gap; from 100 votes show just the number ("123").
