@@ -1,0 +1,53 @@
+menu "Smart climb tag"
+
+config SCT_SHELL
+	bool "Bring-up commands"
+	depends on SHELL
+	help
+	  The `sct` shell commands. Never in a tag that goes on a wall: they work without the gym key.
+
+config SCT_ADV_INTERVAL_MS
+	int "Advertising interval in ms"
+	default 2000
+	range 100 10000
+	help
+	  The biggest lever on battery life (docs/power.md).
+
+config SCT_ADV_FAST_INTERVAL_MS
+	int "Advertising interval while the pairing QR shows, in ms"
+	default 100
+	range 20 10000
+
+config SCT_MOTION_THRESHOLD_MG
+	int "Acceleration change that counts as the tag being moved, in mg"
+	default 190
+	range 32 1900
+	help
+	  A guess. Lower wakes on every hold that shakes the wall, higher misses a gentle remount.
+
+config SCT_ACC_QUARTER
+	int "How the accelerometer sits: quarter turns"
+	default 0
+	range 0 3
+	help
+	  Unknown until measured on a board with `sct acc up n` and `sct acc up e`, which also stores it on that tag.
+
+config SCT_ACC_MIRROR
+	bool "How the accelerometer sits: x mirrored"
+	help
+	  Measured together with SCT_ACC_QUARTER.
+
+config SCT_FULL_REFRESH_EVERY
+	int "Partial refreshes before a full one clears the ghosting"
+	default 40
+	help
+	  A guess, tune on the panel. A full refresh also happens once a day.
+
+config SCT_DFU_ALWAYS_OPEN
+	bool "Accept firmware updates without DFU_ENABLE"
+	help
+	  For the bench only.
+
+endmenu
+
+source "Kconfig.zephyr"

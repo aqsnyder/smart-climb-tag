@@ -1,0 +1,4 @@
+# No UART reaches a connector on this board: the console is RTT over SWD (bringup.conf).
+CONFIG_SERIAL=n
+CONFIG_GPIO=y
+CONFIG_ARM_MPU=y

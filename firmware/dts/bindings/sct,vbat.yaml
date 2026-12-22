@@ -1,0 +1,6 @@
+description: ADC channel that reads the cell voltage directly
+compatible: "sct,vbat"
+include: base.yaml
+properties:
+  io-channels:
+    required: true

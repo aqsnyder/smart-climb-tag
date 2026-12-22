@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reference codec for the tag's BLE protocol, version 1 (docs/ble-protocol.md).
 
-Standard library only. The firmware (firmware/src/core/proto.c) and the app are both tested against the
+Standard library only. The firmware (firmware/src/core/tag.c) and the app are both tested against the
 vectors this file writes:
 
     python3 tools/tagproto.py vectors     # rewrite tools/vectors.json and firmware/tests/core/src/vectors.h

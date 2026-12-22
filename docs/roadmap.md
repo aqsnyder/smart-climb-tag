@@ -21,14 +21,14 @@ Each task has a done‑when line so a coding session can pick it up and know whe
 
 Hardware: nRF54L15‑DK (the board's module is an nRF54L15, D‑18) + Waveshare/GoodDisplay 1.54" 200×200 e‑paper breakout + 3 buttons on a breadboard.
 
-- [ ] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf54l15dk/nrf54l15/cpuapp` succeeds in CI.
-- [ ] E‑paper driver + renderer for screens 1–6. **Done when** all six screens render and partial refresh is < 0.6 s.
-- [ ] Pairing QR screen (QR encoder, e.g. a small C QR library) with one‑time nonce.
-- [ ] Accelerometer orientation (90° screen steps) and [install mode](tag-ui.html#install-mode-level-the-base-firmware-note) with a live tilt reading for levelling the base. **Done when** the tag shows the base angle to within ±1° of a digital level at all 4 rotations.
-- [ ] Button state machine per [BLE protocol](ble-protocol.html#tag-state-machine), with cooldown. **Done when** unit tests (ztest, native_sim) cover the state machine.
-- [ ] Advertising payload per spec. **Done when** nRF Connect mobile decodes the fields as expected.
-- [ ] GATT service with HMAC‑signed writes. **Done when** a Python `bleak` test script can claim, assign, read votes, retire, and a bad signature is rejected.
-- [ ] NVS persistence + MCUboot/SMP DFU. **Done when** votes survive a reset and a signed image updates over BLE.
+- [x] `firmware/` NCS app skeleton: builds for the DK board, west manifest pinned. **Done when** `west build -b nrf54l15dk/nrf54l15/cpuapp` succeeds in CI.
+- [ ] E‑paper driver + renderer for screens 1–6. **Done when** all six screens render and partial refresh is < 0.6 s. *Written 12/22, screens checked on a PC; panel timing waits for hardware.*
+- [x] Pairing QR screen (QR encoder, e.g. a small C QR library) with one‑time nonce.
+- [ ] Accelerometer orientation (90° screen steps) and [install mode](tag-ui.html#install-mode-level-the-base-firmware-note) with a live tilt reading for levelling the base. **Done when** the tag shows the base angle to within ±1° of a digital level at all 4 rotations. *Written 12/22, not yet run on a board.*
+- [x] Button state machine per [BLE protocol](ble-protocol.html#tag-state-machine), with cooldown. **Done when** unit tests (ztest, native_sim) cover the state machine.
+- [ ] Advertising payload per spec. **Done when** nRF Connect mobile decodes the fields as expected. *Written 12/22, not yet run on a board.*
+- [ ] GATT service with HMAC‑signed writes. **Done when** a Python `bleak` test script can claim, assign, read votes, retire, and a bad signature is rejected. *Written 12/22 with the script, `tools/tagtool.py`; not yet run on a board.*
+- [ ] NVS persistence + MCUboot/SMP DFU. **Done when** votes survive a reset and a signed image updates over BLE. *Written 12/22 (ZMS, the nRF54L replacement for NVS); not yet run on a board.*
 - [ ] Power measurement with PPK2. **Done when** the [power budget](power.html#power-budget-estimate) table has measured numbers.
 
 ## Phase 1B: setter app MVP

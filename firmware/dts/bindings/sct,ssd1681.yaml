@@ -1,0 +1,31 @@
+description: |
+  1.54 inch 200 x 200 SSD1681 e-paper panel behind a switched supply (src/epd.c). Not Zephyr's solomon,ssd1681: the
+  tag cuts the panel's rail between refreshes and has to take every line low first, chip select included.
+compatible: "sct,ssd1681"
+include: spi-device.yaml
+properties:
+  select-gpios:
+    type: phandle-array
+    required: true
+    description: Chip select, driven by the panel driver and not by the SPI controller.
+  dc-gpios:
+    type: phandle-array
+    required: true
+  reset-gpios:
+    type: phandle-array
+    required: true
+  busy-gpios:
+    type: phandle-array
+    required: true
+    description: High while the panel works. Polled.
+  power-gpios:
+    type: phandle-array
+    description: Panel supply switch. Leave out if the panel is always powered.
+  panel-quarter:
+    type: int
+    default: 0
+    enum: [0, 1, 2, 3]
+    description: Clockwise quarter turns from the tag's upright picture to the panel's own row order.
+  panel-mirror:
+    type: boolean
+    description: The panel shows left and right swapped.

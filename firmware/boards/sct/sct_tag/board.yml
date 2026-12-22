@@ -1,0 +1,6 @@
+board:
+  name: sct_tag
+  full_name: Smart climb tag v0.2 (Raytac AN54LV-15)
+  vendor: others
+  socs:
+    - name: nrf54l15

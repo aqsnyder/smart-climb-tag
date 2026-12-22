@@ -10,3 +10,6 @@ _autosave-*
 /out/
 .venv/
 __pycache__/
+
+# Firmware
+/firmware/build/
