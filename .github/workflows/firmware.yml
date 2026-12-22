@@ -1,0 +1,55 @@
+# Tag firmware: protocol vectors in step, unit tests, and the release, bench and DK images (artifact "tag-firmware").
+name: firmware
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["firmware/**", "zephyr/**", "tools/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", "zephyr/**", "tools/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: smart-climb-tag
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Protocol vectors are up to date
+        run: python3 smart-climb-tag/tools/tagproto.py check
+      - name: Workspace (nRF Connect SDK pinned in firmware/west.yml)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends ninja-build device-tree-compiler gperf ccache
+          pip install -q west
+          west init -l --mf firmware/west.yml smart-climb-tag
+          west update --narrow -o=--depth=1
+          pip install -q -r zephyr/scripts/requirements-base.txt -r nrf/scripts/requirements-build.txt \
+            -r bootloader/mcuboot/scripts/requirements.txt
+          west sdk install -t arm-zephyr-eabi
+      - name: Unit tests
+        working-directory: smart-climb-tag/firmware
+        run: |
+          west build -b native_sim/native/64 --no-sysbuild -d /tmp/b/test tests/core
+          /tmp/b/test/zephyr/zephyr.exe
+      - name: Images
+        working-directory: smart-climb-tag/firmware
+        run: |
+          west build -b sct_tag/nrf54l15/cpuapp --sysbuild -d /tmp/b/release .
+          west build -b sct_tag/nrf54l15/cpuapp --sysbuild -d /tmp/b/bench . -- -DEXTRA_CONF_FILE=bringup.conf
+          west build -b nrf54l15dk/nrf54l15/cpuapp --sysbuild -d /tmp/b/dk . -- -DEXTRA_CONF_FILE=bringup.conf
+          tools/collect.sh /tmp/b /tmp/out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tag-firmware
+          path: /tmp/out
+          if-no-files-found: error

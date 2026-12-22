@@ -1,0 +1,10 @@
+identifier: sct_tag/nrf54l15/cpuapp
+name: Smart climb tag v0.2
+type: mcu
+arch: arm
+toolchain:
+  - gnuarmemb
+  - zephyr
+sysbuild: true
+ram: 188
+flash: 1428

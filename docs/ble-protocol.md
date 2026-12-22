@@ -134,7 +134,7 @@ Standard services beside it: Battery, Device Information, and MCUmgr SMP for fir
 
 ### Scale
 
-Scale ID (1 byte, 0–254), label count (1 byte, 1–16), then 16 labels of 10 bytes each, unused ones all zero. Scale ID is the app's own number for the scale. Changing the scale while a route is live is allowed only with the same scale ID and at least as many labels as the live grade needs (a label fix); otherwise `WRONG_STATE`.
+Scale ID (1 byte, 0–254), label count (1 byte, 1–16), then 16 labels of 10 bytes each, unused ones all zero. Scale ID is the app's own number for the scale. Changing the scale while a route is live is allowed only with the same scale ID and at least as many labels as the live grade and every grade that has votes need (a label fix); otherwise `WRONG_STATE`.
 
 ### Votes
 

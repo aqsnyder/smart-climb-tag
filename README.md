@@ -6,7 +6,7 @@ An e‑paper, BLE route tag for bouldering gyms. It shows **the setter's grade**
 
 More views: [docs/renders.md](docs/renders.md)
 
-**Status:** planning docs, concept renders and first printable parts ([`mechanical/`](mechanical/)). PCB started in [`hw/tag-board/`](hw/tag-board/) (KiCad 10). No firmware or app yet.
+**Status:** planning docs, concept renders and first printable parts ([`mechanical/`](mechanical/)). Tag board v0.2 in [`hw/tag-board/`](hw/tag-board/) (KiCad 10), boards made. First [firmware](firmware/README.md), not yet run on a board.
 
 📄 **Pilot overview for gyms (PDF):** [pilot/smart-route-tags-pilot-overview.pdf](pilot/smart-route-tags-pilot-overview.pdf), a 6‑page idea overview with renders for getting gym feedback. No prices. Source: [`pilot/pilot-overview.html`](pilot/pilot-overview.html), printed with headless Chromium.
 

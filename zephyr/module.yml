@@ -1,0 +1,6 @@
+# Lets west builds in this workspace find the tag's board and bindings (firmware/README.md)
+name: smart-climb-tag
+build:
+  settings:
+    board_root: firmware
+    dts_root: firmware

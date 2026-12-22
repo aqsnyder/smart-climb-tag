@@ -1,0 +1,224 @@
+/*
+ * Tag board v0.2: hw/tag-board (schematic, README "Pin map"). Parts as ordered: bom/tag-board-v0.2-order.md.
+ */
+/dts-v1/;
+
+#include <nordic/nrf54l15_cpuapp.dtsi>
+#include <zephyr/dt-bindings/sensor/lis2dw12.h>
+
+/ {
+	model = "Smart climb tag v0.2";
+	compatible = "sct,tag-v0-2";
+
+	chosen {
+		zephyr,sram = &cpuapp_sram;
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+		zephyr,code-partition = &slot0_partition;
+	};
+
+	aliases {
+		btn-n = &btn_n;
+		btn-e = &btn_e;
+		btn-s = &btn_s;
+		btn-w = &btn_w;
+		accel0 = &lis2dtw12;
+		watchdog0 = &wdt31;
+	};
+
+	/* Snap domes to GND, by edge in the front view */
+	buttons {
+		compatible = "gpio-keys";
+
+		btn_n: btn_n {
+			gpios = <&gpio0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "SW2 north";
+		};
+
+		btn_e: btn_e {
+			gpios = <&gpio0 1 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "SW1 east";
+		};
+
+		btn_s: btn_s {
+			gpios = <&gpio0 2 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "SW4 south";
+		};
+
+		btn_w: btn_w {
+			gpios = <&gpio0 3 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "SW3 west";
+		};
+	};
+
+	/* The cell is VDD: no divider, the SAADC reads its own supply */
+	vbat: vbat {
+		compatible = "sct,vbat";
+		io-channels = <&adc 0>;
+	};
+};
+
+&pinctrl {
+	spi00_default: spi00_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>, <NRF_PSEL(SPIM_MOSI, 2, 2)>;
+		};
+	};
+
+	/* Pulled low, so nothing feeds the panel while its rail is off */
+	spi00_sleep: spi00_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>, <NRF_PSEL(SPIM_MOSI, 2, 2)>;
+			bias-pull-down;
+			low-power-enable;
+		};
+	};
+
+	i2c20_default: i2c20_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 11)>, <NRF_PSEL(TWIM_SDA, 1, 12)>;
+		};
+	};
+
+	i2c20_sleep: i2c20_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 11)>, <NRF_PSEL(TWIM_SDA, 1, 12)>;
+			low-power-enable;
+		};
+	};
+};
+
+/* Panel. Chip select is a plain GPIO of the driver: it must go low, not high, before the rail is cut. */
+&spi00 {
+	status = "okay";
+	pinctrl-0 = <&spi00_default>;
+	pinctrl-1 = <&spi00_sleep>;
+	pinctrl-names = "default", "sleep";
+	zephyr,pm-device-runtime-auto;
+
+	epd: epd@0 {
+		compatible = "sct,ssd1681";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		select-gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;
+		dc-gpios = <&gpio2 9 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio2 3 GPIO_ACTIVE_LOW>;
+		busy-gpios = <&gpio2 4 GPIO_ACTIVE_HIGH>;
+		power-gpios = <&gpio2 6 GPIO_ACTIVE_LOW>;
+		/* guess: upright with the FPC at the bottom. `sct epd pattern` shows it. */
+		panel-quarter = <0>;
+	};
+};
+
+/* LIS2DTW12TR fitted instead of the schematic's LIS2DS12: address 0x18, LIS2DW12 registers, WHO_AM_I 0x44 */
+&i2c20 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&i2c20_default>;
+	pinctrl-1 = <&i2c20_sleep>;
+	pinctrl-names = "default", "sleep";
+	zephyr,pm-device-runtime-auto;
+
+	lis2dtw12: lis2dtw12@18 {
+		compatible = "st,lis2dw12";
+		reg = <0x18>;
+		irq-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>; /* INT1. INT2 is P1.10, unused. */
+		odr = <12>;
+		range = <2>;
+		power-mode = <LIS2DW12_DT_LP_M1>; /* about 1 uA */
+		wakeup-duration = <LIS2DW12_DT_WAKEUP_1_ODR>;
+	};
+};
+
+&adc {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1_4";
+		zephyr,reference = "ADC_REF_INTERNAL"; /* 0.9 V: 3.6 V full scale */
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 10)>;
+		zephyr,input-positive = <NRF_SAADC_VDD>;
+		zephyr,resolution = <12>;
+		zephyr,oversampling = <4>;
+	};
+};
+
+&gpio0 {
+	status = "okay";
+	/* Low-power edge detection: a GPIOTE channel per button would keep a clock running */
+	sense-edge-mask = <0x0000000f>;
+};
+
+&gpio1 {
+	status = "okay";
+	sense-edge-mask = <0x00002400>;
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&gpiote20 {
+	status = "okay";
+};
+
+&gpiote30 {
+	status = "okay";
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+/*
+ * guess: capacitance at each pin = 2 x CL - about 1 pF stray, so 17 pF for Y1 (9 pF), the same as the DK. If BLE
+ * connections drop or the clock drifts, this is the first thing to check (hw/tag-board/README.md, C6 and C7).
+ */
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <17000>;
+};
+
+/* Inside the module. guess: the value Raytac's own nRF54L15 board file uses (an54lq_db_15). */
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <15000>;
+	startup-time-us = <854>;
+};
+
+&regulators {
+	status = "okay";
+};
+
+/* L1 is fitted between DCC and DECD */
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&radio {
+	status = "okay";
+};
+
+&temp {
+	status = "okay";
+};
+
+&clock {
+	status = "okay";
+};
+
+&wdt31 {
+	status = "okay";
+};
+
+#include <vendor/nordic/nrf54l15_cpuapp_partition.dtsi>
