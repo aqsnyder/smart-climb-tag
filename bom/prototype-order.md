@@ -69,3 +69,16 @@ Aaron paid on 12/12 (8:34 PM ET). Bare boards only: no assembly, no stencil. The
 | **Paid** | **108.92** |
 
 The quote on 12/12 was $74.39 with plain DHL. Checkout only offered DHL as DTP (duties prepaid), which added the duty, the DTP fee and the bank fee.
+
+## To order 2026‑12‑19: tape to hold the snap domes
+
+The GX05300 domes aren't soldered: each sits on its SW1–SW4 pad pattern and is held by a strip of tape over the top. Nothing on hand fits that job (the 3M 468MP sheet is an unbacked transfer adhesive). Polyimide tape is the usual dome retainer: thin, tough, and it doesn't creep.
+
+| Part | Need | Order | Vendor | Price | Link |
+|---|---|---|---|---|---|
+| Kapton polyimide tape, 1 mil film, silicone adhesive, 1/2 in × 36 yd, amber | 40 domes (10 boards × 4) | 1 roll | CS Hyde via Amazon | *guess* under $15 (not checked) | [CS Hyde Kapton 1/2 in × 36 yd](https://www.amazon.com/CS-Hyde-Kapton-Silicone-Adhesive/dp/B000RELQ34) |
+
+Notes
+- One 6–8 mm square per dome, so a 36 yd roll is far more than needed; 1/2 in width lets one strip cover a dome with margin.
+- Alternative if that listing is slow: [TekLine 1/2 in × 36 yd, 1 mil](https://www.amazon.com/TekLine-Premium-Kapton-36yds-Polyimide/dp/B0049KTIAU).
+- Not ordered yet. Update this section with the order number and date once Aaron orders.
