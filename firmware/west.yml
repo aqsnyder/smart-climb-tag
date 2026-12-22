@@ -1,0 +1,35 @@
+# West manifest: pins the nRF Connect SDK the tag firmware is built with.
+#
+#   mkdir sct-ws && cd sct-ws
+#   git clone https://github.com/aqsnyder/smart-climb-tag
+#   west init -l --mf firmware/west.yml smart-climb-tag
+#   west update --narrow -o=--depth=1
+manifest:
+  version: "1.0"
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+  projects:
+    - name: sdk-nrf
+      remote: ncs
+      path: nrf
+      revision: v3.4.3
+      import:
+        # Only what the tag needs. Drop the allowlist to get the whole SDK.
+        name-allowlist:
+          - zephyr
+          - mcuboot
+          - nrfxlib
+          - cmsis
+          - cmsis_6
+          - hal_nordic
+          - hal_st
+          - mbedtls
+          - oberon-psa-crypto
+          - segger
+          - zcbor
+          - psa-arch-tests
+          - trusted-firmware-m
+          - tf-m-tests
+  self:
+    path: smart-climb-tag
