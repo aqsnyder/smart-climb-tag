@@ -31,7 +31,7 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 - Docs are Jekyll + just‑the‑docs, served by GitHub Pages from `/docs` on `main`. Every page needs front matter with `title` and `nav_order`. Diagrams: Mermaid code blocks or SVG files in `docs/assets/img/`. Use relative links like `power.html`.
 - Planned code layout (create as needed):
   - `firmware/`: nRF Connect SDK (Zephyr) application, MCUboot, ztest unit tests on `native_sim`.
-  - `app/`: Flutter setter app (`flutter_blue_plus`, Drift).
+  - `app/`: Flutter setter app (`universal_ble`, D‑20). `app/README.md` has the layout and the bring‑up test. `flutter test` needs no hardware; the APK is built by `.github/workflows/app.yml` because cloud sessions can't download the Android SDK.
   - `tools/`: Python scripts (`bleak`) for talking to a tag from a laptop; shared HMAC test vectors.
   - `mechanical/`: CadQuery scripts → STEP/STL.
   - `hw/`: KiCad 10 boards, laid out by [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) (`hw/tag-board/` is the tag PCB, `hw/lib/` the part library). See *ECAD tools* below.

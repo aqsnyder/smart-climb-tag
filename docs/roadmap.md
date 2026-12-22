@@ -33,7 +33,9 @@ Hardware: nRF54L15‑DK (the board's module is an nRF54L15, D‑18) + Waveshare/
 
 ## Phase 1B: setter app MVP
 
-- [ ] `app/` Flutter project, `flutter_blue_plus`, Drift/SQLite. **Done when** it builds for iOS and Android.
+Written and tested against simulated tags. The boxes get ticked on real tags, with the [bring‑up test](https://github.com/aqsnyder/smart-climb-tag/blob/main/app/README.md#bring-up-test-with-a-real-tag).
+
+- [ ] `app/` Flutter project, `universal_ble` (D‑20). **Done when** it builds for iOS and Android.
 - [ ] Scan‑tag flow: camera QR scan → connect to that address → nonce in first signed write. **Done when** pairing works with 5+ tags powered nearby.
 - [ ] Nearby list from adverts, sorted by RSSI (fallback + inventory). **Done when** a dev‑kit tag shows up with decoded fields.
 - [ ] Claim + assign + retire flows with HMAC signing, shared test vectors with the firmware.

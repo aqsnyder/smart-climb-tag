@@ -1,0 +1,131 @@
+# Setter app for Android phones and iPhones: format, analysis, tests (including the shared protocol vectors in
+# tools/vectors.json), a run on an Android emulator and an iPhone simulator, and the two files to install:
+#   setter-apk  Android, installs as it is
+#   setter-ipa  iPhone, unsigned: Sideloadly signs it with your Apple Account while installing (app/README.md)
+name: app
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "tools/vectors.json", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["app/**", "tools/vectors.json", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  android:
+    name: tests and Android APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - &flutter
+        name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          if [ -n "$JAVA_HOME_17_X64" ]; then echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"; fi
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output none --set-exit-if-changed lib test integration_test
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release --build-number "$GITHUB_RUN_NUMBER"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: setter-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+
+  android-emulator:
+    name: runs on Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - *flutter
+      - run: flutter pub get --enforce-lockfile
+      - name: Start an emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          export PATH="$ANDROID_HOME/platform-tools:$PATH" ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          mkdir -p "$ANDROID_AVD_HOME"
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          IMAGE="system-images;android-35;google_apis;x86_64"
+          yes | "$SDK/sdkmanager" "$IMAGE" emulator platform-tools > /dev/null
+          echo no | "$SDK/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' ||
+            { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
+      - name: Run the app on it
+        run: |
+          # Installed once with every permission granted, so no dialog covers the app during the test.
+          flutter build apk --debug
+          adb install -g build/app/outputs/flutter-apk/app-debug.apk
+          flutter test integration_test -d emulator-5554
+      - name: Start the release build
+        run: |
+          adb uninstall io.github.aqsnyder.smart_climb_setter || true
+          flutter build apk --release --target-platform android-x64
+          adb install -g build/app/outputs/flutter-apk/app-release.apk
+          adb logcat -c
+          adb shell am start -W -n io.github.aqsnyder.smart_climb_setter/.MainActivity
+          sleep 15
+          adb logcat -d > "$RUNNER_TEMP/log.txt"
+          if grep -E "FATAL EXCEPTION|E flutter|E/flutter" -A 20 "$RUNNER_TEMP/log.txt"; then exit 1; fi
+          adb shell pidof io.github.aqsnyder.smart_climb_setter
+
+  ios:
+    name: iPhone app
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - *flutter
+      - run: flutter pub get --enforce-lockfile
+      # The same unsigned archive as app-testflight.yml, so that path is exercised on every change.
+      - run: flutter build ios --release --config-only --no-codesign --build-number "$GITHUB_RUN_NUMBER"
+      - name: Archive
+        run: |
+          xcodebuild archive -quiet -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/Runner.xcarchive" CODE_SIGNING_ALLOWED=NO
+      - name: Pack the .ipa
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R "$RUNNER_TEMP/Runner.xcarchive/Products/Applications/Runner.app" build/ipa/Payload/
+          cd build/ipa && zip -qry climb-setter-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: setter-ipa
+          path: app/build/ipa/climb-setter-unsigned.ipa
+
+  ios-simulator:
+    name: runs on iPhone
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - *flutter
+      - run: flutter pub get --enforce-lockfile
+      - name: Run the app on a simulator
+        run: |
+          PHONE=$(xcrun simctl list devices available --json | python3 -c "
+          import json, sys
+          phones = [d for ds in json.load(sys.stdin)['devices'].values() for d in ds if d['name'].startswith('iPhone')]
+          print(phones[-1]['udid'])")
+          xcrun simctl bootstatus "$PHONE" -b
+          flutter test integration_test -d "$PHONE"
