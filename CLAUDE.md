@@ -30,7 +30,7 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 - Anything that is an estimate or guess is marked with a `{: .guess }` callout or the word *guess*. Keep doing that. Replace guesses with measured/quoted values and cite the source.
 - Docs are Jekyll + just‑the‑docs, served by GitHub Pages from `/docs` on `main`. Every page needs front matter with `title` and `nav_order`. Diagrams: Mermaid code blocks or SVG files in `docs/assets/img/`. Use relative links like `power.html`.
 - Planned code layout (create as needed):
-  - `firmware/`: nRF Connect SDK (Zephyr) application, MCUboot, ztest unit tests on `native_sim`. `firmware/README.md` has the build, flash and bring-up steps. Cloud sessions: the toolchain is in the `zephyrprojectrtos/ci:v0.29.2` image on Docker Hub (ghcr.io and Nordic's sites are blocked).
+  - `firmware/`: nRF Connect SDK (Zephyr) application, MCUboot, ztest unit tests on `native_sim`.
   - `app/`: Flutter setter app (`flutter_blue_plus`, Drift).
   - `tools/`: Python scripts (`bleak`) for talking to a tag from a laptop; shared HMAC test vectors.
   - `mechanical/`: CadQuery scripts → STEP/STL.
@@ -40,7 +40,7 @@ This repo plans a **smart bouldering route tag**: an e‑paper + BLE puck that s
 
 ## Suggested first session (pick one track)
 
-1. **Firmware track** (Roadmap 1A): NCS skeleton for `nrf54l15dk/nrf54l15/cpuapp` (D‑18), SSD16xx e‑paper on SPI, render screen 1 from `docs/assets/img/tag-screens.svg`, button state machine with ztest tests.
+1. **Firmware track** (Roadmap 1A): a first version is written, not yet run on a board. `firmware/README.md` has the build, flash and bring‑up steps and the guesses to replace with measurements. Cloud sessions: the toolchain is in the `zephyrprojectrtos/ci:v0.29.2` image on Docker Hub (ghcr.io and Nordic's sites are blocked).
 2. **Protocol track**: write `tools/tagproto.py` that encodes/decodes the advert and signed GATT writes, plus test vectors in `tools/vectors.json`. Both firmware and app test against these.
 3. **Mechanical track** (Roadmap 1C): CadQuery base + tag shell with bayonet and magnet pockets, parameterised.
 4. **Hardware track** (Roadmap 2): module is chosen (D‑18, Raytac AN54LV‑15). Board project is `hw/tag-board/`; read *ECAD tools* first.
