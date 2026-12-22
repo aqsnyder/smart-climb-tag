@@ -77,10 +77,10 @@ Do these in order, on one Android phone and one iPhone; each one needs the one b
 | 9 | Walk out of range during a write | Clear message on the phone, no half-written problem on the tag |
 | 10 | Scan an old photo of a QR on a factory-reset tag | Refused as expired |
 | 11 | Join from the other kind of phone, edit the same tag | Works; first phone shows the change |
-| 11b | Switch Bluetooth off and on with the app open | It says so, then the wall comes back by itself |
-| 12 | Set the gym to Font with a V-scale problem up, write a new one | Old votes in the CSV export, new scale on the tag |
-| 13 | 5+ tags powered: scan one | Opens exactly that tag |
-| 14 | Reset night with those tags | All retired, votes in the CSV |
+| 12 | Switch Bluetooth off and on with the app open | It says so, then the wall comes back by itself |
+| 13 | Set the gym to Font with a V-scale problem up, write a new one | Old votes in the CSV export, new scale on the tag |
+| 14 | 5+ tags powered: scan one | Opens exactly that tag |
+| 15 | Reset night with those tags | All retired, votes in the CSV |
 
 ## Not built yet
 
