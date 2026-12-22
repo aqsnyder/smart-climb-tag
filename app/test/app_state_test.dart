@@ -128,6 +128,17 @@ void main() {
     expect(tag.route, isNull);
   });
 
+  test('switching Bluetooth off and on brings the wall back', () async {
+    await radio.setPower(false);
+    await pumpEventQueue();
+    expect(app.scanProblem, contains('Bluetooth is off'));
+    app.seen.clear();
+    await radio.setPower(true);
+    await pumpEventQueue();
+    expect(app.scanProblem, isNull);
+    expect(app.wall, hasLength(1));
+  });
+
   test('an expired QR cannot claim', () async {
     final code = PairingCode.tryParse(tag.showQr())!;
     tag.hideQr();

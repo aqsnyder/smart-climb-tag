@@ -9,6 +9,8 @@ import 'records.dart';
 
 /// Everything the phone keeps between launches.
 abstract class Store {
+  /// The gym key alone, even when the settings that belong to it are gone.
+  Future<Uint8List?> loadKey();
   Future<Gym?> loadGym();
   Future<void> saveGym(Gym gym);
   Future<List<RouteRecord>> loadRoutes();
@@ -27,11 +29,17 @@ class PhoneStore implements Store {
       Uint8List.fromList([for (var i = 0; i < s.length; i += 2) int.parse(s.substring(i, i + 2), radix: 16)]);
 
   @override
+  Future<Uint8List?> loadKey() async {
+    final key = await _secure.read(key: 'gymKey');
+    return key == null ? null : _unhex(key);
+  }
+
+  @override
   Future<Gym?> loadGym() async {
     final json = await _prefs.getString('gym');
-    final key = await _secure.read(key: 'gymKey');
+    final key = await loadKey();
     if (json == null || key == null) return null;
-    return Gym.fromJson(jsonDecode(json) as Map<String, Object?>, _unhex(key));
+    return Gym.fromJson(jsonDecode(json) as Map<String, Object?>, key);
   }
 
   @override
@@ -62,8 +70,11 @@ class PhoneStore implements Store {
 /// Nothing is kept. Used by demo mode and tests, so a simulated wall never mixes with the real one.
 class MemoryStore implements Store {
   Gym? gym;
+  Uint8List? key;
   List<RouteRecord> routes = [], archive = [];
 
+  @override
+  Future<Uint8List?> loadKey() async => gym?.key ?? key;
   @override
   Future<Gym?> loadGym() async => gym;
   @override

@@ -202,6 +202,20 @@ class SimRadio implements TagRadio {
   @override
   Stream<Sighting> get sightings => _out.stream;
 
+  final _power = StreamController<bool>.broadcast();
+
+  @override
+  Stream<bool> get power => _power.stream;
+
+  /// Test hook: the setter switches Bluetooth off or on.
+  Future<void> setPower(bool on) async {
+    powered = on;
+    if (!on) await stopScan();
+    _power.add(on);
+  }
+
+  bool powered = true;
+
   void advertise() {
     for (final t in tags) {
       // Through bytes and back, so the demo exercises the real parser.
@@ -218,6 +232,7 @@ class SimRadio implements TagRadio {
 
   @override
   Future<void> startScan() async {
+    if (!powered) throw const TagException('Bluetooth is off. Turn it on to see tags.');
     _timer ??= Timer.periodic(const Duration(seconds: 1), (_) => advertise());
     advertise();
   }

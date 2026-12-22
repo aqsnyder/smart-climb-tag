@@ -108,6 +108,22 @@ void main() {
     await finish(t, app);
   });
 
+  testWidgets('a gym key left from a deleted app is offered, not overwritten', (t) async {
+    final store = MemoryStore()..key = key;
+    final app = AppState(radio: SimRadio([]), store: store);
+    await start(t, app);
+    expect(find.text('Start this gym'), findsNothing);
+    await t.tap(find.text('Start a new gym'));
+    await run(t, 1);
+    await t.tap(find.text('Cancel'));
+    await run(t, 1);
+    expect(store.gym, isNull);
+    await t.tap(find.text('Carry on with that gym'));
+    await run(t, 1);
+    expect(store.gym!.key, key);
+    await finish(t, app);
+  });
+
   test('a gym moves to another phone only with the right code', () {
     final gym = Gym(key: key, name: 'Crux', me: 'AS', zones: const ['Cave', 'Höhle']);
     final qr = GymShare.encode(gym, '012345');

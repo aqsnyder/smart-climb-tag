@@ -38,6 +38,9 @@ abstract class TagLink {
 abstract class TagRadio {
   Stream<Sighting> get sightings;
 
+  /// True when Bluetooth comes on, false when it goes off. Both phones drop a running scan with it.
+  Stream<bool> get power;
+
   /// Asks for permissions if needed. Throws [TagException] with a message the setter can act on.
   Future<void> startScan();
   Future<void> stopScan();

@@ -45,6 +45,10 @@ class AppState extends ChangeNotifier {
   Gym? gym;
   bool loaded = false;
 
+  /// A gym key left on this phone without its settings. iPhones keep it when the app is deleted, and the gym's tags
+  /// answer to nothing else, so the setup screen offers it before a new key would replace it.
+  Uint8List? leftoverKey;
+
   /// Why the wall list is not updating, when it is not.
   String? scanProblem;
   final Map<int, Sighting> seen = {};
@@ -55,6 +59,7 @@ class AppState extends ChangeNotifier {
   int? busyTag;
 
   StreamSubscription<Sighting>? _sub;
+  StreamSubscription<bool>? _power;
   Timer? _tick;
   int _hash = 0;
   bool _dirty = false;
@@ -65,6 +70,7 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     gym = await store.loadGym();
     if (gym != null) _hash = gymHash(gym!.key);
+    if (gym == null) leftoverKey = await store.loadKey();
     routes.addEntries((await store.loadRoutes()).map((r) => MapEntry(r.tagId, r)));
     archive = await store.loadArchive();
     loaded = true;
@@ -76,6 +82,10 @@ class AppState extends ChangeNotifier {
     _sub ??= radio.sightings.listen((s) {
       seen[s.advert.tagId] = s;
       _dirty = true;
+    });
+    // Whichever way it went, trying again either restarts the scan or says that Bluetooth is off.
+    _power ??= radio.power.listen((_) {
+      if (_tick != null) startScan();
     });
     // Adverts from a full wall arrive many times a second; redraw once a second at most.
     _tick ??= Timer.periodic(const Duration(seconds: 1), (_) {
@@ -101,6 +111,7 @@ class AppState extends ChangeNotifier {
   void dispose() {
     _tick?.cancel();
     _sub?.cancel();
+    _power?.cancel();
     super.dispose();
   }
 

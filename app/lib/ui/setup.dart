@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/gym.dart';
@@ -31,6 +33,9 @@ class _SetupScreenState extends State<SetupScreen> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    final leftover = app.leftoverKey;
+    Future<void> start(Uint8List key) =>
+        app.setGym(Gym(key: key, name: _name.text.trim().isEmpty ? 'My gym' : _name.text.trim(), me: _me));
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -57,12 +62,28 @@ class _SetupScreenState extends State<SetupScreen> {
               decoration: const InputDecoration(labelText: 'Your initials, shown on the tag'),
             ),
             const SizedBox(height: 14),
-            PrimaryButton(
-              label: 'Start this gym',
-              onPressed: () => app.setGym(
-                Gym(key: Gym.newKey(), name: _name.text.trim().isEmpty ? 'My gym' : _name.text.trim(), me: _me),
+            if (leftover != null) ...[
+              const Text(
+                'This phone still has the key of a gym from before. Tags claimed with it only answer to that key.',
+                style: TextStyle(color: C.warn, fontSize: 16),
               ),
-            ),
+              const SizedBox(height: 14),
+              PrimaryButton(label: 'Carry on with that gym', onPressed: () => start(leftover)),
+              const SizedBox(height: 14),
+              QuietButton(
+                label: 'Start a new gym',
+                onPressed: () async {
+                  final yes = await confirm(
+                    context,
+                    'Replace the old key?',
+                    'Unless another phone has it, tags claimed with it must be factory reset by hand.',
+                    'Start a new gym',
+                  );
+                  if (yes) await start(Gym.newKey());
+                },
+              ),
+            ] else
+              PrimaryButton(label: 'Start this gym', onPressed: () => start(Gym.newKey())),
             const SizedBox(height: 14),
             QuietButton(
               label: 'Join from another phone',

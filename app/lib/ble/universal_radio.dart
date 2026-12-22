@@ -21,6 +21,11 @@ class UniversalRadio implements TagRadio {
   });
 
   @override
+  Stream<bool> get power => UniversalBle.availabilityStream
+      .where((s) => s == AvailabilityState.poweredOn || s == AvailabilityState.poweredOff)
+      .map((s) => s == AvailabilityState.poweredOn);
+
+  @override
   Future<void> startScan() async {
     // Right after launch iOS reports "unknown" until the Bluetooth stack is up, so only act on definite answers.
     final state = await UniversalBle.getBluetoothAvailabilityState();
