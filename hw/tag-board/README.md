@@ -78,6 +78,7 @@ The VGL pump is the largest loop because it runs through four parts (C18, D3, C1
 
 ## Open items
 
+- **U2 pin 1 mark on the v0.2 boards is wrong.** The vendor footprint printed its only mark beside pin 10. Fixed in the library and the board file (12/28), so boards made after v0.2 have it beside pin 1. On a v0.2 board, seen from the battery side with the FPC slot at the bottom, the chip's dot goes at the lower right and the printed mark at the lower left is pin 10.
 - Fit a real panel tail: check the slack loop under the board and that panel pin 1 meets J1 pin 24.
 - Crystal load capacitance vs the nRF54L15 internal caps.
 - Routing is an autorouted first pass (12/11) around hand‑defined critical tracks: it proves the board routes on two layers, not a finished layout. Still worth a hand pass in the GUI: the DCC/DECD loop to L1, the long top-side button runs across the panel area, and copper near the antenna end of U1. The corner of U1 at pins 15–31 is the crowded spot: Freerouting left one net unrouted there in several tries, and only finishes with the nets written in reverse order (`reverse_nets` in `route_board.py`).
